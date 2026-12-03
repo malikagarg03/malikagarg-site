@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI as Your Thinking and Planning Partner</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZEYRQBYKC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YZEYRQBYKC');</script>
+<style>
+:root{
+  --gold:#9c6b1f;
+  --gold-light:#f6ede0;
+  --dark:#1f2937;
+  --grey:#6b7280;
+  --border:#e2ddd3;
+  --bg:#faf8f5;
+  --ok:#2f7a4a;
+  --blue:#1e3a5f;
+  --blue-light:#eff6ff;
+  --teal:#0f5132;
+  --teal-light:#ecfdf5;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--dark);line-height:1.55;}
+.wrap{max-width:720px;margin:0 auto;padding:32px 20px 80px;}
+
+header{text-align:center;margin-bottom:36px;}
+header .kicker{color:var(--gold);font-weight:700;letter-spacing:.08em;font-size:13px;text-transform:uppercase;}
+header h1{font-size:28px;margin:6px 0 4px;font-weight:700;}
+header p{color:var(--grey);margin:0;font-size:15px;}
+
+section{background:#fff;border:1px solid var(--border);border-radius:12px;padding:24px 24px 26px;margin-bottom:20px;}
+section h2{font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:8px;}
+section .step-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#fff;font-size:13px;font-weight:700;flex-shrink:0;}
+section .sub{color:var(--grey);font-size:14px;margin:0 0 18px;}
+
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px;}
+label:first-of-type{margin-top:0;}
+input[type=text],textarea{width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:15px;font-family:inherit;background:#fffefc;resize:vertical;}
+textarea{min-height:56px;}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--gold-light);border-color:var(--gold);}
+
+.save-row{margin-top:18px;display:flex;align-items:center;gap:12px;}
+button.primary{background:var(--gold);color:#fff;border:none;padding:10px 18px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;}
+button.primary:hover{opacity:.92;}
+.saved-flag{font-size:13px;color:var(--ok);font-weight:600;opacity:0;transition:opacity .2s;}
+.saved-flag.show{opacity:1;}
+button.clearbtn{background:none;border:none;color:var(--grey);font-size:13px;text-decoration:underline;cursor:pointer;padding:0;margin-left:auto;}
+button.reset-fixed{position:fixed;top:14px;right:16px;z-index:999;background:#fff;border:1px solid #d0d0d0;border-radius:6px;padding:6px 12px;font-size:13px;color:#888;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12);}
+button.reset-fixed:hover{color:#c0392b;border-color:#c0392b;}
+
+.locked{text-align:center;padding:18px 10px;border:1.5px dashed var(--border);border-radius:10px;color:var(--grey);font-size:14px;}
+.locked .lockrow{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap;}
+.locked input[type=text]{max-width:180px;text-align:center;letter-spacing:.05em;}
+.locked button{background:var(--dark);color:#fff;border:none;padding:10px 16px;border-radius:8px;font-weight:600;cursor:pointer;font-size:14px;}
+.error{color:#b23b3b;font-size:13px;margin-top:8px;display:none;}
+
+.promptbox{display:none;}
+.promptbox.show{display:block;}
+.promptbox pre{white-space:pre-wrap;word-wrap:break-word;background:var(--gold-light);border:1px solid var(--border);border-radius:8px;padding:14px 16px;font-family:inherit;font-size:14.5px;margin:10px 0 12px;}
+
+.recap{background:var(--gold-light);border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin:0 0 20px;}
+.recap .recap-label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.recap .recap-field{font-size:14.5px;margin-bottom:10px;}
+.recap .recap-field:last-child{margin-bottom:0;}
+.recap .recap-field strong{display:block;font-size:12.5px;font-weight:600;color:var(--grey);margin-bottom:2px;}
+.brief-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 4px;}
+@media(max-width:600px){.brief-compare{grid-template-columns:1fr;}}
+.brief-col{background:var(--gold-light);border:1px solid var(--border);border-radius:8px;padding:14px 16px;}
+.brief-col .recap-label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.brief-col .recap-field{font-size:13.5px;margin-bottom:8px;}
+.brief-col .recap-field:last-child{margin-bottom:0;}
+.brief-col .recap-field strong{display:block;font-size:12px;font-weight:600;color:var(--grey);margin-bottom:2px;}
+.download-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#f5f5f5;border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-top:24px;}
+.download-cta strong{font-size:15px;}
+@media(max-width:600px){.download-cta{flex-direction:column;align-items:flex-start;}}
+
+.copybtn{background:#fff;border:1px solid var(--gold);color:var(--gold);padding:8px 14px;border-radius:8px;font-weight:600;font-size:13.5px;cursor:pointer;}
+.copybtn.copied{background:var(--ok);border-color:var(--ok);color:#fff;}
+.wrapup-label{font-size:13px;font-weight:600;color:var(--dark);margin:16px 0 4px;padding-top:12px;border-top:1px dashed var(--border);}
+
+.stagegroup{margin-bottom:26px;}
+.stagegroup:last-child{margin-bottom:0;}
+.stagegroup h3{font-size:15.5px;margin:0 0 3px;}
+.stagegroup .stage-sub{font-size:13.5px;color:var(--grey);margin:0 0 10px;}
+.stage-content{display:none;}
+.stage-content.show{display:block;}
+
+button.genbtn{background:var(--dark);color:#fff;border:none;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;cursor:pointer;margin-bottom:12px;margin-right:8px;}
+button.genbtn:hover{opacity:.9;}
+
+.optionrow{display:flex;flex-direction:column;gap:8px;margin-top:6px;}
+.optionrow label.radio,.optionrow label.check{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5px;border:1px solid var(--border);border-radius:8px;padding:9px 12px;cursor:pointer;}
+.optionrow input[type=radio],.optionrow input[type=checkbox]{width:16px;height:16px;}
+
+.scenario{background:var(--gold-light);border:1px solid var(--gold);border-radius:12px;padding:20px 22px;margin-bottom:20px;}
+.scenario .tag{color:var(--gold);font-weight:700;letter-spacing:.06em;font-size:12px;text-transform:uppercase;margin-bottom:6px;}
+.scenario p{margin:0 0 10px;font-size:15.5px;line-height:1.6;color:var(--dark);}
+.scenario p:last-child{margin-bottom:0;}
+.scenario .scenario-note{font-size:13.5px;color:#6b5a3f;border-top:1px solid #e4d3ae;padding-top:12px;margin-top:14px;line-height:1.55;}
+
+/* Part dividers */
+.part-divider{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin-bottom:4px;display:flex;align-items:center;gap:14px;}
+.part-badge{display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:48px;border-radius:8px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#fff;padding:0 10px;}
+.part-badge.p1{background:var(--gold);}
+.part-badge.p2{background:var(--teal);}
+.part-divider h3{font-size:16px;margin:0 0 2px;font-weight:700;}
+.part-divider p{font-size:13.5px;color:var(--grey);margin:0;}
+
+/* New V2 elements */
+.concept{background:var(--blue-light);border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:12px 16px;margin:0 0 12px;font-size:14px;line-height:1.6;}
+.concept strong{color:var(--blue);}
+
+.example-box{background:#f8f9fa;border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin:0 0 16px;font-size:13.5px;color:var(--grey);line-height:1.6;}
+.example-box .ex-tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);margin-bottom:4px;}
+
+.workspace{background:#fafafa;border:1.5px dashed var(--border);border-radius:8px;padding:16px;margin:20px 0 0;}
+.workspace .ws-label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);margin-bottom:8px;}
+.workspace textarea{background:#fff;min-height:90px;}
+
+.reflect-box{background:var(--gold-light);border:1px solid #d4a853;border-radius:8px;padding:14px 16px;margin-top:16px;}
+.reflect-box .ref-label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.reflect-box .ref-q{font-size:14px;font-weight:600;color:var(--dark);margin:0 0 10px;line-height:1.5;}
+.reflect-box textarea{background:#fff;}
+
+.setup-box{background:var(--blue-light);border:1px solid #bfdbfe;border-radius:10px;padding:16px 18px;margin-bottom:24px;}
+.setup-box .setup-label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-bottom:6px;}
+.setup-box p{font-size:14px;color:var(--dark);margin:0 0 12px;line-height:1.6;}
+
+.checkpoint-box{background:#fff;border:1px solid var(--border);border-radius:10px;padding:20px;margin-top:24px;}
+.checkpoint-box h3{font-size:16px;margin:0 0 4px;}
+.checkpoint-box .sub{font-size:14px;color:var(--grey);margin:0 0 16px;}
+.move-plan-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--gold-light);border:2px solid var(--gold);border-radius:12px;padding:20px 24px;margin-top:28px;}
+.move-plan-cta .move-plan-text strong{display:block;font-size:15px;margin-bottom:3px;}
+.move-plan-cta .move-plan-text span{font-size:13.5px;color:var(--grey);}
+@media(max-width:600px){.move-plan-cta{flex-direction:column;align-items:flex-start;}}
+.windup-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#f0f4f0;border:2px solid #6a9f6a;border-radius:12px;padding:20px 24px;margin-top:28px;}
+.windup-cta .windup-text strong{display:block;font-size:15px;margin-bottom:3px;}
+.windup-cta .windup-text span{font-size:13.5px;color:var(--grey);}
+@media(max-width:600px){.windup-cta{flex-direction:column;align-items:flex-start;}}
+
+footer{text-align:center;color:var(--grey);font-size:12.5px;margin-top:30px;}
+</style>
+</head>
+<body>
+<button class="reset-fixed" onclick="clearAll()" title="Reset — clear all responses">↺ Reset</button>
+<div class="wrap">
+
+<header>
+  <div class="kicker">AI for Project Management · Thematic AI/ML Course, SVPNPA · 8 December 2024</div>
+  <h1>AI as Your Thinking and Planning Partner</h1>
+  <p>From idea to implementation plan — in one session</p>
+</header>
+
+<div class="scenario">
+  <div class="tag">How this works</div>
+  <p>Think of a project you are currently working on or planning — an initiative, a new system, a training programme, or any significant piece of work. This session has two parts.</p>
+  <p><strong>Part 1</strong> helps you examine whether the idea is sound. <strong>Part 2</strong> helps you plan how to actually deliver it.</p>
+  <p class="scenario-note">Begin by recording your project below. Keep one AI conversation running throughout each part — do not start a new conversation for each stage.</p>
+</div>
+
+<!-- SECTION 1: YOUR PROJECT -->
+<section id="partA">
+  <h2><span class="step-num">1</span>Your project</h2>
+  <p class="sub">Record your project below without using AI. A brief, considered response is sufficient at this stage.</p>
+
+  <label for="role">Your role and organisation</label>
+  <textarea id="role" rows="1" style="min-height:40px;" placeholder="e.g. SP, Cyber Crime Division, Maharashtra Police | Deputy Director, NCRB | Research Officer, BPRD"></textarea>
+
+  <label for="audience">Who is this project for?</label>
+  <textarea id="audience" rows="1" style="min-height:40px;" placeholder="e.g. District police stations across the state"></textarea>
+
+  <label for="project">Project name or title</label>
+  <textarea id="project" rows="1" style="min-height:40px;" placeholder="e.g. District CCTV monitoring and rapid response system"></textarea>
+
+  <label for="problem">Problem statement — what problem are you trying to solve, and for whom?</label>
+  <textarea id="problem" placeholder="e.g. Crime incidents in high-footfall areas often go undetected until after the event..."></textarea>
+
+  <label for="mechanism">Proposed approach — how does this project address the problem?</label>
+  <textarea id="mechanism" placeholder="e.g. Install 40 cameras at high-risk locations connected to a 24-hour monitoring room..."></textarea>
+
+  <div class="save-row">
+    <button class="primary" onclick="saveA()">Save my project</button>
+    <span class="saved-flag" id="flagA">Saved</span>
+    <button class="clearbtn" onclick="clearAll()">Clear all</button>
+  </div>
+</section>
+
+<!-- BEFORE YOU BEGIN -->
+<div class="scenario" style="margin-bottom:0;">
+  <div class="tag">Before you begin</div>
+  <p>Open Claude and create a new Project. If you have any relevant documents — a DPR draft, policy note, previous assessment — upload them to the project's knowledge base. You will run your entire session within this project.</p>
+</div>
+
+<!-- PART 1 DIVIDER -->
+<div class="part-divider">
+  <div class="part-badge p1">Part 1</div>
+  <div>
+    <h3>Is this the right idea?</h3>
+    <p>Use AI to examine your proposal before committing to it. Run all four stages within your Claude Project.</p>
+  </div>
+</div>
+
+<!-- SECTION 2: THINK IT THROUGH -->
+<section id="partB" style="display:none;">
+  <h2><span class="step-num">2</span>Think it through with AI</h2>
+  <p class="sub">Work through each stage in sequence. Keep one AI conversation running throughout.</p>
+
+  <!-- A: FRAME -->
+  <div class="stagegroup">
+    <div class="locked" id="lock-frame">
+      <span>Stage locked — enter passcode to reveal</span>
+      <div class="lockrow">
+        <input type="text" placeholder="Passcode" onkeydown="if(event.key==='Enter')unlockStage(this,'frame')">
+        <button onclick="unlockStage(this,'frame')">Unlock</button>
+      </div>
+      <div class="error">Incorrect passcode.</div>
+    </div>
+    <div class="stage-content" id="content-frame">
+      <h3>A. Understand the problem</h3>
+      <p class="stage-sub">Before evaluating the project, establish whether the problem is correctly understood. A project built on a misdiagnosed problem will not deliver the intended outcome, however well it is designed.</p>
+      <button class="genbtn" onclick="generateV1('frame')">Generate prompt</button>
+      <div class="promptbox" id="box-frame">
+        <pre id="text-frame"></pre>
+        <button class="copybtn" onclick="copyEl('text-frame',this)">Copy prompt</button>
+        <div class="reflect-box">
+          <div class="ref-label">Reflect</div>
+          <p class="ref-q">What happened to your understanding of the problem?</p>
+          <div class="optionrow" style="margin-bottom:12px;">
+            <label class="radio"><input type="radio" name="poll-frame" value="A" onchange="savePoll('poll-frame')"> AI largely confirmed my original problem definition.</label>
+            <label class="radio"><input type="radio" name="poll-frame" value="B" onchange="savePoll('poll-frame')"> AI helped me articulate the problem more precisely.</label>
+            <label class="radio"><input type="radio" name="poll-frame" value="C" onchange="savePoll('poll-frame')"> AI identified an important aspect I had overlooked.</label>
+            <label class="radio"><input type="radio" name="poll-frame" value="D" onchange="savePoll('poll-frame')"> AI made me question whether I was solving the right problem.</label>
+          </div>
+          <label style="font-weight:500;font-size:14px;margin:0 0 4px;display:block;">What was the most important question or consideration raised?</label>
+          <textarea id="ref-frame" onblur="saveWs('ref-frame')" rows="2" placeholder="e.g. I had defined the problem as 'lack of CCTV' when the real problem is 'incidents go undetected and unresponded to.'"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B: EXPAND -->
+  <div class="stagegroup">
+    <div class="locked" id="lock-expand">
+      <span>Stage locked — enter passcode to reveal</span>
+      <div class="lockrow">
+        <input type="text" placeholder="Passcode" onkeydown="if(event.key==='Enter')unlockStage(this,'expand')">
+        <button onclick="unlockStage(this,'expand')">Unlock</button>
+      </div>
+      <div class="error">Incorrect passcode.</div>
+    </div>
+    <div class="stage-content" id="content-expand">
+      <h3>B. Broaden the possibilities</h3>
+      <p class="stage-sub">Settling on the first solution without comparison risks overlooking a more effective one. Examine the range of alternatives before committing to your approach.</p>
+      <button class="genbtn" onclick="generateV1('expand')">Generate prompt</button>
+      <div class="promptbox" id="box-expand">
+        <pre id="text-expand"></pre>
+        <button class="copybtn" onclick="copyEl('text-expand',this)">Copy prompt</button>
+        <div class="reflect-box">
+          <div class="ref-label">Reflect</div>
+          <p class="ref-q">How did AI's alternatives compare with your original proposal?</p>
+          <div class="optionrow" style="margin-bottom:12px;">
+            <label class="radio"><input type="radio" name="poll-expand" value="A" onchange="savePoll('poll-expand')"> Mostly variations of my existing idea.</label>
+            <label class="radio"><input type="radio" name="poll-expand" value="B" onchange="savePoll('poll-expand')"> Different ideas, but not practically useful.</label>
+            <label class="radio"><input type="radio" name="poll-expand" value="C" onchange="savePoll('poll-expand')"> At least one credible alternative worth considering.</label>
+            <label class="radio"><input type="radio" name="poll-expand" value="D" onchange="savePoll('poll-expand')"> An alternative that may be better than my original solution.</label>
+          </div>
+          <label style="font-weight:500;font-size:14px;margin:0 0 4px;display:block;">Which alternative, if any, deserves serious consideration, and why?</label>
+          <textarea id="ref-expand" onblur="saveWs('ref-expand')" rows="2" placeholder="..."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C: CHALLENGE -->
+  <div class="stagegroup">
+    <div class="locked" id="lock-challenge">
+      <span>Stage locked — enter passcode to reveal</span>
+      <div class="lockrow">
+        <input type="text" placeholder="Passcode" onkeydown="if(event.key==='Enter')unlockStage(this,'challenge')">
+        <button onclick="unlockStage(this,'challenge')">Unlock</button>
+      </div>
+      <div class="error">Incorrect passcode.</div>
+    </div>
+    <div class="stage-content" id="content-challenge">
+      <h3>C. Challenge your own thinking</h3>
+      <p class="stage-sub">Ask AI to argue that you are wrong — surface the assumptions your proposal depends on and what evidence would justify redesigning it.</p>
+      <button class="genbtn" onclick="generateV1('challenge')">Generate prompt</button>
+      <div class="promptbox" id="box-challenge">
+        <pre id="text-challenge"></pre>
+        <button class="copybtn" onclick="copyEl('text-challenge',this)">Copy prompt</button>
+        <div class="reflect-box">
+          <div class="ref-label">Reflect</div>
+          <p class="ref-q">What was your honest reaction to AI's strongest criticism?</p>
+          <div class="optionrow" style="margin-bottom:12px;">
+            <label class="radio"><input type="radio" name="poll-challenge" value="A" onchange="savePoll('poll-challenge')"> It exposed a genuine weakness I had not considered.</label>
+            <label class="radio"><input type="radio" name="poll-challenge" value="B" onchange="savePoll('poll-challenge')"> It felt plausible but I need more evidence to judge.</label>
+            <label class="radio"><input type="radio" name="poll-challenge" value="C" onchange="savePoll('poll-challenge')"> It did not apply to my specific situation.</label>
+          </div>
+          <label style="font-weight:500;font-size:14px;margin:14px 0 4px;display:block;">What was the strongest criticism, and how did you evaluate it?</label>
+          <textarea id="ref-challenge" onblur="saveWs('ref-challenge')" rows="2" placeholder="..."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D: INTERVIEW -->
+  <div class="stagegroup">
+    <div class="locked" id="lock-interview">
+      <span>Stage locked — enter passcode to reveal</span>
+      <div class="lockrow">
+        <input type="text" placeholder="Passcode" onkeydown="if(event.key==='Enter')unlockStage(this,'interview')">
+        <button onclick="unlockStage(this,'interview')">Unlock</button>
+      </div>
+      <div class="error">Incorrect passcode.</div>
+    </div>
+    <div class="stage-content" id="content-interview">
+      <h3>D. Let AI interview you</h3>
+      <p class="stage-sub">When AI asks the questions and you supply the answers, you are forced to articulate how the proposal would actually work — not how you hope it will. AI does not know what happens on the ground in your context; your answers to its questions are where the real thinking happens. This surfaces assumptions and gaps that asking AI for analysis rarely reveals.</p>
+      <button class="genbtn" onclick="generateV1('interview')">Generate prompt</button>
+      <div class="promptbox" id="box-interview">
+        <pre id="text-interview"></pre>
+        <button class="copybtn" onclick="copyEl('text-interview',this)">Copy prompt</button>
+        <p class="wrapup-label">To close the interview: use this prompt when your facilitator signals time is up.</p>
+        <pre id="text-interview-wrapup"></pre>
+        <button class="copybtn" onclick="copyEl('text-interview-wrapup',this,'Copy wrap-up')">Copy wrap-up</button>
+        <div class="reflect-box">
+          <div class="ref-label">Reflect</div>
+          <p class="ref-q">What did the interview reveal as the main gap in your proposal? <span style="font-weight:400;font-size:13px;color:var(--grey)">Select all that apply.</span></p>
+          <div class="optionrow" style="margin-bottom:12px;">
+            <label class="check"><input type="checkbox" name="poll-interview" value="coordination" onchange="savePoll('poll-interview')"> Coordination — depends on another department or actor who hasn't committed</label>
+            <label class="check"><input type="checkbox" name="poll-interview" value="lastmile" onchange="savePoll('poll-interview')"> Last-mile implementation — day-to-day mechanics not worked out</label>
+            <label class="check"><input type="checkbox" name="poll-interview" value="sustainability" onchange="savePoll('poll-interview')"> Sustainability — no plan for after launch: maintenance, budget, supervision</label>
+            <label class="check"><input type="checkbox" name="poll-interview" value="behaviour" onchange="savePoll('poll-interview')"> Behavioural assumptions — people won't act as assumed</label>
+            <label class="check"><input type="checkbox" name="poll-interview" value="sequencing" onchange="savePoll('poll-interview')"> Sequencing or dependencies — a critical step could stall the rest</label>
+            <label class="check"><input type="checkbox" name="poll-interview" value="capacity" onchange="savePoll('poll-interview')"> Capacity — people, skills, or resources not clearly in place</label>
+            <label class="check"><input type="checkbox" name="poll-interview" value="legal" onchange="savePoll('poll-interview')"> Legal or procedural constraints — rules, approvals, or jurisdictional limits not fully accounted for</label>
+          </div>
+          <label style="font-weight:500;font-size:14px;margin:14px 0 4px;display:block;">What will you change or investigate further as a result?</label>
+          <textarea id="ref-interview" onblur="saveWs('ref-interview')" rows="2" placeholder="..."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOVE TO PLANNING CTA -->
+  <div id="move-plan-cta">
+    <div class="locked" id="lock-plan">
+      <span>Stage locked — enter passcode to reveal</span>
+      <div class="lockrow">
+        <input type="text" placeholder="Passcode" onkeydown="if(event.key==='Enter')unlockStage(this,'plan')">
+        <button onclick="unlockStage(this,'plan')">Unlock</button>
+      </div>
+      <div class="error">Incorrect passcode.</div>
+    </div>
+    <div class="stage-content" id="content-plan">
+      <div class="move-plan-cta">
+        <div class="move-plan-text">
+          <strong>Finished with Part 1?</strong>
+          <span>Review and update your brief before moving to planning.</span>
+        </div>
+        <button class="genbtn" onclick="moveToPlan()">Move to planning →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKPOINT -->
+  <div class="checkpoint-box" id="checkpoint-box" style="display:none;">
+    <h3>Before moving to planning</h3>
+    <p class="sub">Having examined your proposal from multiple angles, confirm your position and update your brief before moving on.</p>
+
+    <div class="recap" style="margin-bottom:16px;">
+      <div class="recap-label">Your original brief</div>
+      <div class="recap-field"><strong>Role</strong><span id="ck-recap-role"></span></div>
+      <div class="recap-field"><strong>Project for</strong><span id="ck-recap-audience"></span></div>
+      <div class="recap-field"><strong>Project</strong><span id="ck-recap-project"></span></div>
+      <div class="recap-field"><strong>Problem</strong><span id="ck-recap-problem"></span></div>
+      <div class="recap-field"><strong>Proposed approach</strong><span id="ck-recap-mechanism"></span></div>
+    </div>
+
+    <label>Are you going ahead with this project?</label>
+    <div class="optionrow">
+      <label class="radio"><input type="radio" name="checkpoint" value="yes" onchange="saveCheckpoint()"> Yes — going ahead as proposed</label>
+      <label class="radio"><input type="radio" name="checkpoint" value="adjusted" onchange="saveCheckpoint()"> Yes — going ahead with adjustments</label>
+      <label class="radio"><input type="radio" name="checkpoint" value="reconsider" onchange="saveCheckpoint()"> I need to reconsider before proceeding</label>
+    </div>
+
+    <div style="margin-top:18px;border-top:1px solid var(--border);padding-top:16px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);margin-bottom:6px;">Revised brief</div>
+      <p style="font-size:13.5px;color:var(--grey);margin:0 0 12px;">Your original brief has been copied below. Update your problem definition and approach based on what Part 1 revealed. This revised version will be used in Part 2.</p>
+      <label for="rev-role">Role and organisation</label>
+      <textarea id="rev-role" onblur="saveCheckpoint()" rows="1" style="min-height:40px;"></textarea>
+      <label for="rev-audience" style="margin-top:10px;">Who is this project for?</label>
+      <textarea id="rev-audience" onblur="saveCheckpoint()" rows="1" style="min-height:40px;"></textarea>
+      <label for="rev-project" style="margin-top:10px;">Project name or title</label>
+      <textarea id="rev-project" onblur="saveCheckpoint()" rows="1" style="min-height:40px;"></textarea>
+      <label for="rev-problem" style="margin-top:10px;">Problem statement</label>
+      <textarea id="rev-problem" onblur="saveCheckpoint()" rows="3"></textarea>
+      <label for="rev-mechanism" style="margin-top:10px;">Proposed approach</label>
+      <textarea id="rev-mechanism" onblur="saveCheckpoint()" rows="3"></textarea>
+      <div style="margin-top:12px;">
+        <button class="copybtn" onclick="copyOriginalToRevised()">Copy from original</button>
+      </div>
+    </div>
+
+    <label for="checkpoint-note" style="margin-top:16px;">Any other notes <span style="font-weight:400;color:var(--grey);font-size:12px;">(optional)</span></label>
+    <textarea id="checkpoint-note" onblur="saveCheckpoint()" rows="2"></textarea>
+  </div>
+</section>
+
+<!-- PART 2 DIVIDER -->
+<div class="part-divider" id="part2-divider" style="display:none;">
+  <div class="part-badge p2">Part 2</div>
+  <div>
+    <h3>How do you actually do it?</h3>
+    <p>Turn your examined idea into a credible implementation plan. Continue in the same Claude Project — it already has your context.</p>
+  </div>
+</div>
+
+<!-- SECTION 3: BUILD YOUR PLAN -->
+<section id="partC" style="display:none;">
+  <h2><span class="step-num">3</span>Build your plan with AI</h2>
+  <p class="sub">Three stages, one continuing Claude Project conversation. Use the setup prompt first to give Claude your context.</p>
+
+  <!-- SETUP -->
+  <div class="setup-box" id="setup-box">
+    <div class="setup-label">Continue in the same conversation</div>
+    <p>Use this prompt in the same conversation to signal that you are moving to planning. Claude will carry forward everything from Part 1 — including what the interview and challenge stages revealed.</p>
+    <p>Claude will build a <strong>Project Plan document</strong> in your project as you work through each stage. You can edit any section of the document directly, or leave a comment on a specific part — Claude will revise it based on your feedback. Treat it as a live working document, not a final output.</p>
+    <button class="genbtn" onclick="generateSetup()">Generate setup prompt</button>
+    <div class="promptbox" id="box-setup"><pre id="text-setup"></pre><button class="copybtn" onclick="copyEl('text-setup',this)">Copy prompt</button></div>
+  </div>
+
+  <!-- E: DECOMPOSE -->
+  <div class="stagegroup" id="sg-decompose">
+    <div class="locked" id="lock-decompose">
+      <span>Stage locked — enter passcode to reveal</span>
+      <div class="lockrow">
+        <input type="text" placeholder="Passcode" onkeydown="if(event.key==='Enter')unlockStage(this,'decompose')">
+        <button onclick="unlockStage(this,'decompose')">Unlock</button>
+      </div>
+      <div class="error">Incorrect passcode.</div>
+    </div>
+    <div class="stage-content" id="content-decompose">
+      <h3>E. Decompose the work</h3>
+      <div class="concept"><strong>Concept:</strong> A project becomes manageable when you can name exactly what it must produce. Before organising the work, clarify what the work is — in terms of deliverables, not activities.</div>
+      <div class="example-box">
+        <div class="ex-tag">Example</div>
+        "Set up the cybercrime cell" is not a deliverable. "Trained officers", "equipped investigation room", and "written SOPs for digital evidence handling" are. The difference matters: you can assign, budget, and verify a deliverable.
+      </div>
+      <p class="stage-sub">Use these prompts in sequence. Start broad — do not generate a full task list immediately.</p>
+
+      <button class="genbtn" onclick="showPlanning('decompose1')">Prompt 1 — Three views of the project</button>
+      <div class="promptbox" id="box-decompose1"><pre id="text-decompose1"></pre><button class="copybtn" onclick="copyEl('text-decompose1',this)">Copy prompt</button></div>
+
+      <button class="genbtn" onclick="showPlanning('decompose2')">Prompt 2 — Work Breakdown Structure</button>
+      <div class="promptbox" id="box-decompose2">
+        <pre id="text-decompose2"></pre>
+        <button class="copybtn" onclick="copyEl('text-decompose2',this)">Copy prompt</button>
+        <div class="reflect-box">
+          <div class="ref-label">Reflect</div>
+          <p class="ref-q">Which work package in your breakdown is most uncertain — where you do not yet know what "done" looks like?</p>
+          <textarea id="ref-decompose" onblur="saveWs('ref-decompose')" rows="2" placeholder="Your answer..."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- F: ORGANISE -->
+  <div class="stagegroup" id="sg-organise">
+    <div class="locked" id="lock-organise">
+      <span>Stage locked — enter passcode to reveal</span>
+      <div class="lockrow">
+        <input type="text" placeholder="Passcode" onkeydown="if(event.key==='Enter')unlockStage(this,'organise')">
+        <button onclick="unlockStage(this,'organise')">Unlock</button>
+      </div>
+      <div class="error">Incorrect passcode.</div>
+    </div>
+    <div class="stage-content" id="content-organise">
+      <h3>F. Organise the work</h3>
+      <div class="concept"><strong>Concept:</strong> A list of deliverables is not an implementation plan. Activities have dependencies, owners, and timelines. Organising the work means making those explicit — and finding where the plan could stall before you start.</div>
+      <div class="example-box">
+        <div class="ex-tag">Example</div>
+        In a CCTV monitoring project, the software integration cannot begin until the cameras are installed. The training cannot happen until the monitoring room is ready. If those dependencies are not mapped, delays compound silently until the go-live date becomes impossible.
+      </div>
+
+      <button class="genbtn" onclick="showPlanning('organise1')">Prompt 1 — Dependencies and sequencing</button>
+      <div class="promptbox" id="box-organise1"><pre id="text-organise1"></pre><button class="copybtn" onclick="copyEl('text-organise1',this)">Copy prompt</button></div>
+
+      <button class="genbtn" onclick="showPlanning('organise2')">Prompt 2 — Rough schedule</button>
+      <div class="promptbox" id="box-organise2"><pre id="text-organise2"></pre><button class="copybtn" onclick="copyEl('text-organise2',this)">Copy prompt</button></div>
+
+      <button class="genbtn" onclick="showPlanning('organise3')">Prompt 3 — Ownership and resources</button>
+      <div class="promptbox" id="box-organise3">
+        <pre id="text-organise3"></pre>
+        <button class="copybtn" onclick="copyEl('text-organise3',this)">Copy prompt</button>
+        <div class="reflect-box">
+          <div class="ref-label">Reflect</div>
+          <p class="ref-q">Which dependency in your plan is the single biggest risk — and what would you do if it slipped?</p>
+          <textarea id="ref-organise" onblur="saveWs('ref-organise')" rows="2" placeholder="Your answer..."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- G: STRESS-TEST -->
+  <div class="stagegroup" id="sg-stresstest">
+    <div class="locked" id="lock-stresstest">
+      <span>Stage locked — enter passcode to reveal</span>
+      <div class="lockrow">
+        <input type="text" placeholder="Passcode" onkeydown="if(event.key==='Enter')unlockStage(this,'stresstest')">
+        <button onclick="unlockStage(this,'stresstest')">Unlock</button>
+      </div>
+      <div class="error">Incorrect passcode.</div>
+    </div>
+    <div class="stage-content" id="content-stresstest">
+      <h3>G. Stress-test the plan</h3>
+      <div class="concept"><strong>Concept:</strong> A complete-looking plan can still fail for reasons that were never examined. This stage works backward from failure — not to be pessimistic, but to find the assumptions you are carrying without realising it.</div>
+      <div class="example-box">
+        <div class="ex-tag">Example</div>
+        A district crime mapping system was implemented and worked technically. It failed because no one had decided who was responsible for updating the data. It became stale within two months. The plan had no owner for a critical ongoing task.
+      </div>
+
+      <button class="genbtn" onclick="showPlanning('stresstest1')">Prompt — Premortem</button>
+      <div class="promptbox" id="box-stresstest1">
+        <pre id="text-stresstest1"></pre>
+        <button class="copybtn" onclick="copyEl('text-stresstest1',this)">Copy prompt</button>
+        <div class="reflect-box">
+          <div class="ref-label">Reflect</div>
+          <p class="ref-q">What is the one thing you will do differently in how you present or manage this project, based on what this exercise revealed?</p>
+          <textarea id="ref-stresstest" onblur="saveWs('ref-stresstest')" rows="2" placeholder="Your answer..."></textarea>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- H: WINDUP -->
+  <div class="stagegroup" id="sg-windup">
+    <div class="locked" id="lock-windup">
+      <span>Stage locked — enter passcode to reveal</span>
+      <div class="lockrow">
+        <input type="text" placeholder="Passcode" onkeydown="if(event.key==='Enter')unlockStage(this,'windup')">
+        <button onclick="unlockStage(this,'windup')">Unlock</button>
+      </div>
+      <div class="error">Incorrect passcode.</div>
+    </div>
+    <div class="stage-content" id="content-windup">
+      <div class="windup-cta">
+        <div class="windup-text">
+          <strong>Done with Part 2?</strong>
+          <span>Generate a closing action list from everything you've built together.</span>
+        </div>
+        <button class="genbtn" onclick="showPlanning('windup')">Windup prompt →</button>
+      </div>
+      <div class="promptbox" id="box-windup"><pre id="text-windup"></pre><button class="copybtn" onclick="copyEl('text-windup',this)">Copy prompt</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: FINAL REFLECTION -->
+<section id="partD" style="display:none;">
+  <h2><span class="step-num">4</span>Final reflection</h2>
+  <div class="promptbox show" id="box-writeback">
+    <p class="sub" style="margin-top:0;">The AI's part is done. This is your record — written by you, for you.</p>
+
+    <label style="margin-top:0;">What was most valuable about working through this with AI? <span style="font-weight:400;font-size:12px;color:var(--grey)">Select all that apply.</span></label>
+    <div class="optionrow">
+      <label class="check"><input type="checkbox" name="final" value="questioning" onchange="saveFinal()"> The questioning — it surfaced assumptions I had not examined</label>
+      <label class="check"><input type="checkbox" name="final" value="structure" onchange="saveFinal()"> The structure — it gave a rigour to planning I would not have applied alone</label>
+      <label class="check"><input type="checkbox" name="final" value="speed" onchange="saveFinal()"> The speed — it compressed days of thinking into one session</label>
+      <label class="check"><input type="checkbox" name="final" value="gaps" onchange="saveFinal()"> The gaps it found — risks and dependencies I had overlooked</label>
+    </div>
+
+    <label for="final-note" style="margin-top:18px;">What would you tell someone starting a similar project, based on what this exercise revealed?</label>
+    <textarea id="final-note" onblur="saveFinal()" placeholder="e.g. The hardest part is not the technology — it is the human system around it. Build the accountability structure before you build anything else."></textarea>
+
+    <div class="download-cta">
+      <div>
+        <strong>Save your session notes</strong>
+        <p class="sub" style="margin:4px 0 0;">Your original brief, revised brief, planning notes from each stage, and your final position — in one document.</p>
+      </div>
+      <button class="primary" onclick="downloadSummary()">Download summary →</button>
+    </div>
+  </div>
+</section>
+
+<footer>AI as Your Thinking and Planning Partner</footer>
+</div>
+
+<script>
+// ---- SUPABASE ----
+const _SB_URL = 'https://kuobvottykgquubotwhz.supabase.co';
+const _SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt1b2J2b3R0eWtncXV1Ym90d2h6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyODEwODEsImV4cCI6MjExMTg1NzA4MX0.P6qQh6Nvi5zwr_ccQLWwz2KzweMKFPwuK7bUiB8aIII';
+const sb = window.supabase.createClient(_SB_URL, _SB_KEY);
+const BATCH_ID = 'SVPNPA-DEC2024';
+
+function getOrCreatePID(){
+  let pid = localStorage.getItem('v2_pid');
+  if(!pid){ pid = 'p-' + Math.random().toString(36).slice(2,10) + Date.now().toString(36); localStorage.setItem('v2_pid', pid); }
+  return pid;
+}
+getOrCreatePID();
+
+async function sbUpsertProposal(){
+  try{
+    await sb.from('proposals').upsert(
+      {pid: localStorage.getItem('v2_pid'), batch_id: BATCH_ID,
+       role: val('role'), audience: val('audience'), project: val('project'),
+       problem: val('problem'), mechanism: val('mechanism')},
+      {onConflict: 'pid,batch_id'}
+    );
+  }catch(e){ console.error('SB proposal error',e); }
+}
+
+async function sbUpsertStage(stage, poll_value, reflection){
+  try{
+    await sb.from('stage_responses').upsert(
+      {pid: localStorage.getItem('v2_pid'), batch_id: BATCH_ID,
+       stage, poll_value: poll_value||null, reflection: reflection||null,
+       updated_at: new Date().toISOString()},
+      {onConflict: 'pid,batch_id,stage'}
+    );
+  }catch(e){ console.error('SB stage error',e); }
+}
+
+// ---- PASSCODES ----
+// One code per stage group. Change these to your session codes.
+// Set to '' or remove to leave a stage unlocked.
+const STAGE_CODES = {
+  frame:      'FRAME45',
+  expand:     'EXPAND88',
+  challenge:  'CHALLENGE76',
+  interview:  'INTERVIEW58',
+  decompose:  'DECOMPOSE12',
+  organise:   'ORGANISE34',
+  stresstest: 'STRESS67',
+  windup:     'WINDUP89',
+  plan:       'PLAN99'
+};
+
+function unlockStage(el, stage){
+  const wrap = el.closest('.locked');
+  const input = wrap.querySelector('input[type=text]');
+  const err = wrap.querySelector('.error');
+  const code = STAGE_CODES[stage];
+  if(!code || input.value.trim().toUpperCase() === code.toUpperCase()){
+    wrap.style.display = 'none';
+    err.style.display = 'none';
+    document.getElementById('content-'+stage).classList.add('show');
+    try{ localStorage.setItem('v2_unlocked_'+stage,'1'); } catch(e){}
+    gtag('event','stage_unlock',{stage:stage});
+  } else {
+    err.style.display = 'block';
+    input.value = '';
+    input.focus();
+  }
+}
+
+// ---- DUMMY DATA ----
+// Pre-fills fields on first load so the demo page shows a complete worked example.
+const DUMMY = {
+  project: "District CCTV Monitoring and Rapid Response System",
+  problem: "Crime incidents in high-footfall areas often go undetected until after the event, because CCTV feeds are not monitored systematically and there is no real-time link between camera operators and patrol units. When an incident is reported, the nearest available vehicle is dispatched without visibility into what is developing on the ground. Evidence from cameras is frequently retrieved too late to be useful in court.",
+  mechanism: "Install 40 cameras at identified high-risk locations across the district, connected to a 24-hour centralised monitoring room. Operators monitor live feeds and can direct the nearest Dial 100 vehicle to any developing incident using an integrated dispatch interface. Footage is retained for 30 days and tagged by location and time for rapid retrieval.",
+  checkpoint: "adjusted",
+  'checkpoint-note': "Confirmed the project is worth doing, but the interview surfaced that I had not thought through the staffing model for night shifts or the supervision structure for the monitoring room. The technical side was clearer in my mind than the human side.",
+  'ref-decompose': "The monitoring room staffing — specifically the night shift and weekend rosters. 'Monitoring room ready' means nothing if there is no one trained and rostered to sit in it.",
+  'ref-organise': "The Dial 100 integration dependency. If NIC cannot deliver the integration on time, the entire real-time response benefit disappears and we are left with a recording system only — which is a significantly weaker project.",
+  'ref-stresstest': "I will present this project in two versions: the full version with Dial 100 integration, and a fallback version that delivers value even if the integration is delayed. This way the project is not held hostage to a single external dependency.",
+  'final-note': "I had thought the hard part was the technology. This exercise showed the hard part is the human system — who monitors, who supervises, what happens when an operator makes a wrong call, and how the monitoring room connects to patrol units at 3am on a Sunday."
+};
+
+// ---- LOAD ON PAGE START ----
+window.addEventListener('DOMContentLoaded', () => {
+  // Check if page just reloaded after a Clear All
+  const wasCleared = localStorage.getItem('v2_cleared');
+  if(wasCleared) localStorage.removeItem('v2_cleared');
+
+  // Part A
+  let hasPartA = false;
+  ['role','audience','project','problem','mechanism'].forEach(id => {
+    const v = localStorage.getItem('v2_'+id);
+    const el = document.getElementById(id);
+    if(el) el.value = v !== null ? v : '';
+    if(v) hasPartA = true;
+  });
+  if(hasPartA){ const b = document.getElementById('partB'); if(b) b.style.display = ''; }
+
+  // Checkpoint
+  const ck = localStorage.getItem('v2_checkpoint');
+  if(ck){ const r = document.querySelector('input[name=checkpoint][value="'+ck+'"]'); if(r) r.checked = true; }
+  const ckn = document.getElementById('checkpoint-note');
+  if(ckn) ckn.value = localStorage.getItem('v2_checkpoint-note') ?? '';
+  let hasRevised = false;
+  ['rev-role','rev-audience','rev-project','rev-problem','rev-mechanism'].forEach(revId => {
+    const saved = localStorage.getItem('v2_'+revId);
+    const el = document.getElementById(revId);
+    if(el && saved !== null){ el.value = saved; hasRevised = true; }
+  });
+  if(hasRevised || localStorage.getItem('v2_checkpoint')){
+    ['checkpoint-box','part2-divider','partC'].forEach(id => {
+      const el = document.getElementById(id); if(el) el.style.display = '';
+    });
+  }
+  if(localStorage.getItem('v2_windup_done')){
+    const d = document.getElementById('partD'); if(d) d.style.display = '';
+  }
+
+  // Workspaces + reflections
+  ['ref-frame','ref-decompose','ref-organise','ref-stresstest','ref-expand','ref-challenge','ref-interview','final-note'].forEach(id => {
+    const v = localStorage.getItem('v2_'+id);
+    const el = document.getElementById(id);
+    if(el) el.value = v !== null ? v : '';
+  });
+
+  // Restore radio polls
+  ['poll-frame','poll-expand','poll-challenge'].forEach(name => {
+    const v = localStorage.getItem('v2_'+name);
+    if(v){ const r = document.querySelector('input[name="'+name+'"][value="'+v+'"]'); if(r) r.checked = true; }
+  });
+
+  // Restore interview checkboxes
+  const interviewSaved = localStorage.getItem('v2_poll-interview');
+  if(interviewSaved){
+    interviewSaved.split(',').forEach(val => {
+      const cb = document.querySelector('input[name="poll-interview"][value="'+val+'"]');
+      if(cb) cb.checked = true;
+    });
+  }
+
+  // Final checkboxes
+  const fin = localStorage.getItem('v2_final');
+  if(fin){ fin.split(',').forEach(v => { const cb = document.querySelector('input[name=final][value="'+v+'"]'); if(cb) cb.checked = true; }); }
+
+  // Restore unlocked stages
+  ['frame','expand','challenge','interview','plan','decompose','organise','stresstest','windup'].forEach(stage => {
+    if(localStorage.getItem('v2_unlocked_'+stage)){
+      const lock = document.getElementById('lock-'+stage);
+      const content = document.getElementById('content-'+stage);
+      if(lock) lock.style.display = 'none';
+      if(content) content.classList.add('show');
+    }
+  });
+
+  fillRecap();
+});
+
+// ---- SAVE ----
+function saveA(){
+  ['role','audience','project','problem','mechanism'].forEach(id => {
+    try{ localStorage.setItem('v2_'+id, document.getElementById(id).value); } catch(e){}
+  });
+  flash('flagA');
+  fillRecap();
+  const partB = document.getElementById('partB');
+  if(partB){ partB.style.display = ''; setTimeout(()=>partB.scrollIntoView({behavior:'smooth',block:'start'}),80); }
+  sbUpsertProposal();
+  sbUpsertStage('frame', null, null);
+}
+function saveCheckpoint(){
+  const ck = document.querySelector('input[name=checkpoint]:checked');
+  localStorage.setItem('v2_checkpoint', ck ? ck.value : '');
+  localStorage.setItem('v2_checkpoint-note', document.getElementById('checkpoint-note').value);
+  ['rev-role','rev-audience','rev-project','rev-problem','rev-mechanism'].forEach(id => {
+    localStorage.setItem('v2_'+id, document.getElementById(id).value);
+  });
+}
+function saveWs(id){
+  try{ localStorage.setItem('v2_'+id, document.getElementById(id).value); } catch(e){}
+  const stageMap = {'ref-decompose':'decompose','ref-organise':'organise','ref-stresstest':'stresstest'};
+  const stage = stageMap[id];
+  if(stage) sbUpsertStage(stage, null, document.getElementById(id).value);
+}
+function moveToPlan(){
+  ['checkpoint-box','part2-divider','partC'].forEach(id => {
+    const el = document.getElementById(id); if(el) el.style.display = '';
+  });
+  const box = document.getElementById('checkpoint-box');
+  if(box) setTimeout(()=>box.scrollIntoView({behavior:'smooth',block:'start'}),80);
+}
+function copyOriginalToRevised(){
+  [['role','rev-role'],['audience','rev-audience'],['project','rev-project'],['problem','rev-problem'],['mechanism','rev-mechanism']].forEach(([orig,rev]) => {
+    const src = document.getElementById(orig);
+    const dst = document.getElementById(rev);
+    if(src && dst){ dst.value = src.value; try{ localStorage.setItem('v2_'+rev, dst.value); } catch(e){} }
+  });
+}
+function savePoll(name){
+  let pollVal;
+  if(name === 'poll-interview'){
+    const checked = [...document.querySelectorAll('input[name="poll-interview"]:checked')].map(el => el.value);
+    localStorage.setItem('v2_poll-interview', checked.join(','));
+    pollVal = checked.join(',');
+  } else {
+    const r = document.querySelector('input[name="'+name+'"]:checked');
+    if(r){ localStorage.setItem('v2_'+name, r.value); pollVal = r.value; }
+  }
+  const pollStageMap = {'poll-frame':'frame','poll-expand':'expand','poll-challenge':'challenge','poll-interview':'interview'};
+  const stage = pollStageMap[name];
+  if(stage && pollVal) sbUpsertStage(stage, pollVal, null);
+}
+function saveFinal(){
+  const checked = [...document.querySelectorAll('input[name=final]:checked')].map(el => el.value);
+  localStorage.setItem('v2_final', checked.join(','));
+  localStorage.setItem('v2_final-note', document.getElementById('final-note').value);
+  sbUpsertStage('windup', checked.join(','), document.getElementById('final-note').value);
+}
+function flash(id){ const el=document.getElementById(id);el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800); }
+function clearAll(){
+  if(!confirm('Clear all your responses? This cannot be undone.')) return;
+  Object.keys(localStorage).filter(k=>k.startsWith('v2_')).forEach(k=>localStorage.removeItem(k));
+  localStorage.setItem('v2_cleared','1');
+  location.reload();
+}
+
+// ---- PROMPTS ----
+function val(id){ const el=document.getElementById(id); return el&&el.value.trim()?el.value.trim():'[not filled in]'; }
+function fillRecap(){
+  [['recap-role','role'],['recap-audience','audience'],['recap-project','project'],['recap-problem','problem'],['recap-mechanism','mechanism']].forEach(([elId,field]) => {
+    const el = document.getElementById(elId); if(el) el.textContent = val(field);
+  });
+  // revised brief in final reflection
+  [['recap-rev-role','rev-role','role'],['recap-rev-audience','rev-audience','audience'],['recap-rev-project','rev-project','project'],['recap-rev-problem','rev-problem','problem'],['recap-rev-mechanism','rev-mechanism','mechanism']].forEach(([elId,revField,origField]) => {
+    const el = document.getElementById(elId); if(el) el.textContent = val(revField) !== '[not filled in]' ? val(revField) : val(origField);
+  });
+  [['ck-recap-role','role'],['ck-recap-audience','audience'],['ck-recap-project','project'],['ck-recap-problem','problem'],['ck-recap-mechanism','mechanism']].forEach(([elId,field]) => {
+    const el = document.getElementById(elId);
+    if(el) el.textContent = val(field);
+  });
+}
+
+const WRAPUP = "Let's stop the interview here. Based on our conversation, give me a full analysis of my proposal — what assumptions came up, which ones I was able to defend and which I struggled with, what the key gaps are, and what I should think most carefully about before finalising it. Be specific to what came up in our conversation only. Do not introduce anything new.";
+
+function buildV1Prompts(){
+  const role = val('role');
+  const audience = val('audience');
+  const project = val('project');
+  const problem = val('problem');
+  const mechanism = val('mechanism');
+  return {
+    frame: `You are a senior advisor with deep experience in Indian policing and public sector project implementation. You are advising me. I am ${role}. This project is for: ${audience}.\n\nProject I am considering: ${project}\n\nThe problem I believe it solves, and for whom: ${problem}\n\nDon't evaluate the solution yet. Help me examine the problem I'm actually trying to solve. What would I need to establish to know this is a significant problem? What information should I seek before deciding whether to intervene?\n\nGive me your 4–5 sharpest questions or points, not a full framework. Flag anything worth going deeper on and I'll ask you to expand.`,
+
+    expand: `Before I tell you my proposed solution — what are the range of interventions that could address the problem we have been discussing? I want to make sure I have not jumped too quickly to one approach. Include options that do not require new technology or significant procurement.\n\nGive me your best 4–5, not an exhaustive list.`,
+
+    challenge: `Here's something about this proposal I haven't told you yet — this is how I believe it actually solves the problem: ${mechanism}\n\nMake the strongest case that this is the wrong intervention, or that this mechanism won't actually produce the outcome I expect. What assumptions does my proposal depend upon? What evidence would make me abandon or substantially redesign it?`,
+
+    interview: `Help me think through the proposal we have been discussing. Your role is to help me discover its assumptions, dependencies and possible failure points through my own reasoning.\n\nBegin by asking me to walk through how the proposal would work in practice and produce its intended outcome.\n\nAsk one short question at a time, and follow up on my answers. Draw on my professional experience: what happens on the ground, who needs to do what, and what conditions must hold. Help me examine where the chain could break down and what that would imply.\n\nDo not give me a list of risks, supply answers to your own questions, or recommend solutions unless I ask. Avoid leading questions that steer me towards your preferred conclusion. Allow me to conclude that a concern is manageable or that the proposal remains sound.\n\nDistinguish observations, assumptions and unknowns. This is a reasoning conversation, not a data audit — do not repeatedly ask for evidence or let every thread end with 'you need more data'. If I lack data, note the gap and move on; explore what I can reason through from experience.\n\nIf my answer is vague, ask for a concrete example. If I identify a possible weakness, help me examine its consequences and what I might do about it.\n\nThe purpose is for me to reach and explain my own conclusions, including what to retain, change or investigate. Start with your first question.`
+  };
+}
+
+const PLANNING_PROMPTS = {
+  decompose1: "Show me this project from three angles:\n1. By deliverables — what will this project actually produce?\n2. By phases — in what broad order does the work need to happen?\n3. By responsibilities — which teams or roles need to be involved, and in what capacity?\n\nKeep each view to a short list. No detail yet — I want to see the shape of the project before we go deeper.",
+
+  decompose2: "Based on the deliverable view, build me a Work Breakdown Structure. Organise it by what must be produced, not by activities. Go to two levels only: major deliverables, and their main components. Flag anything where you are unsure about scope.",
+
+  organise1: "For each major deliverable in our WBS, what must be completed before it can begin? What can proceed in parallel? Build a simple dependency list. Where you are making assumptions, say so explicitly.",
+
+  organise2: "Using those dependencies, give me a rough implementation schedule. For every duration estimate you make, state the assumption behind it. Identify the critical path — the sequence that determines the minimum time to completion.\n\nThen do two things:\n1. Update the Implementation Plan section in our Project Plan document with this schedule in text form — phase names, durations, dependencies, and the critical path.\n2. Create a separate HTML artifact showing a Gantt chart of this schedule. Build it in plain HTML and CSS with no external libraries. Use horizontal bars on a week or month timeline grid. Mark critical path tasks in dark navy, any external approval or sanction gates in red, and off-critical parallel work in grey. Include a legend, the key duration assumptions, and a note on the critical path.",
+
+  organise3: "For each major deliverable: who needs to own it, and what does it require — people, budget, approvals, infrastructure, or cooperation from others? Where do you see resource conflicts or external dependencies that could block progress?\n\nThen do two things:\n1. Update the Resources & Ownership section in our Project Plan document with this analysis — owner for each deliverable, what it requires, and the key conflicts or blockers.\n2. Create a separate HTML artifact showing a resource and ownership table. Build it in plain HTML and CSS with no external libraries. For each major deliverable, show: owner role, people required, budget/approval needs, external dependencies, and any flagged risk. Use colour to highlight rows where you see a resource conflict or a dependency that could block progress.",
+
+  stresstest1: "This project was approved, funded, and fully implemented. Two years later it is considered a failure — it did not achieve what it set out to do. What are the most plausible reasons? Be specific to this project and to a government or police organisational context. Avoid generic project management clichés.",
+
+  windup: "We have now worked through the full exercise — project framing, breakdown, implementation plan, resourcing, and stress-test. Before we close, produce a short action list to put this project in motion. Organise it into three parts:\n\n1. Things to find out — data, evidence, or validation needed before proceeding\n2. Things to decide — open questions and choices that have not been settled\n3. First actions — specific steps to initiate in the next 30 days, with a named owner for each\n\nKeep each item short and concrete. Where we identified a risk or gap in this conversation, connect the action back to it.\n\nThen do two things:\n1. Add a 'Next Steps' section to our Project Plan document with this action list.\n2. Create a separate HTML artifact showing the action list as a clean, readable page — plain HTML and CSS, no libraries. Three sections. Highlight any item that blocks other actions or sits on the critical path."
+};
+
+function generateV1(stage){
+  const prompts = buildV1Prompts();
+  document.getElementById('text-'+stage).textContent = prompts[stage];
+  document.getElementById('box-'+stage).classList.add('show');
+  if(stage === 'interview') document.getElementById('text-interview-wrapup').textContent = WRAPUP;
+}
+
+function generateSetup(){
+  const role = val('rev-role') || val('role');
+  const audience = val('rev-audience') || val('audience');
+  const project = val('rev-project') || val('project');
+  const problem = val('rev-problem') || val('problem');
+  const mechanism = val('rev-mechanism') || val('mechanism');
+  const text = `We have finished examining this proposal. I am now ready to move to planning. Continue in your role as a senior advisor with deep experience in Indian policing and public sector project implementation.\n\nHere is my revised brief after Part 1:\n\nI am: ${role}\nThis project is for: ${audience}\nProject: ${project}\nProblem it addresses: ${problem}\nMy proposed approach: ${mechanism}\n\nPlease carry forward what we discovered in Part 1 — the gaps, risks, and challenges we identified — as context for the planning work ahead.\n\nCreate a document in this project called "Project Plan". We will build it together across three stages: project breakdown, implementation plan, and stress-test findings. After each stage, update the relevant section of the document with what we have agreed. I may edit sections directly or leave comments — please revise accordingly.\n\nAcknowledge this and I will give you the first task.`;
+  document.getElementById('text-setup').textContent = text;
+  document.getElementById('box-setup').classList.add('show');
+}
+
+function showPlanning(key){
+  document.getElementById('text-'+key).textContent = PLANNING_PROMPTS[key];
+  document.getElementById('box-'+key).classList.add('show');
+  if(key === 'windup'){
+    const d = document.getElementById('partD');
+    if(d){ d.style.display = ''; setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),300); }
+    try{ localStorage.setItem('v2_windup_done','1'); } catch(e){}
+  }
+}
+
+function copyEl(textId, btn, label){
+  const text = document.getElementById(textId).textContent;
+  const finish = () => {
+    btn.classList.add('copied');
+    btn.textContent = 'Copied';
+    setTimeout(()=>{ btn.classList.remove('copied'); btn.textContent = label || 'Copy prompt'; }, 1500);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(finish).catch(()=>fallbackCopy(text, finish));
+  } else {
+    fallbackCopy(text, finish);
+  }
+}
+function fallbackCopy(text, finish){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0;';
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); } catch(e){}
+  document.body.removeChild(ta);
+  if(finish) finish();
+}
+
+// ---- RTF DOWNLOAD ----
+function rtfEscape(str){
+  if(str==null) return '';
+  let out='';
+  for(const ch of String(str)){
+    if(ch==='\\') out+='\\\\';
+    else if(ch==='{') out+='\\{';
+    else if(ch==='}') out+='\\}';
+    else if(ch==='\n') out+='\\line ';
+    else{ const c=ch.codePointAt(0); if(c>127) out+=`\\u${c>32767?c-65536:c}?`; else out+=ch; }
+  }
+  return out;
+}
+const RTF_H='{\\rtf1\\ansi\\ansicpg1252\\deff0\\nouicompat\n{\\fonttbl{\\f0\\fswiss\\fcharset0 Calibri;}{\\f1\\fswiss\\fcharset0 Calibri Light;}}\n{\\colortbl;\\red156\\green107\\blue31;\\red31\\green41\\blue55;\\red107\\green114\\blue128;\\red246\\green237\\blue224;}\n\\f0\\fs20\\cf2\n';
+function rSH(t){return `{\\pard\\sb200\\sa160\\b\\fs26\\cf1\\brdrb\\brdrs\\brdrw10\\brdrcf1\\brsp20 ${rtfEscape(t)}\\par}\n`;}
+function rFL(t){return `{\\pard\\sa40\\b\\fs18\\cf3\\caps ${rtfEscape(t)}\\par}\n`;}
+function rFV(t){return `{\\pard\\sa200\\fs20\\cf2 ${rtfEscape(t)}\\par}\n`;}
+
+function downloadSummary(){
+  const stamp = new Date().toLocaleString();
+  const ckEl = document.querySelector('input[name=checkpoint]:checked');
+  const finEls = [...document.querySelectorAll('input[name=final]:checked')];
+  let doc = RTF_H;
+  doc += `{\\pard\\sa200\\b\\fs36\\cf2 AI as Your Thinking and Planning Partner\\par}\n`;
+  doc += `{\\pard\\sa400\\fs18\\cf3 Session summary — saved ${rtfEscape(stamp)}\\par}\n`;
+
+  doc += rSH('Your Project Brief');
+  doc += rFL('Your role'); doc += rFV(val('role'));
+  doc += rFL('Project for'); doc += rFV(val('audience'));
+  doc += rFL('Project'); doc += rFV(val('project'));
+  doc += rFL('Problem statement'); doc += rFV(val('problem'));
+  doc += rFL('Proposed approach'); doc += rFV(val('mechanism'));
+
+  doc += rSH('Part 1 — Problem reflection');
+  const pFrame = document.querySelector('input[name="poll-frame"]:checked');
+  doc += rFL('A. Understand the problem — What happened to your understanding?');
+  doc += rFV(pFrame ? pFrame.closest('label').textContent.trim() : '(not answered)');
+  doc += rFV(document.getElementById('ref-frame').value||'');
+
+  const pExpand = document.querySelector('input[name="poll-expand"]:checked');
+  doc += rFL('B. Expand the solution space — How did AI\'s alternatives compare?');
+  doc += rFV(pExpand ? pExpand.closest('label').textContent.trim() : '(not answered)');
+  doc += rFV(document.getElementById('ref-expand').value||'');
+
+  const pChallenge = document.querySelector('input[name="poll-challenge"]:checked');
+  doc += rFL('C. Challenge your proposal — Honest reaction to AI\'s strongest criticism?');
+  doc += rFV(pChallenge ? pChallenge.closest('label').textContent.trim() : '(not answered)');
+  doc += rFV(document.getElementById('ref-challenge').value||'');
+
+  const pInterview = [...document.querySelectorAll('input[name="poll-interview"]:checked')].map(el => el.closest('label').textContent.trim());
+  doc += rFL('D. Interview — What did AI\'s questions make you examine?');
+  doc += rFV(pInterview.length ? pInterview.join('; ') : '(not answered)');
+  doc += rFV(document.getElementById('ref-interview').value||'');
+
+  doc += rSH('Part 1 — Checkpoint');
+  doc += rFL('Going ahead?'); doc += rFV(ckEl ? ckEl.closest('label').textContent.trim() : '(not answered)');
+  doc += rFL('What you confirmed or changed'); doc += rFV(document.getElementById('checkpoint-note').value||'(not filled in)');
+  doc += rFL('Revised role'); doc += rFV(document.getElementById('rev-role').value||'(unchanged)');
+  doc += rFL('Revised project for'); doc += rFV(document.getElementById('rev-audience').value||'(unchanged)');
+  doc += rFL('Revised project name'); doc += rFV(document.getElementById('rev-project').value||'(unchanged)');
+  doc += rFL('Revised problem statement'); doc += rFV(document.getElementById('rev-problem').value||'(unchanged)');
+  doc += rFL('Revised approach'); doc += rFV(document.getElementById('rev-mechanism').value||'(unchanged)');
+
+  doc += rSH('Part 2 — Project Breakdown (Decompose)');
+  doc += rFL('Reflection — most uncertain work package');
+  doc += rFV(document.getElementById('ref-decompose').value||'(not filled in)');
+
+  doc += rSH('Part 2 — Implementation Plan (Organise)');
+  doc += rFL('Reflection — biggest dependency risk');
+  doc += rFV(document.getElementById('ref-organise').value||'(not filled in)');
+
+  doc += rSH('Part 2 — Stress-Test Findings');
+  doc += rFL('Reflection — what you will do differently');
+  doc += rFV(document.getElementById('ref-stresstest').value||'(not filled in)');
+
+  doc += rSH('Final Reflection');
+  doc += rFL('What was most valuable about working through this with AI');
+  doc += rFV(finEls.length ? finEls.map(el=>el.closest('label').textContent.trim()).join('; ') : '(not answered)');
+  doc += rFL('What shifted');
+  doc += rFV(document.getElementById('final-note').value||'(not filled in)');
+
+  doc += '}';
+  const blob=new Blob([doc],{type:'application/rtf'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='my-thinking-and-planning-summary.rtf';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+  gtag('event','download_summary');
+}
+</script>
+</body>
+</html>
