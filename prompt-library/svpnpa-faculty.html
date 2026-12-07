@@ -161,6 +161,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,
       <div class="stat-card"><div class="stat-num" id="stat-expand">—</div><div class="stat-label">Stage B done</div></div>
       <div class="stat-card"><div class="stat-num" id="stat-challenge">—</div><div class="stat-label">Stage C done</div></div>
       <div class="stat-card"><div class="stat-num" id="stat-interview">—</div><div class="stat-label">Stage D done</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-checkpoint">—</div><div class="stat-label">Checkpoint done</div></div>
       <div class="stat-card"><div class="stat-num" id="stat-decompose">—</div><div class="stat-label">Plan: Decompose</div></div>
       <div class="stat-card"><div class="stat-num" id="stat-organise">—</div><div class="stat-label">Plan: Organise</div></div>
       <div class="stat-card"><div class="stat-num" id="stat-stresstest">—</div><div class="stat-label">Plan: Stress-test</div></div>
@@ -224,6 +225,19 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,
       <div class="panel">
         <p class="panel-sub">Gaps participants identified after the interview stage</p>
         <div class="word-cloud" id="word-cloud"><p class="wc-zero">No responses yet</p></div>
+      </div>
+    </div>
+
+    <!-- CHECKPOINT -->
+    <div class="section-title section-toggle collapsed" id="ckpt-toggle" onclick="toggleSection('ckpt-toggle','ckpt-body')">
+      Part 1 Checkpoint — Revised Briefs <span class="toggle-arrow">▾</span>
+    </div>
+    <div class="collapsible-body collapsed" id="ckpt-body">
+      <div class="panel">
+        <p class="panel-sub">Did participants revise their proposal after Part 1?</p>
+        <div class="word-cloud" id="poll-checkpoint"><p class="wc-zero">No responses yet</p></div>
+        <p class="panel-sub" style="margin-top:20px;">Revised problem statements and approaches</p>
+        <div id="checkpoint-revised"><p class="no-data">No revised briefs yet</p></div>
       </div>
     </div>
 
@@ -347,7 +361,7 @@ function render(){
   // Stats
   set('stat-registrations', _registrations.length);
   set('stat-proposals', _proposals.length);
-  ['frame','expand','challenge','interview','decompose','organise','stresstest'].forEach(st =>
+  ['frame','expand','challenge','interview','checkpoint','decompose','organise','stresstest'].forEach(st =>
     set('stat-'+st, _stages.filter(s=>s.stage===st).length));
   set('stat-windup', _stages.filter(s=>s.stage==='windup').length);
 
@@ -364,6 +378,35 @@ function render(){
     const vals = _stages.filter(s=>s.stage===st && s.poll_value).map(s=>s.poll_value);
     renderPoll('poll-'+st, vals, pollLabels[st]);
   });
+
+  // Checkpoint stat + decision cloud + revised briefs
+  set('stat-checkpoint', _stages.filter(s=>s.stage==='checkpoint').length);
+  const CKPT_LABELS = {yes:'Going ahead as proposed', adjusted:'Going ahead with adjustments', reconsider:'Needs reconsideration'};
+  const ckptCounts = {yes:0, adjusted:0, reconsider:0};
+  _stages.filter(s=>s.stage==='checkpoint' && s.poll_value).forEach(s=>{
+    if(s.poll_value in ckptCounts) ckptCounts[s.poll_value]++;
+  });
+  renderCloud('poll-checkpoint', ckptCounts, CKPT_LABELS);
+  const ckptItems = _stages.filter(s=>s.stage==='checkpoint' && s.reflection);
+  const ckptEl = document.getElementById('checkpoint-revised');
+  if(ckptEl){
+    if(ckptItems.length){
+      ckptEl.innerHTML = ckptItems.map(s=>{
+        let rev = {};
+        try{ rev = JSON.parse(s.reflection); } catch(e){}
+        const p = _proposals.find(x=>x.pid===s.pid);
+        const name = p ? esc(p.role||s.pid) : esc(s.pid);
+        return `<div class="reflect-item">
+          <div class="reflect-meta">${name}</div>
+          ${rev.rev_problem ? `<div class="reflect-text"><strong>Problem:</strong> ${esc(rev.rev_problem)}</div>` : ''}
+          ${rev.rev_mechanism ? `<div class="reflect-text" style="margin-top:4px;"><strong>Approach:</strong> ${esc(rev.rev_mechanism)}</div>` : ''}
+          ${rev.note ? `<div class="reflect-text" style="margin-top:4px;color:var(--grey);font-size:13px;">${esc(rev.note)}</div>` : ''}
+        </div>`;
+      }).join('');
+    } else {
+      ckptEl.innerHTML = '<p class="no-data">No revised briefs yet</p>';
+    }
+  }
 
   // Stage D word cloud (multi-select)
   const GAP_LABELS = {

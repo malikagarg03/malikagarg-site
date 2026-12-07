@@ -790,11 +790,23 @@ function saveA(){
 }
 function saveCheckpoint(){
   const ck = document.querySelector('input[name=checkpoint]:checked');
-  localStorage.setItem('v2_checkpoint', ck ? ck.value : '');
+  const ckVal = ck ? ck.value : '';
+  localStorage.setItem('v2_checkpoint', ckVal);
   localStorage.setItem('v2_checkpoint-note', document.getElementById('checkpoint-note').value);
   ['rev-role','rev-audience','rev-project','rev-problem','rev-mechanism'].forEach(id => {
     localStorage.setItem('v2_'+id, document.getElementById(id).value);
   });
+  // Persist revised brief to Supabase
+  const revRole     = document.getElementById('rev-role').value.trim();
+  const revAudience = document.getElementById('rev-audience').value.trim();
+  const revProject  = document.getElementById('rev-project').value.trim();
+  const revProblem  = document.getElementById('rev-problem').value.trim();
+  const revMechanism= document.getElementById('rev-mechanism').value.trim();
+  const note        = document.getElementById('checkpoint-note').value.trim();
+  if(ckVal || revProblem || revMechanism){
+    const reflection = JSON.stringify({rev_role:revRole, rev_audience:revAudience, rev_project:revProject, rev_problem:revProblem, rev_mechanism:revMechanism, note});
+    sbUpsertStage('checkpoint', ckVal || null, reflection);
+  }
 }
 function saveWs(id){
   const el = document.getElementById(id);
