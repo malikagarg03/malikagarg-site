@@ -227,9 +227,42 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,
       </div>
     </div>
 
-    <!-- WRITTEN REFLECTIONS -->
+    <!-- PLAN: DECOMPOSE -->
+    <div class="section-title section-toggle collapsed" id="sp1-toggle" onclick="toggleSection('sp1-toggle','sp1-body')">
+      Plan Stage 1 — Break It Down <span class="toggle-arrow">▾</span>
+    </div>
+    <div class="collapsible-body collapsed" id="sp1-body">
+      <div class="panel">
+        <p class="panel-sub">What is the main dependency or constraint participants identified when decomposing their project?</p>
+        <div id="reflect-decompose"><p class="no-data">No reflections yet</p></div>
+      </div>
+    </div>
+
+    <!-- PLAN: ORGANISE -->
+    <div class="section-title section-toggle collapsed" id="sp2-toggle" onclick="toggleSection('sp2-toggle','sp2-body')">
+      Plan Stage 2 — Sequence and Own It <span class="toggle-arrow">▾</span>
+    </div>
+    <div class="collapsible-body collapsed" id="sp2-body">
+      <div class="panel">
+        <p class="panel-sub">What sequencing or ownership insight emerged?</p>
+        <div id="reflect-organise"><p class="no-data">No reflections yet</p></div>
+      </div>
+    </div>
+
+    <!-- PLAN: STRESS-TEST -->
+    <div class="section-title section-toggle collapsed" id="sp3-toggle" onclick="toggleSection('sp3-toggle','sp3-body')">
+      Plan Stage 3 — Stress-Test the Plan <span class="toggle-arrow">▾</span>
+    </div>
+    <div class="collapsible-body collapsed" id="sp3-body">
+      <div class="panel">
+        <p class="panel-sub">What failure scenario did participants not expect to find?</p>
+        <div id="reflect-stresstest"><p class="no-data">No reflections yet</p></div>
+      </div>
+    </div>
+
+    <!-- PART 1 REFLECTIONS (A-D) -->
     <div class="section-title section-toggle collapsed" id="reflect-toggle" onclick="toggleSection('reflect-toggle','reflect-body')">
-      Written Reflections <span class="toggle-arrow">▾</span>
+      Part 1 Reflections (Stages A–D) <span class="toggle-arrow">▾</span>
     </div>
     <div class="collapsible-body collapsed" id="reflect-body">
       <div class="panel">
@@ -357,13 +390,28 @@ function render(){
     notesEl.innerHTML = '<p class="no-data">No notes yet</p>';
   }
 
+  // Plan stage reflections (each in own section)
+  ['decompose','organise','stresstest'].forEach(stage => {
+    const el = document.getElementById('reflect-'+stage);
+    if(!el) return;
+    const items = _stages.filter(s=>s.stage===stage && s.reflection && s.reflection.trim());
+    if(!items.length){ el.innerHTML='<p class="no-data">No reflections yet</p>'; return; }
+    el.innerHTML = items.map(s=>{
+      const p = _proposals.find(x=>x.pid===s.pid);
+      return `<div class="reflect-item" onclick="showPropPanel('${s.pid}')">
+        ${p?`<div class="reflect-prop-label">${esc(p.role||'')}${p.project?' — '+esc(p.project):''}</div>`:''}
+        <div class="reflect-text">${esc(s.reflection)}</div>
+      </div>`;
+    }).join('');
+  });
+
   // Registrations wall
   renderRegistrations();
 
   // Proposals wall
   renderProposals();
 
-  // Reflections
+  // Part 1 reflections (A-D)
   renderReflections();
 }
 
@@ -426,13 +474,10 @@ function renderProposals(){
 }
 
 const R_STAGES = [
-  {key:'frame',      label:'Stage A'},
-  {key:'expand',     label:'Stage B'},
-  {key:'challenge',  label:'Stage C'},
-  {key:'interview',  label:'Stage D'},
-  {key:'decompose',  label:'Decompose'},
-  {key:'organise',   label:'Organise'},
-  {key:'stresstest', label:'Stress-test'},
+  {key:'frame',     label:'Stage A'},
+  {key:'expand',    label:'Stage B'},
+  {key:'challenge', label:'Stage C'},
+  {key:'interview', label:'Stage D'},
 ];
 
 function renderReflections(){
