@@ -233,7 +233,9 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,
     </div>
     <div class="collapsible-body collapsed" id="sp1-body">
       <div class="panel">
-        <p class="panel-sub">What is the main dependency or constraint participants identified when decomposing their project?</p>
+        <p class="panel-sub">What was the most challenging aspect of decomposing their project?</p>
+        <div id="poll-decompose"><p class="no-data">No responses yet</p></div>
+        <p class="panel-sub" style="margin-top:20px;">What is the main dependency or constraint participants identified?</p>
         <div id="reflect-decompose"><p class="no-data">No reflections yet</p></div>
       </div>
     </div>
@@ -244,7 +246,9 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,
     </div>
     <div class="collapsible-body collapsed" id="sp2-body">
       <div class="panel">
-        <p class="panel-sub">What sequencing or ownership insight emerged?</p>
+        <p class="panel-sub">What was the hardest thing to resolve when organising the work?</p>
+        <div id="poll-organise"><p class="no-data">No responses yet</p></div>
+        <p class="panel-sub" style="margin-top:20px;">What sequencing or ownership insight emerged?</p>
         <div id="reflect-organise"><p class="no-data">No reflections yet</p></div>
       </div>
     </div>
@@ -255,7 +259,9 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,
     </div>
     <div class="collapsible-body collapsed" id="sp3-body">
       <div class="panel">
-        <p class="panel-sub">What failure scenario did participants not expect to find?</p>
+        <p class="panel-sub">What did the stress-test reveal about their plan?</p>
+        <div id="poll-stresstest"><p class="no-data">No responses yet</p></div>
+        <p class="panel-sub" style="margin-top:20px;">What failure scenario did participants not expect to find?</p>
         <div id="reflect-stresstest"><p class="no-data">No reflections yet</p></div>
       </div>
     </div>
@@ -347,11 +353,14 @@ function render(){
 
   // Stage polls A/B/C
   const pollLabels = {
-    frame:     ['AI largely confirmed my original problem definition.','AI helped me articulate the problem more precisely.','AI identified an important aspect I had overlooked.','AI made me question whether I was solving the right problem.'],
-    expand:    ['Mostly variations of my existing idea.','Different ideas, but not practically useful.','At least one credible alternative worth considering.','An alternative that may be better than my original solution.'],
-    challenge: ['It exposed a genuine weakness I had not considered.','It felt plausible but I need more evidence to judge.','It did not apply to my specific situation.']
+    frame:      ['AI largely confirmed my original problem definition.','AI helped me articulate the problem more precisely.','AI identified an important aspect I had overlooked.','AI made me question whether I was solving the right problem.'],
+    expand:     ['Mostly variations of my existing idea.','Different ideas, but not practically useful.','At least one credible alternative worth considering.','An alternative that may be better than my original solution.'],
+    challenge:  ['It exposed a genuine weakness I had not considered.','It felt plausible but I need more evidence to judge.','It did not apply to my specific situation.'],
+    decompose:  ['Finding the right level of detail — too broad or too granular.','A dependency on someone outside my control.','Realising a step I assumed was simple is actually complex.','I could not identify a clear sequence at all.'],
+    organise:   ['The order of tasks — something I planned first needs to come later.','Ownership — a step had no clear owner.','Timeline — it will take longer than I had assumed.','A critical path blocker I had not seen.'],
+    stresstest: ['A risk I had not considered at all.','A risk I knew about but had underestimated.','A single point of failure that breaks the whole plan.','The plan held up — no major gaps found.']
   };
-  ['frame','expand','challenge'].forEach(st => {
+  ['frame','expand','challenge','decompose','organise','stresstest'].forEach(st => {
     const vals = _stages.filter(s=>s.stage===st && s.poll_value).map(s=>s.poll_value);
     renderPoll('poll-'+st, vals, pollLabels[st]);
   });

@@ -467,7 +467,14 @@ footer{text-align:center;color:var(--grey);font-size:12.5px;margin-top:30px;}
         <button class="copybtn" onclick="copyEl('text-decompose2',this)">Copy prompt</button>
         <div class="reflect-box">
           <div class="ref-label">Reflect</div>
-          <p class="ref-q">Which work package in your breakdown is most uncertain — where you do not yet know what "done" looks like?</p>
+          <p class="ref-q">What was the most challenging aspect of decomposing your project?</p>
+          <div class="optionrow" style="margin-bottom:12px;">
+            <label class="radio"><input type="radio" name="poll-decompose" value="A" onchange="savePoll('poll-decompose')"> Finding the right level of detail — too broad or too granular.</label>
+            <label class="radio"><input type="radio" name="poll-decompose" value="B" onchange="savePoll('poll-decompose')"> A dependency on someone outside my control.</label>
+            <label class="radio"><input type="radio" name="poll-decompose" value="C" onchange="savePoll('poll-decompose')"> Realising a step I assumed was simple is actually complex.</label>
+            <label class="radio"><input type="radio" name="poll-decompose" value="D" onchange="savePoll('poll-decompose')"> I could not identify a clear sequence at all.</label>
+          </div>
+          <label style="font-weight:500;font-size:14px;margin:0 0 4px;display:block;">Which work package in your breakdown is most uncertain — where you do not yet know what "done" looks like?</label>
           <textarea id="ref-decompose" onblur="saveWs('ref-decompose')" rows="2" placeholder="Your answer..."></textarea>
           <div class="save-reflect"><button id="save-btn-ref-decompose" onclick="saveWsBtn('ref-decompose')">Save</button></div>
         </div>
@@ -505,7 +512,14 @@ footer{text-align:center;color:var(--grey);font-size:12.5px;margin-top:30px;}
         <button class="copybtn" onclick="copyEl('text-organise3',this)">Copy prompt</button>
         <div class="reflect-box">
           <div class="ref-label">Reflect</div>
-          <p class="ref-q">Which dependency in your plan is the single biggest risk — and what would you do if it slipped?</p>
+          <p class="ref-q">What was the hardest thing to resolve when organising the work?</p>
+          <div class="optionrow" style="margin-bottom:12px;">
+            <label class="radio"><input type="radio" name="poll-organise" value="A" onchange="savePoll('poll-organise')"> The order of tasks — something I planned first needs to come later.</label>
+            <label class="radio"><input type="radio" name="poll-organise" value="B" onchange="savePoll('poll-organise')"> Ownership — a step had no clear owner.</label>
+            <label class="radio"><input type="radio" name="poll-organise" value="C" onchange="savePoll('poll-organise')"> Timeline — it will take longer than I had assumed.</label>
+            <label class="radio"><input type="radio" name="poll-organise" value="D" onchange="savePoll('poll-organise')"> A critical path blocker I had not seen.</label>
+          </div>
+          <label style="font-weight:500;font-size:14px;margin:0 0 4px;display:block;">Which dependency in your plan is the single biggest risk — and what would you do if it slipped?</label>
           <textarea id="ref-organise" onblur="saveWs('ref-organise')" rows="2" placeholder="Your answer..."></textarea>
           <div class="save-reflect"><button id="save-btn-ref-organise" onclick="saveWsBtn('ref-organise')">Save</button></div>
         </div>
@@ -537,7 +551,14 @@ footer{text-align:center;color:var(--grey);font-size:12.5px;margin-top:30px;}
         <button class="copybtn" onclick="copyEl('text-stresstest1',this)">Copy prompt</button>
         <div class="reflect-box">
           <div class="ref-label">Reflect</div>
-          <p class="ref-q">What is the one thing you will do differently in how you present or manage this project, based on what this exercise revealed?</p>
+          <p class="ref-q">What did the stress-test reveal about your plan?</p>
+          <div class="optionrow" style="margin-bottom:12px;">
+            <label class="radio"><input type="radio" name="poll-stresstest" value="A" onchange="savePoll('poll-stresstest')"> A risk I had not considered at all.</label>
+            <label class="radio"><input type="radio" name="poll-stresstest" value="B" onchange="savePoll('poll-stresstest')"> A risk I knew about but had underestimated.</label>
+            <label class="radio"><input type="radio" name="poll-stresstest" value="C" onchange="savePoll('poll-stresstest')"> A single point of failure that breaks the whole plan.</label>
+            <label class="radio"><input type="radio" name="poll-stresstest" value="D" onchange="savePoll('poll-stresstest')"> The plan held up — no major gaps found.</label>
+          </div>
+          <label style="font-weight:500;font-size:14px;margin:0 0 4px;display:block;">What is the one thing you will do differently in how you present or manage this project, based on what this exercise revealed?</label>
           <textarea id="ref-stresstest" onblur="saveWs('ref-stresstest')" rows="2" placeholder="Your answer..."></textarea>
           <div class="save-reflect"><button id="save-btn-ref-stresstest" onclick="saveWsBtn('ref-stresstest')">Save</button></div>
         </div>
@@ -724,7 +745,7 @@ window.addEventListener('DOMContentLoaded', () => {
   });
 
   // Restore radio polls
-  ['poll-frame','poll-expand','poll-challenge'].forEach(name => {
+  ['poll-frame','poll-expand','poll-challenge','poll-decompose','poll-organise','poll-stresstest'].forEach(name => {
     const v = localStorage.getItem('v2_'+name);
     if(v){ const r = document.querySelector('input[name="'+name+'"][value="'+v+'"]'); if(r) r.checked = true; }
   });
@@ -816,7 +837,7 @@ function savePoll(name){
     const r = document.querySelector('input[name="'+name+'"]:checked');
     if(r){ localStorage.setItem('v2_'+name, r.value); pollVal = r.value; }
   }
-  const pollStageMap = {'poll-frame':'frame','poll-expand':'expand','poll-challenge':'challenge','poll-interview':'interview'};
+  const pollStageMap = {'poll-frame':'frame','poll-expand':'expand','poll-challenge':'challenge','poll-interview':'interview','poll-decompose':'decompose','poll-organise':'organise','poll-stresstest':'stresstest'};
   const stage = pollStageMap[name];
   if(stage && pollVal) sbUpsertStage(stage, pollVal, null);
 }
