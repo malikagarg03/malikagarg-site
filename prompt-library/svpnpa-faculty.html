@@ -155,7 +155,6 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,
     <!-- STATS -->
     <div class="section-title">Participation</div>
     <div class="stats-row">
-      <div class="stat-card"><div class="stat-num" id="stat-registrations">—</div><div class="stat-label">Registered</div></div>
       <div class="stat-card"><div class="stat-num" id="stat-proposals">—</div><div class="stat-label">Proposals saved</div></div>
       <div class="stat-card"><div class="stat-num" id="stat-frame">—</div><div class="stat-label">Stage A done</div></div>
       <div class="stat-card"><div class="stat-num" id="stat-expand">—</div><div class="stat-label">Stage B done</div></div>
@@ -166,14 +165,6 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,
       <div class="stat-card"><div class="stat-num" id="stat-organise">—</div><div class="stat-label">Plan: Organise</div></div>
       <div class="stat-card"><div class="stat-num" id="stat-stresstest">—</div><div class="stat-label">Plan: Stress-test</div></div>
       <div class="stat-card"><div class="stat-num" id="stat-windup">—</div><div class="stat-label">Windup done</div></div>
-    </div>
-
-    <!-- REGISTRATIONS -->
-    <div class="section-title section-toggle collapsed" id="reg-toggle" onclick="toggleSection('reg-toggle','reg-body')">
-      Pre-session Registrations <span class="toggle-arrow">▾</span>
-    </div>
-    <div class="collapsible-body collapsed" id="reg-body">
-      <div class="cards-grid" id="reg-wall"></div>
     </div>
 
     <!-- PROPOSALS -->
@@ -327,7 +318,7 @@ const sb = window.supabase.createClient(_SB_URL, _SB_KEY);
 // Faculty passcode: FACULTY24
 const FACULTY_B64 = 'RkFDVUxUWTI0';
 
-let _proposals = [], _stages = [], _registrations = [], _activeTab = 'frame';
+let _proposals = [], _stages = [], _activeTab = 'frame';
 
 function checkLogin(){
   const v = document.getElementById('pwd-input').value.trim().toUpperCase();
@@ -342,24 +333,20 @@ function checkLogin(){
 }
 
 async function loadDashboard(){
-  const [pRes, sRes, rRes] = await Promise.all([
+  const [pRes, sRes] = await Promise.all([
     sb.from('proposals').select('*').eq('batch_id', BATCH_ID),
-    sb.from('stage_responses').select('*').eq('batch_id', BATCH_ID),
-    sb.from('registrations').select('*').eq('batch_id', BATCH_ID)
+    sb.from('stage_responses').select('*').eq('batch_id', BATCH_ID)
   ]);
   if(pRes.error) console.error('proposals error', pRes.error);
   if(sRes.error) console.error('stage_responses error', sRes.error);
-  if(rRes.error) console.error('registrations error', rRes.error);
   _proposals = pRes.data || [];
   _stages = sRes.data || [];
-  _registrations = rRes.data || [];
   render();
   document.getElementById('last-updated').textContent = new Date().toLocaleTimeString();
 }
 
 function render(){
   // Stats
-  set('stat-registrations', _registrations.length);
   set('stat-proposals', _proposals.length);
   ['frame','expand','challenge','interview','checkpoint','decompose','organise','stresstest'].forEach(st =>
     set('stat-'+st, _stages.filter(s=>s.stage===st).length));
@@ -457,9 +444,6 @@ function render(){
     }).join('');
   });
 
-  // Registrations wall
-  renderRegistrations();
-
   // Proposals wall
   renderProposals();
 
@@ -498,19 +482,6 @@ function renderCloud(elId, counts, labels){
     const sz = Math.round(12+(n/max)*14);
     return `<span class="wc-tag" style="font-size:${sz}px" title="${n} participant${n!==1?'s':''}">${labels[k]} <strong>${n}</strong></span>`;
   }).join('');
-}
-
-function renderRegistrations(){
-  const el = document.getElementById('reg-wall');
-  if(!_registrations.length){ el.innerHTML='<p class="no-data">No registrations yet</p>'; return; }
-  el.innerHTML = _registrations.map(r=>`
-    <div class="reg-card">
-      <div class="reg-name">${esc(r.name||'—')}</div>
-      <div class="reg-meta">${esc(r.rank||'')}${r.unit?' · '+esc(r.unit):''} · ${esc(r.ai_experience||'—')}</div>
-      ${r.project?`<div class="reg-field"><div class="reg-label">Project</div><div class="reg-text">${esc(r.project)}</div></div>`:''}
-      ${r.problem?`<div class="reg-field"><div class="reg-label">Problem</div><div class="reg-text">${esc(r.problem)}</div></div>`:''}
-      ${r.goals?`<div class="reg-field"><div class="reg-label">Goals</div><div class="reg-text">${esc(r.goals)}</div></div>`:''}
-    </div>`).join('');
 }
 
 function renderProposals(){
@@ -610,9 +581,6 @@ function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')
 
 function exportCSV(){
   const rows = [];
-  rows.push(['table','name','rank','unit','project','problem','ai_experience','goals','created_at']);
-  _registrations.forEach(r=>rows.push(['registrations',r.name||'',r.rank||'',r.unit||'',r.project||'',r.problem||'',r.ai_experience||'',r.goals||'',r.created_at||'']));
-  rows.push([]);
   rows.push(['table','pid','role','audience','project','problem','mechanism','created_at']);
   _proposals.forEach(p=>rows.push(['proposals',p.pid||'',p.role||'',p.audience||'',p.project||'',p.problem||'',p.mechanism||'',p.created_at||'']));
   rows.push([]);
