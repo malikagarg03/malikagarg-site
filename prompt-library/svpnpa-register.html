@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SVPNPA — AI Session Registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZEYRQBYKC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YZEYRQBYKC');</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+  :root {
+    --dark:  #1B2A47;
+    --navy:  #243360;
+    --light: #F4F3EE;
+    --amber: #C4882A;
+    --muted: #5E7090;
+    --card:  #ECEEF4;
+    --rule:  #D0D5E0;
+    --err:   #B23B3B;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'IBM Plex Sans', Arial, sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* ---- Header ---- */
+  .hero {
+    background: var(--dark);
+    padding: 56px max(24px, env(safe-area-inset-left, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+  }
+  .hero-inner { max-width: 760px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 600;
+    color: #F4F3EE;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .hero p {
+    font-size: 17px;
+    color: rgba(244,243,238,0.65);
+    line-height: 1.65;
+    max-width: 580px;
+  }
+  .hero-divider {
+    width: 56px; height: 4px;
+    background: var(--amber);
+    border-radius: 2px;
+    margin: 32px 0;
+  }
+
+  /* ---- Prep box ---- */
+  .prep-box {
+    background: rgba(196,136,42,0.12);
+    border-left: 4px solid var(--amber);
+    border-radius: 0 10px 10px 0;
+    padding: 24px 28px;
+    margin-top: 36px;
+  }
+  .prep-box p {
+    font-size: 15px;
+    color: rgba(244,243,238,0.85);
+    line-height: 1.6;
+  }
+  .prep-box strong { color: #F4F3EE; }
+
+  /* ---- Form section ---- */
+  .form-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px max(24px, env(safe-area-inset-left, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+  }
+
+  .field-group {
+    margin-bottom: 36px;
+  }
+  .field-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 36px;
+  }
+  .field-row .field-group { flex: 1; margin-bottom: 0; }
+
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 8px;
+    letter-spacing: 0.01em;
+  }
+  label .optional {
+    font-weight: 400;
+    color: var(--muted);
+    margin-left: 6px;
+  }
+  label .hint {
+    display: block;
+    font-weight: 400;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  input[type=text], textarea, select {
+    width: 100%;
+    font-family: 'IBM Plex Sans', Arial, sans-serif;
+    font-size: 16px;
+    color: var(--dark);
+    background: #fff;
+    border: 1.5px solid var(--rule);
+    border-radius: 8px;
+    padding: 12px 16px;
+    transition: border-color 0.15s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  input[type=text]:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(36,51,96,0.1);
+  }
+  textarea { resize: vertical; min-height: 120px; line-height: 1.55; }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235E7090' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 32px;
+    margin-top: 48px;
+  }
+  .section-label:first-child { margin-top: 0; }
+
+  /* ---- Think-first prompt ---- */
+  .think-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+  }
+  .think-card p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+  .think-card p:last-child { margin-bottom: 0; }
+  .think-card strong { color: var(--dark); }
+
+  /* ---- Submit ---- */
+  .submit-wrap { margin-top: 48px; }
+  .btn-submit {
+    display: inline-block;
+    background: var(--dark);
+    color: #F4F3EE;
+    font-family: 'IBM Plex Sans', Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    padding: 16px 36px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    width: 100%;
+  }
+  .btn-submit:hover { background: var(--navy); }
+  .btn-submit:active { transform: scale(0.99); }
+  .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .field-error {
+    font-size: 13px;
+    color: var(--err);
+    margin-top: 6px;
+    display: none;
+  }
+  .field-error.show { display: block; }
+
+  /* ---- Success state ---- */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 80px 24px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .success-screen .tick {
+    width: 64px; height: 64px;
+    background: var(--dark);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 32px;
+  }
+  .success-screen .tick svg { width: 28px; height: 28px; }
+  .success-screen h2 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 16px;
+  }
+  .success-screen p {
+    font-size: 17px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 12px;
+  }
+  .success-screen .highlight {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 28px 0;
+    text-align: left;
+  }
+  .success-screen .highlight p {
+    font-size: 15px;
+    color: var(--dark);
+    margin: 0;
+    line-height: 1.6;
+  }
+  .success-screen .highlight strong { color: var(--amber); }
+
+  @media (max-width: 540px) {
+    .field-row { flex-direction: column; gap: 0; }
+    .field-row .field-group { margin-bottom: 36px; }
+    .field-row .field-group:last-child { margin-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">SVPNPA · December 2024</p>
+    <h1>AI as Your Thinking Partner</h1>
+    <div class="hero-divider"></div>
+    <p>Register for the session and begin thinking about your project. The questions below are not just for us — they're to help you arrive with a clear head and something worth working on.</p>
+    <div class="prep-box">
+      <p><strong>Before you fill this in:</strong> Think of one real project or proposal you're currently working on — something you need to plan, present, or move forward. That's what you'll bring to the session. No preparation needed beyond that.</p>
+    </div>
+  </div>
+</div>
+
+<div class="form-wrap">
+  <form id="reg-form" novalidate>
+
+    <p class="section-label">About you</p>
+
+    <div class="field-row">
+      <div class="field-group">
+        <label for="f-name">Full name</label>
+        <input type="text" id="f-name" placeholder="Your name" autocomplete="name">
+        <p class="field-error" id="err-name">Please enter your name.</p>
+      </div>
+      <div class="field-group">
+        <label for="f-rank">Rank</label>
+        <input type="text" id="f-rank" placeholder="e.g. IPS, SP, DySP">
+        <p class="field-error" id="err-rank">Please enter your rank.</p>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label for="f-unit">Unit / State / Posting</label>
+      <input type="text" id="f-unit" placeholder="e.g. Maharashtra Police, CBI, CRPF">
+    </div>
+
+    <p class="section-label">Your project</p>
+
+    <div class="think-card">
+      <p>Take a moment before you answer the next two questions. The best projects to bring are ones where you haven't fully figured out the plan yet — where there's still real uncertainty about how to make it work.</p>
+      <p><strong>Don't overthink the wording.</strong> A rough description is fine. You'll refine it in the session.</p>
+    </div>
+
+    <div class="field-group">
+      <label for="f-project">
+        What is the project or proposal you'll be working on?
+        <span class="hint">Give it a name or a one-line description. What is it trying to do?</span>
+      </label>
+      <textarea id="f-project" placeholder="e.g. Setting up a district-level CCTV monitoring system to improve response times to crimes in progress. Currently at the proposal stage — budget not yet sanctioned." rows="4"></textarea>
+      <p class="field-error" id="err-project">Please describe your project.</p>
+    </div>
+
+    <div class="field-group">
+      <label for="f-problem">
+        In one or two sentences: what problem is this project solving?
+        <span class="hint">Not what the project does — what problem exists that makes this project necessary.</span>
+      </label>
+      <textarea id="f-problem" placeholder="e.g. Response times to crimes in progress are too slow because control room staff have no real-time visibility of what's happening on the ground. By the time patrol units are dispatched, the situation has changed." rows="4"></textarea>
+      <p class="field-error" id="err-problem">Please describe the problem.</p>
+    </div>
+
+    <p class="section-label">A bit more</p>
+
+    <div class="field-group">
+      <label for="f-ai">Have you used AI tools before? (Claude, ChatGPT, Gemini, etc.)</label>
+      <select id="f-ai">
+        <option value="" disabled selected>Select one</option>
+        <option value="regularly">Yes — I use them regularly</option>
+        <option value="occasionally">Yes — a few times</option>
+        <option value="once">I've tried once or twice</option>
+        <option value="no">Not yet</option>
+      </select>
+    </div>
+
+    <div class="field-group">
+      <label for="f-goals">
+        What do you most want to get out of this session?
+        <span class="optional">Optional</span>
+        <span class="hint">One line is enough. What would make this day valuable for you?</span>
+      </label>
+      <textarea id="f-goals" placeholder="e.g. I want to come away with a plan I can actually present to my DIG next week." rows="3"></textarea>
+    </div>
+
+    <div class="submit-wrap">
+      <button type="submit" class="btn-submit" id="submit-btn">Register for the session →</button>
+    </div>
+  </form>
+
+  <div class="success-screen" id="success">
+    <div class="tick">
+      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 14l7 7L23 7" stroke="#C4882A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h2>You're registered.</h2>
+    <p>We have your details. See you at the session.</p>
+    <div class="highlight">
+      <p>Between now and the session: <strong>keep your project in mind.</strong> Notice what you're assuming, what you don't know yet, and what the hardest part of actually delivering it would be. That's the material you'll bring to the room.</p>
+    </div>
+    <p style="font-size:14px;color:var(--muted);">Questions? Reach out to the session organiser directly.</p>
+  </div>
+</div>
+
+<script>
+const _SB_URL = 'https://kuobvottykgquubotwhz.supabase.co';
+const _SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt1b2J2b3R0eWtncXV1Ym90d2h6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyODEwODEsImV4cCI6MjExMTg1NzA4MX0.P6qQh6Nvi5zwr_ccQLWwz2KzweMKFPwuK7bUiB8aIII';
+const sb = window.supabase.createClient(_SB_URL, _SB_KEY);
+
+const form   = document.getElementById('reg-form');
+const btn    = document.getElementById('submit-btn');
+const success = document.getElementById('success');
+
+function v(id){ return document.getElementById(id).value.trim(); }
+function err(id, show){ document.getElementById(id).classList.toggle('show', show); }
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  let ok = true;
+
+  if(!v('f-name'))    { err('err-name', true); ok = false; }    else err('err-name', false);
+  if(!v('f-rank'))    { err('err-rank', true); ok = false; }    else err('err-rank', false);
+  if(!v('f-project')) { err('err-project', true); ok = false; } else err('err-project', false);
+  if(!v('f-problem')) { err('err-problem', true); ok = false; } else err('err-problem', false);
+  if(!ok) return;
+
+  btn.disabled = true;
+  btn.textContent = 'Saving…';
+
+  try {
+    await sb.from('registrations').insert({
+      batch_id:      'SVPNPA-DEC2024',
+      name:          v('f-name'),
+      rank:          v('f-rank'),
+      unit:          v('f-unit'),
+      project:       v('f-project'),
+      problem:       v('f-problem'),
+      ai_experience: v('f-ai'),
+      goals:         v('f-goals')
+    });
+    gtag('event', 'registration_complete', { batch: 'SVPNPA-DEC2024' });
+    form.style.display = 'none';
+    success.style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch(err) {
+    btn.disabled = false;
+    btn.textContent = 'Register for the session →';
+    alert('Something went wrong. Please try again.');
+    console.error(err);
+  }
+});
+</script>
+
+</body>
+</html>
