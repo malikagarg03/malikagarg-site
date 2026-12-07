@@ -89,6 +89,9 @@ button.reset-fixed:hover{color:#c0392b;border-color:#c0392b;}
 
 button.genbtn{background:var(--dark);color:#fff;border:none;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;cursor:pointer;margin-bottom:12px;margin-right:8px;}
 button.genbtn:hover{opacity:.9;}
+.save-reflect{margin-top:6px;display:flex;justify-content:flex-end;}
+.save-reflect button{background:#fff;border:1px solid var(--gold);color:var(--gold);padding:5px 14px;border-radius:6px;font-weight:600;font-size:13px;cursor:pointer;}
+.save-reflect button:disabled{background:#f0f7f0;border-color:#6a9f6a;color:#6a9f6a;}
 
 .optionrow{display:flex;flex-direction:column;gap:8px;margin-top:6px;}
 .optionrow label.radio,.optionrow label.check{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5px;border:1px solid var(--border);border-radius:8px;padding:9px 12px;cursor:pointer;}
@@ -235,6 +238,7 @@ footer{text-align:center;color:var(--grey);font-size:12.5px;margin-top:30px;}
           </div>
           <label style="font-weight:500;font-size:14px;margin:0 0 4px;display:block;">What was the most important question or consideration raised?</label>
           <textarea id="ref-frame" onblur="saveWs('ref-frame')" rows="2" placeholder="e.g. I had defined the problem as 'lack of CCTV' when the real problem is 'incidents go undetected and unresponded to.'"></textarea>
+          <div class="save-reflect"><button id="save-btn-ref-frame" onclick="saveWsBtn('ref-frame')">Save</button></div>
         </div>
       </div>
     </div>
@@ -268,6 +272,7 @@ footer{text-align:center;color:var(--grey);font-size:12.5px;margin-top:30px;}
           </div>
           <label style="font-weight:500;font-size:14px;margin:0 0 4px;display:block;">Which alternative, if any, deserves serious consideration, and why?</label>
           <textarea id="ref-expand" onblur="saveWs('ref-expand')" rows="2" placeholder="..."></textarea>
+          <div class="save-reflect"><button id="save-btn-ref-expand" onclick="saveWsBtn('ref-expand')">Save</button></div>
         </div>
       </div>
     </div>
@@ -300,6 +305,7 @@ footer{text-align:center;color:var(--grey);font-size:12.5px;margin-top:30px;}
           </div>
           <label style="font-weight:500;font-size:14px;margin:14px 0 4px;display:block;">What was the strongest criticism, and how did you evaluate it?</label>
           <textarea id="ref-challenge" onblur="saveWs('ref-challenge')" rows="2" placeholder="..."></textarea>
+          <div class="save-reflect"><button id="save-btn-ref-challenge" onclick="saveWsBtn('ref-challenge')">Save</button></div>
         </div>
       </div>
     </div>
@@ -339,6 +345,7 @@ footer{text-align:center;color:var(--grey);font-size:12.5px;margin-top:30px;}
           </div>
           <label style="font-weight:500;font-size:14px;margin:14px 0 4px;display:block;">What will you change or investigate further as a result?</label>
           <textarea id="ref-interview" onblur="saveWs('ref-interview')" rows="2" placeholder="..."></textarea>
+          <div class="save-reflect"><button id="save-btn-ref-interview" onclick="saveWsBtn('ref-interview')">Save</button></div>
         </div>
       </div>
     </div>
@@ -462,6 +469,7 @@ footer{text-align:center;color:var(--grey);font-size:12.5px;margin-top:30px;}
           <div class="ref-label">Reflect</div>
           <p class="ref-q">Which work package in your breakdown is most uncertain — where you do not yet know what "done" looks like?</p>
           <textarea id="ref-decompose" onblur="saveWs('ref-decompose')" rows="2" placeholder="Your answer..."></textarea>
+          <div class="save-reflect"><button id="save-btn-ref-decompose" onclick="saveWsBtn('ref-decompose')">Save</button></div>
         </div>
       </div>
     </div>
@@ -499,6 +507,7 @@ footer{text-align:center;color:var(--grey);font-size:12.5px;margin-top:30px;}
           <div class="ref-label">Reflect</div>
           <p class="ref-q">Which dependency in your plan is the single biggest risk — and what would you do if it slipped?</p>
           <textarea id="ref-organise" onblur="saveWs('ref-organise')" rows="2" placeholder="Your answer..."></textarea>
+          <div class="save-reflect"><button id="save-btn-ref-organise" onclick="saveWsBtn('ref-organise')">Save</button></div>
         </div>
       </div>
     </div>
@@ -530,6 +539,7 @@ footer{text-align:center;color:var(--grey);font-size:12.5px;margin-top:30px;}
           <div class="ref-label">Reflect</div>
           <p class="ref-q">What is the one thing you will do differently in how you present or manage this project, based on what this exercise revealed?</p>
           <textarea id="ref-stresstest" onblur="saveWs('ref-stresstest')" rows="2" placeholder="Your answer..."></textarea>
+          <div class="save-reflect"><button id="save-btn-ref-stresstest" onclick="saveWsBtn('ref-stresstest')">Save</button></div>
         </div>
       </div>
 
@@ -616,12 +626,10 @@ async function sbUpsertProposal(){
 
 async function sbUpsertStage(stage, poll_value, reflection){
   try{
-    await sb.from('stage_responses').upsert(
-      {pid: localStorage.getItem('v2_pid'), batch_id: BATCH_ID,
-       stage, poll_value: poll_value||null, reflection: reflection||null,
-       updated_at: new Date().toISOString()},
-      {onConflict: 'pid,batch_id,stage'}
-    );
+    const data = {pid: localStorage.getItem('v2_pid'), batch_id: BATCH_ID, stage, updated_at: new Date().toISOString()};
+    if(poll_value != null) data.poll_value = poll_value;
+    if(reflection != null) data.reflection = reflection;
+    await sb.from('stage_responses').upsert(data, {onConflict: 'pid,batch_id,stage'});
   }catch(e){ console.error('SB stage error',e); }
 }
 
@@ -768,10 +776,21 @@ function saveCheckpoint(){
   });
 }
 function saveWs(id){
-  try{ localStorage.setItem('v2_'+id, document.getElementById(id).value); } catch(e){}
-  const stageMap = {'ref-decompose':'decompose','ref-organise':'organise','ref-stresstest':'stresstest'};
+  const el = document.getElementById(id);
+  if(!el) return;
+  const text = el.value.trim();
+  try{ localStorage.setItem('v2_'+id, el.value); } catch(e){}
+  const stageMap = {
+    'ref-frame':'frame','ref-expand':'expand','ref-challenge':'challenge','ref-interview':'interview',
+    'ref-decompose':'decompose','ref-organise':'organise','ref-stresstest':'stresstest'
+  };
   const stage = stageMap[id];
-  if(stage) sbUpsertStage(stage, null, document.getElementById(id).value);
+  if(stage && text) sbUpsertStage(stage, null, text);
+}
+function saveWsBtn(id){
+  saveWs(id);
+  const btn = document.getElementById('save-btn-'+id);
+  if(btn){ btn.textContent='Saved ✓'; btn.disabled=true; setTimeout(()=>{ btn.textContent='Save'; btn.disabled=false; },2000); }
 }
 function moveToPlan(){
   ['checkpoint-box','part2-divider','partC'].forEach(id => {
