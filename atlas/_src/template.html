@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="claude:search" content="The Policecraft Atlas, a cross-linked library of police craft knowledge in the style of HyperPhysics. Officers move from a concept map of policing to ten tactics, numbered technique cards and real stories, using bubble maps, breadcrumbs and an index.">
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ga}}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ga}}');</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:wght@600&display=swap">
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<header class="top">
+<a class="brand" href="index.html">Policecraft <span>Atlas</span></a>
+<span class="proto">Work in progress · entries marked draft await review · part of the Policing Knowledge Project</span>
+</header>
+<div class="wrap">
+<main>
+<nav class="crumb" aria-label="Breadcrumb">{{crumbs}}</nav>
+<nav class="map" aria-label="Concept map">{{map}}</nav>
+<article class="card">
+<span class="kind k-{{kindclass}}">{{kind}}</span>
+<h1>{{h1}}</h1>
+{{facts}}
+{{body}}
+<div class="bar"><button type="button" onclick="history.length>1?history.back():location.href='index.html'">Go back</button><a href="index.html">Policing map</a><a href="how.html">Ten tactics</a></div>
+</article>
+</main>
+<aside class="side"><div class="card">{{index}}</div><p class="home"><a href="https://malikagarg.xyz/">malikagarg.xyz</a></p></aside>
+</div>
+</body>
+</html>

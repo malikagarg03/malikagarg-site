@@ -1,0 +1,14 @@
+---
+id: home
+kind: concept
+title: Policing
+short: Policing
+up:
+---
+<p class="q">Policing is intervening in situations that touch crime or law and order.</p>
+
+A [[situation]] is [[subjects]] (people, objects, information) acting or in some state, at a place and time. We step in for one of two [[purpose|purposes]].
+
+To intervene well, an officer needs two kinds of knowledge. [[what|The What]] is written down: the law, and how things, people and society work. [[how|The How]], the craft of intervening, mostly is not. The Policecraft Atlas exists to give the How an address.
+
+Start from any bubble above, or from the ten [[how|tactics]].

@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""Build the Policecraft Atlas.
+
+Reads every card in atlas/_src/cards/*.md and writes one static page per card:
+  atlas/index.html    (the "home" card)
+  atlas/<id>.html     (every other card; GitHub Pages also serves it at /atlas/<id>)
+
+Run from anywhere:  python3 atlas/_src/build.py
+Standard library only. Folders starting with "_" are not published by GitHub Pages,
+so the sources stay private to the repo while the built pages go live.
+
+Card format: a front-matter block between --- lines (key: value; lists are
+comma-separated), then the body in simple Markdown. Link to another card with
+[[id]] or [[id|text]], as in Obsidian.
+"""
+import html
+import re
+from pathlib import Path
+
+SRC = Path(__file__).resolve().parent
+CARDS = SRC / "cards"
+OUT = SRC.parent  # atlas/
+LIST_KEYS = {"up", "also", "techniques"}
+KIND_LABEL = {"concept": "Concept", "law": "The What", "tactic": "Tactic",
+              "technique": "Technique", "story": "Story"}
+GA = "G-YZEYRQBYKC"
+
+
+# ---------- reading cards ----------
+
+def parse(path):
+    text = path.read_text(encoding="utf-8")
+    m = re.match(r"---\n(.*?)\n---\n?(.*)", text, re.S)
+    if not m:
+        raise SystemExit(f"{path.name}: missing front matter")
+    meta = {}
+    for line in m.group(1).splitlines():
+        if not line.strip():
+            continue
+        key, _, val = line.partition(":")
+        key, val = key.strip(), val.strip()
+        meta[key] = [v.strip() for v in val.split(",") if v.strip()] if key in LIST_KEYS else val
+    for k in LIST_KEYS:
+        meta.setdefault(k, [])
+    meta["body"] = m.group(2).strip()
+    meta.setdefault("id", path.stem)
+    return meta
+
+
+# ---------- tiny markdown ----------
+
+def url(cid):
+    # Flat, relative links: work on GitHub Pages (malikagarg.xyz/atlas/t-001) and anywhere else.
+    return "index.html" if cid == "home" else f"{cid}.html"
+
+
+def inline(s, P):
+    def wiki(m):
+        cid, _, label = m.group(1).partition("|")
+        cid = cid.strip().lower()
+        if cid not in P:
+            raise SystemExit(f"broken link [[{cid}]]")
+        return f'<a href="{url(cid)}">{label or name(P[cid])}</a>'
+    s = re.sub(r"\[\[(.+?)\]\]", wiki, s)
+    s = re.sub(r"\[(.+?)\]\((.+?)\)", r'<a href="\2">\1</a>', s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+    s = re.sub(r"(?<![*\w])\*(?!\s)(.+?)\*", r"<i>\1</i>", s)
+    return s
+
+
+def markdown(text, P):
+    out, block = [], []
+
+    def flush():
+        if block:
+            out.append("<p>" + inline(" ".join(block), P) + "</p>")
+            block.clear()
+    lst = None
+    for line in text.splitlines() + [""]:
+        s = line.strip()
+        item = re.match(r"(-|\d+\.)\s+(.*)", s)
+        if item:
+            flush()
+            tag = "ul" if item.group(1) == "-" else "ol"
+            if lst != tag:
+                if lst:
+                    out.append(f"</{lst}>")
+                out.append(f"<{tag}>")
+                lst = tag
+            out.append("<li>" + inline(item.group(2), P) + "</li>")
+            continue
+        if lst:
+            out.append(f"</{lst}>")
+            lst = None
+        if not s:
+            flush()
+        elif s.startswith("#"):
+            flush()
+            lvl = min(len(s) - len(s.lstrip("#")), 3)
+            out.append(f"<h{lvl}>" + inline(s.lstrip("# "), P) + f"</h{lvl}>")
+        elif s.startswith("<"):
+            flush()
+            out.append(inline(s, P))
+        else:
+            block.append(s)
+    return "\n".join(out)
+
+
+# ---------- helpers ----------
+
+def name(p):
+    return p.get("short") or p["title"]
+
+
+def label(p):
+    code = p.get("code")
+    return f"{code} {p['title']}" if code and p["kind"] != "tactic" else name(p)
+
+
+def pill(P, cid, cur):
+    p = P[cid]
+    code = f"<small>{p['code']}</small>" if p.get("code") and p["kind"] != "tactic" else ""
+    on = " on" if cid == cur else ""
+    aria = ' aria-current="page"' if cid == cur else ""
+    return f'<a class="pill p-{p["kind"]}{on}" href="{url(cid)}"{aria}>{code}{html.escape(name(p))}</a>'
+
+
+def level(P, ids, cur, lab=""):
+    if not ids:
+        return ""
+    head = f'<div class="lab">{lab}</div>' if lab else ""
+    return f'<div class="lvl">{head}{"".join(pill(P, i, cur) for i in ids)}</div>'
+
+
+def main():
+    P = {}
+    for f in sorted(CARDS.glob("*.md")):
+        c = parse(f)
+        P[c["id"]] = c
+    tactics = sorted([p for p in P.values() if p["kind"] == "tactic"], key=lambda p: int(p["order"]))
+    TID = [t["id"] for t in tactics]
+    techs = sorted([p for p in P.values() if p["kind"] == "technique"], key=lambda p: p["code"])
+    stories = sorted([p for p in P.values() if p["kind"] == "story"], key=lambda p: p["code"])
+
+    # derived links
+    for t in techs:
+        t["serves"] = [t["tactic"]] + t["also"]
+        t["stories"] = [s["id"] for s in stories if t["id"] in s["techniques"]]
+        t["up"] = ["home", "how", t["tactic"]]
+    for s in stories:
+        tacs = []
+        for tid in s["techniques"]:
+            for x in P[tid]["serves"]:
+                if x not in tacs:
+                    tacs.append(x)
+        s["tactics"] = tacs
+        first = P[s["techniques"][0]]
+        s["up"] = ["home", "how", first["tactic"], first["id"]]
+
+    def techs_of(tac):
+        return [t for t in techs if tac in t["serves"]]
+
+    def stories_of(tac):
+        return [s for s in stories if tac in s["tactics"]]
+
+    def concept_map(p):
+        cid, k = p["id"], p["kind"]
+        if cid in ("home", "situation", "subjects", "purpose"):
+            return (level(P, ["home"], cid) + level(P, ["situation", "subjects", "purpose"], cid)
+                    + level(P, ["what", "how"], cid, "Two kinds of knowledge"))
+        if k == "law":
+            return level(P, ["what"], cid) + level(P, ["substantive", "procedural", "evidentiary", "foundational"], cid)
+        if cid in ("how", "addressable"):
+            return level(P, ["how"], cid) + level(P, TID, cid, "Ten tactics") + level(P, ["addressable"], cid)
+        if k == "tactic":
+            return (level(P, ["how"], cid) + level(P, [cid], cid)
+                    + level(P, [t["id"] for t in techs_of(cid)], cid, "Techniques")
+                    + level(P, [s["id"] for s in stories_of(cid)], cid, "Stories"))
+        if k == "technique":
+            return (level(P, p["serves"], cid, "Serves") + level(P, [cid], cid)
+                    + level(P, p["stories"], cid, "Stories"))
+        if k == "story":
+            return (level(P, p["tactics"], cid, "Tactics") + level(P, p["techniques"], cid, "Techniques")
+                    + level(P, [cid], cid))
+        return ""
+
+    def link(cid):
+        return f'<a href="{url(cid)}">{html.escape(label(P[cid]))}</a>'
+
+    def facts(p):
+        rows = []
+        if p["kind"] == "technique":
+            tac = link(p["tactic"])
+            if p["also"]:
+                tac += "; also serves " + ", ".join(link(a) for a in p["also"])
+            rows.append(("Tactic", tac))
+            for key, lab in (("situations", "Situations"), ("subjects", "Subjects"),
+                             ("purpose", "Purpose"), ("ict", "ICT form")):
+                if p.get(key):
+                    rows.append((lab, html.escape(p[key])))
+        elif p["kind"] == "story":
+            rows.append(("Techniques", "<br>".join(link(t) for t in p["techniques"])))
+            rows.append(("Tactics", ", ".join(link(t) for t in p["tactics"])))
+            for key, lab in (("told_by", "Told by"), ("purpose", "Purpose")):
+                if p.get(key):
+                    rows.append((lab, html.escape(p[key])))
+        if not rows:
+            return ""
+        return '<dl class="facts">' + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows) + "</dl>"
+
+    def body(p):
+        k = p["kind"]
+        b = markdown(p["body"], P) if p["body"] else ""
+        if k == "tactic":
+            te = techs_of(p["id"])
+            items = "".join(
+                f"<li>{link(t['id'])}{'' if t['tactic'] == p['id'] else ' (also serves this tactic)'}</li>" for t in te)
+            b = (f'<p class="q">{html.escape(p["question"])}</p>'
+                 f'<p>Typical techniques: {html.escape(p["examples"])}.</p>' + b
+                 + "<h2>Technique cards</h2>"
+                 + (f"<ul>{items}</ul>" if te else "<p>None written yet. Do you have one?</p>"))
+        if k == "technique":
+            items = "".join(f"<li>{link(s)}</li>" for s in p["stories"])
+            b += "<h2>Stories</h2>" + (f"<ul>{items}</ul>" if items else
+                                       "<p>No story yet. Have you used this technique? Your story would go here.</p>")
+        return b
+
+    def index_panel(cur):
+        groups = [("Concepts", ["home", "situation", "subjects", "purpose", "how", "addressable"]),
+                  ("The What", ["what", "substantive", "procedural", "evidentiary", "foundational"]),
+                  ("Tactics", TID), ("Techniques", [t["id"] for t in techs]),
+                  ("Stories", [s["id"] for s in stories])]
+        out = []
+        for g, ids in groups:
+            lis = "".join(
+                f'<li><a href="{url(i)}"{" class=cur aria-current=page" if i == cur else ""}>{html.escape(label(P[i]))}</a></li>'
+                for i in ids)
+            out.append(f"<h3>{g}</h3><ul>{lis}</ul>")
+        return "".join(out)
+
+    tpl = (SRC / "template.html").read_text(encoding="utf-8")
+    for f in OUT.glob("*.html"):  # every .html in atlas/ is generated
+        f.unlink()
+    for p in P.values():
+        crumbs = " › ".join([f'<a href="{url(u)}">{html.escape(name(P[u]))}</a>' for u in p["up"]]
+                            + [f"<span>{html.escape(name(p))}</span>"])
+        kind = KIND_LABEL[p["kind"]] + (f" · {p['code']}" if p.get("code") and p["kind"] != "tactic" else "")
+        sub = f'<span class="sub">{html.escape(p["sub"])}</span>' if p["kind"] == "tactic" else ""
+        note = f'<p class="draft">{html.escape(p["note"])}</p>' if p.get("note") else ""
+        page = (tpl.replace("{{title}}", "Policecraft Atlas" if p["id"] == "home" else html.escape(label(p)) + " · Policecraft Atlas")
+                .replace("{{ga}}", GA)
+                .replace("{{crumbs}}", crumbs)
+                .replace("{{map}}", concept_map(p))
+                .replace("{{kindclass}}", p["kind"])
+                .replace("{{kind}}", kind)
+                .replace("{{h1}}", html.escape(p["title"]) + sub)
+                .replace("{{facts}}", facts(p))
+                .replace("{{body}}", body(p) + note)
+                .replace("{{index}}", index_panel(p["id"])))
+        (OUT / url(p["id"])).write_text(page, encoding="utf-8")
+    print(f"Built {len(P)} cards: {len(tactics)} tactics, {len(techs)} techniques, {len(stories)} stories.")
+
+
+if __name__ == "__main__":
+    main()

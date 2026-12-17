@@ -109,6 +109,17 @@ Path: /prompt-library/ai-learning-partner.html
 
 ------------------------------------------------------------------------
 
+### Policecraft Atlas
+
+Path: /atlas/
+
+-   HyperPhysics-style cross-linked library of police craft: concepts → ten tactics → technique cards (T-001…) → stories (S-01…)
+-   Every card has a concept map, breadcrumb and index; one page per card, citable as /atlas/t-001
+-   Source cards are Markdown in atlas/_src/cards/ (front matter + body, [[id]] links); run `python3 atlas/_src/build.py` to regenerate the pages
+-   Do not hand-edit atlas/*.html; edit the card and rebuild (atlas/atlas.css is hand-edited)
+
+------------------------------------------------------------------------
+
 ### Google Sheet Experiment
 
 Path: /google-sheet-experiment/
