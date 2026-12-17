@@ -169,8 +169,8 @@ def main():
 
     def concept_map(p):
         cid, k = p["id"], p["kind"]
-        if cid in ("home", "situation", "subjects", "purpose"):
-            return (level(P, ["home"], cid) + level(P, ["situation", "subjects", "purpose"], cid)
+        if cid in ("home", "situation", "subjects", "tools", "purpose"):
+            return (level(P, ["home"], cid) + level(P, ["situation", "subjects", "tools", "purpose"], cid)
                     + level(P, ["what", "how"], cid, "Two kinds of knowledge")
                     + level(P, LAYERS, cid, "The How in three layers"))
         if k == "law":
@@ -243,7 +243,7 @@ def main():
         return b
 
     def index_panel(cur):
-        groups = [("Concepts", ["home", "situation", "subjects", "purpose", "how", "tactics", "techniques", "stories", "addressable"]),
+        groups = [("Concepts", ["home", "situation", "subjects", "tools", "purpose", "how", "tactics", "techniques", "stories", "addressable"]),
                   ("The What", ["what", "substantive", "procedural", "evidentiary", "foundational"]),
                   ("Tactics", TID), ("Techniques", [t["id"] for t in techs]),
                   ("Stories", [s["id"] for s in stories])]
