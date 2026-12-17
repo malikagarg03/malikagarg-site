@@ -156,6 +156,16 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* Policecraft Atlas hero */
+    .atlas-hero { background: #efe9da; border-bottom: 2px solid #cfc6ad; padding: 36px 16px 32px; }
+    .atlas-inner { max-width: 1000px; margin: 0 auto; }
+    .atlas-hero h2 { font-family: Georgia, serif; font-size: clamp(1.8rem, 4vw, 2.6rem); color: #1d2333; text-align: center; margin-bottom: 8px; }
+    .atlas-lead { text-align: center; color: #5a5f6e; max-width: 640px; margin: 0 auto 20px; line-height: 1.6; }
+    .atlas-frame { display: block; width: 100%; height: min(80vh, 820px); border: 2px solid #cfc6ad; border-radius: 14px; background: #efe9da; }
+    .atlas-go { text-align: center; margin-top: 18px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .atlas-go a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 10px; font-weight: 700; text-decoration: none; border: 2px solid #1d2333; color: #1d2333; }
+    .atlas-go a:first-child { background: #1d2333; color: #fff; }
   </style>
 </head>
 <body>
@@ -165,16 +175,16 @@
     <p>malikagarg.xyz</p>
   </header>
 
-  <div class="container">
-
-    <div class="section">
-      <h2>About</h2>
-      <p class="about-text">
-        Building small tools and dashboards for real-world use. Focus on simplicity, speed, and usability.
-      </p>
+  <section class="atlas-hero" aria-labelledby="atlas-title">
+    <div class="atlas-inner">
+      <h2 id="atlas-title">Policecraft Atlas</h2>
+      <p class="atlas-lead">The law has an address: a section, an Act, a judgment. Police craft has none. The Atlas gives it one. Explore it below, or open it full screen.</p>
+      <iframe class="atlas-frame" src="atlas/index.html" title="Policecraft Atlas"></iframe>
+      <p class="atlas-go"><a href="atlas/index.html">Open full screen</a></p>
     </div>
+  </section>
 
-    <hr class="divider">
+  <div class="container">
 
     <div class="section">
       <h2>Tools</h2>
@@ -237,11 +247,16 @@
           <div class="card-title">Substack</div>
           <div class="card-desc">Essays and posts on things I'm thinking about.</div>
         </a>
-        <a class="card" href="/atlas/">
-          <div class="card-title">Policecraft Atlas</div>
-          <div class="card-desc">A cross-linked library of police craft: ten tactics, the techniques that serve them, and the stories behind them.</div>
-        </a>
       </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section">
+      <h2>About</h2>
+      <p class="about-text">
+        Building small tools and dashboards for real-world use. Focus on simplicity, speed, and usability.
+      </p>
     </div>
 
     <!-- Projects and Quick Links hidden — not relevant currently. Restore by uncommenting below.
