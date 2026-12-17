@@ -66,3 +66,6 @@ button{font:inherit;cursor:pointer}
 .ladder a.on{background:var(--kh);box-shadow:0 0 0 2px var(--ink)}
 .k-tool{background:light-dark(#e6e1f5,#2a2540);border-color:light-dark(#5b4aa8,#b3a6f0);color:light-dark(#4a3c8c,#cfc5f7)}
 .p-tool{background:light-dark(#e6e1f5,#2a2540);border-color:light-dark(#5b4aa8,#b3a6f0)}
+.k-ethics{background:light-dark(#2b2f3a,#e9e6dc);border-color:light-dark(#2b2f3a,#e9e6dc);color:light-dark(#fffdf7,#1d2333)}
+.p-ethics{background:light-dark(#2b2f3a,#e9e6dc);border-color:light-dark(#2b2f3a,#e9e6dc);color:light-dark(#fffdf7,#1d2333);min-width:min(100%,420px)}
+.p-ethics.on{box-shadow:0 0 0 3px var(--khb)}

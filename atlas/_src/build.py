@@ -22,7 +22,7 @@ CARDS = SRC / "cards"
 OUT = SRC.parent  # atlas/
 LIST_KEYS = {"up", "also", "techniques", "tools"}
 KIND_LABEL = {"concept": "Concept", "law": "The What", "tactic": "Tactic",
-              "technique": "Technique", "story": "Story", "tool": "Tool"}
+              "technique": "Technique", "story": "Story", "tool": "Tool", "ethics": "Bedrock"}
 GA = "G-YZEYRQBYKC"
 
 
@@ -182,7 +182,11 @@ def main():
         if cid in ("home", "situation", "subjects", "tools", "purpose"):
             return (level(P, ["home", "purpose"], cid) + level(P, ["situation", "subjects", "tools"], cid)
                     + level(P, ["what", "how"], cid, "Two kinds of knowledge")
-                    + level(P, LAYERS, cid, "The How in three layers"))
+                    + level(P, LAYERS, cid, "The How in three layers")
+                    + level(P, ["ethics"], cid, "Everything rests on"))
+        if cid == "ethics":
+            return (level(P, ["home", "purpose"], cid) + level(P, ["what", "how"], cid, "Two kinds of knowledge")
+                    + level(P, ["ethics"], cid, "Everything rests on"))
         if k == "law":
             return level(P, ["what"], cid) + level(P, ["substantive", "procedural", "evidentiary", "foundational"], cid)
         if cid in ("how", "addressable"):
@@ -260,7 +264,7 @@ def main():
         return b
 
     def index_panel(cur):
-        groups = [("Concepts", ["home", "situation", "subjects", "tools", "purpose", "how", "tactics", "techniques", "stories", "addressable"]),
+        groups = [("Concepts", ["home", "purpose", "situation", "subjects", "tools", "ethics", "how", "tactics", "techniques", "stories", "addressable"]),
                   ("The What", ["what", "substantive", "procedural", "evidentiary", "foundational"]),
                   ("Tactics", TID), ("Techniques", [t["id"] for t in techs]),
                   ("Stories", [s["id"] for s in stories]), ("Tools", [x["id"] for x in tools])]

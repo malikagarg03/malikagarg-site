@@ -11,4 +11,6 @@ A [[situation]] is [[subjects]] (people, objects, information) acting or in some
 
 To intervene well, an officer needs two kinds of knowledge. [[what|The What]] is written down: the law, and how things, people and society work. [[how|The How]], the craft of intervening, mostly is not. The Policecraft Atlas exists to give the How an address.
 
+All of it rests on [[ethics]]: lawful, proportionate, fair, truthful and humane use of police power.
+
 Start from any bubble above, or from the ten [[how|tactics]].
