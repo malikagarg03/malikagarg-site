@@ -280,7 +280,9 @@ def main():
                             + [f"<span>{html.escape(name(p))}</span>"])
         kind = KIND_LABEL[p["kind"]] + (f" · {p['code']}" if p.get("code") and p["kind"] != "tactic" else "")
         sub = f'<span class="sub">{html.escape(p["sub"])}</span>' if p["kind"] == "tactic" else ""
-        note = f'<p class="draft">{html.escape(p["note"])}</p>' if p.get("note") else ""
+        # Review marks ("Draft..." / "Arranged...") stay in the source only; the site shows one early-edition line instead.
+        n = p.get("note", "")
+        note = f'<p class="draft">{html.escape(n)}</p>' if n and not n.startswith(("Draft", "Arranged")) else ""
         page = (tpl.replace("{{title}}", "Policecraft Atlas" if p["id"] == "home" else html.escape(label(p)) + " · Policecraft Atlas")
                 .replace("{{ga}}", GA)
                 .replace("{{crumbs}}", crumbs)
