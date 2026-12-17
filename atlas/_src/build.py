@@ -174,18 +174,18 @@ def main():
     def concept_map(p):
         cid, k = p["id"], p["kind"]
         if cid == "tools":
-            return (level(P, ["home", "purpose"], cid) + level(P, ["situation", "subjects", "tools"], cid)
+            return (level(P, ["home"], cid) + level(P, ["purpose"], cid) + level(P, ["situation", "subjects", "tools"], cid)
                     + level(P, [x["id"] for x in tools], cid, "Tool cards"))
         if k == "tool":
             return (level(P, ["tools"], cid) + level(P, [cid], cid)
                     + level(P, p["used_by"], cid, "Used in"))
         if cid in ("home", "situation", "subjects", "tools", "purpose"):
-            return (level(P, ["home", "purpose"], cid) + level(P, ["situation", "subjects", "tools"], cid)
+            return (level(P, ["home"], cid) + level(P, ["purpose"], cid) + level(P, ["situation", "subjects", "tools"], cid)
                     + level(P, ["what", "how"], cid, "Two kinds of knowledge")
                     + level(P, LAYERS, cid, "The How in three layers")
                     + level(P, ["ethics"], cid, "Everything rests on"))
         if cid == "ethics":
-            return (level(P, ["home", "purpose"], cid) + level(P, ["what", "how"], cid, "Two kinds of knowledge")
+            return (level(P, ["home"], cid) + level(P, ["purpose"], cid) + level(P, ["what", "how"], cid, "Two kinds of knowledge")
                     + level(P, ["ethics"], cid, "Everything rests on"))
         if k == "law":
             return level(P, ["what"], cid) + level(P, ["substantive", "procedural", "evidentiary", "foundational"], cid)
