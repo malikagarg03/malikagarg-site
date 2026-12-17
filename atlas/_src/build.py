@@ -20,9 +20,9 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parent
 CARDS = SRC / "cards"
 OUT = SRC.parent  # atlas/
-LIST_KEYS = {"up", "also", "techniques"}
+LIST_KEYS = {"up", "also", "techniques", "tools"}
 KIND_LABEL = {"concept": "Concept", "law": "The What", "tactic": "Tactic",
-              "technique": "Technique", "story": "Story"}
+              "technique": "Technique", "story": "Story", "tool": "Tool"}
 GA = "G-YZEYRQBYKC"
 
 
@@ -141,6 +141,10 @@ def main():
     TID = [t["id"] for t in tactics]
     techs = sorted([p for p in P.values() if p["kind"] == "technique"], key=lambda p: p["code"])
     stories = sorted([p for p in P.values() if p["kind"] == "story"], key=lambda p: p["code"])
+    tools = sorted([p for p in P.values() if p["kind"] == "tool"], key=lambda p: p["code"])
+    for x in tools:
+        x["used_by"] = [t["id"] for t in techs if x["id"] in t["tools"]]
+        x["up"] = ["home", "tools"]
 
     # derived links
     for t in techs:
@@ -169,6 +173,12 @@ def main():
 
     def concept_map(p):
         cid, k = p["id"], p["kind"]
+        if cid == "tools":
+            return (level(P, ["home"], cid) + level(P, ["situation", "subjects", "tools", "purpose"], cid)
+                    + level(P, [x["id"] for x in tools], cid, "Tool cards"))
+        if k == "tool":
+            return (level(P, ["tools"], cid) + level(P, [cid], cid)
+                    + level(P, p["used_by"], cid, "Used in"))
         if cid in ("home", "situation", "subjects", "tools", "purpose"):
             return (level(P, ["home"], cid) + level(P, ["situation", "subjects", "tools", "purpose"], cid)
                     + level(P, ["what", "how"], cid, "Two kinds of knowledge")
@@ -189,7 +199,7 @@ def main():
                     + level(P, [s["id"] for s in stories_of(cid)], cid, "Stories"))
         if k == "technique":
             return (level(P, p["serves"], cid, "Serves") + level(P, [cid], cid)
-                    + level(P, p["stories"], cid, "Stories"))
+                    + level(P, p["stories"], cid, "Stories") + level(P, p["tools"], cid, "Tools"))
         if k == "story":
             return (level(P, p["tactics"], cid, "Tactics") + level(P, p["techniques"], cid, "Techniques")
                     + level(P, [cid], cid))
@@ -205,10 +215,15 @@ def main():
             if p["also"]:
                 tac += "; also serves " + ", ".join(link(a) for a in p["also"])
             rows.append(("Tactic", tac))
+            if p["tools"]:
+                rows.append(("Tools", "<br>".join(link(x) for x in p["tools"])))
             for key, lab in (("situations", "Situations"), ("subjects", "Subjects"),
                              ("purpose", "Purpose"), ("ict", "ICT form")):
                 if p.get(key):
                     rows.append((lab, html.escape(p[key])))
+        elif p["kind"] == "tool":
+            rows.append(("Form", html.escape(p.get("form", ""))))
+            rows.append(("Used in", "<br>".join(link(t) for t in p["used_by"]) or "No technique yet"))
         elif p["kind"] == "story":
             rows.append(("Techniques", "<br>".join(link(t) for t in p["techniques"])))
             rows.append(("Tactics", ", ".join(link(t) for t in p["tactics"])))
@@ -236,6 +251,8 @@ def main():
             b += "<h2>All " + p["id"] + "</h2><ul>" + "".join(
                 f"<li>{link(i)}" + (f": {html.escape(P[i]['question'])}" if P[i]["kind"] == "tactic" else "") + "</li>"
                 for i in ids) + "</ul>"
+        if p["id"] == "tools":
+            b += "<h2>Tool cards</h2><ul>" + "".join(f"<li>{link(x['id'])}</li>" for x in tools) + "</ul>"
         if k == "technique":
             items = "".join(f"<li>{link(s)}</li>" for s in p["stories"])
             b += "<h2>Stories</h2>" + (f"<ul>{items}</ul>" if items else
@@ -246,7 +263,7 @@ def main():
         groups = [("Concepts", ["home", "situation", "subjects", "tools", "purpose", "how", "tactics", "techniques", "stories", "addressable"]),
                   ("The What", ["what", "substantive", "procedural", "evidentiary", "foundational"]),
                   ("Tactics", TID), ("Techniques", [t["id"] for t in techs]),
-                  ("Stories", [s["id"] for s in stories])]
+                  ("Stories", [s["id"] for s in stories]), ("Tools", [x["id"] for x in tools])]
         out = []
         for g, ids in groups:
             lis = "".join(
@@ -280,7 +297,7 @@ def main():
             for i in LAYERS) + "</nav>"
         page = page.replace("{{ladder}}", ladder)
         (OUT / url(p["id"])).write_text(page, encoding="utf-8")
-    print(f"Built {len(P)} cards: {len(tactics)} tactics, {len(techs)} techniques, {len(stories)} stories.")
+    print(f"Built {len(P)} cards: {len(tactics)} tactics, {len(techs)} techniques, {len(stories)} stories, {len(tools)} tools.")
 
 
 if __name__ == "__main__":

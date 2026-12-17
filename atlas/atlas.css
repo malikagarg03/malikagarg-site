@@ -64,3 +64,5 @@ button{font:inherit;cursor:pointer}
 .ladder{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px;font-size:14px;color:var(--soft)}
 .ladder a{padding:3px 12px;border:1.5px solid var(--khb);border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;background:var(--card)}
 .ladder a.on{background:var(--kh);box-shadow:0 0 0 2px var(--ink)}
+.k-tool{background:light-dark(#e6e1f5,#2a2540);border-color:light-dark(#5b4aa8,#b3a6f0);color:light-dark(#4a3c8c,#cfc5f7)}
+.p-tool{background:light-dark(#e6e1f5,#2a2540);border-color:light-dark(#5b4aa8,#b3a6f0)}
