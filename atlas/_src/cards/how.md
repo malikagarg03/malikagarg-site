@@ -9,8 +9,8 @@ up: home
 
 Policecraft has three layers, borrowed from MITRE ATT&CK in cybersecurity:
 
-- **Tactic:** what I am trying to achieve right now. There are ten.
-- **Technique:** a specific, learnable method that serves a tactic.
-- **Story:** a real instance of a technique being used, told by the officer who used it. One story can show several techniques.
+- **[[tactics|Tactic]]:** what I am trying to achieve right now. There are ten.
+- **[[techniques|Technique]]:** a specific, learnable method that serves a tactic.
+- **[[stories|Story]]:** a real instance of a technique being used, told by the officer who used it. One story can show several techniques.
 
 This is [[addressable|addressable experience]]: every story gets a place where the next officer can find it.

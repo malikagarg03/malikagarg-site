@@ -157,6 +157,10 @@ def main():
         first = P[s["techniques"][0]]
         s["up"] = ["home", "how", first["tactic"], first["id"]]
 
+    LAYERS = ["tactics", "techniques", "stories"]
+    for t in tactics:
+        t["up"] = ["home", "how", "tactics"]
+
     def techs_of(tac):
         return [t for t in techs if tac in t["serves"]]
 
@@ -171,7 +175,13 @@ def main():
         if k == "law":
             return level(P, ["what"], cid) + level(P, ["substantive", "procedural", "evidentiary", "foundational"], cid)
         if cid in ("how", "addressable"):
-            return level(P, ["how"], cid) + level(P, TID, cid, "Ten tactics") + level(P, ["addressable"], cid)
+            return (level(P, ["how"], cid) + level(P, LAYERS, cid, "Three layers")
+                    + level(P, TID, cid, "Ten tactics") + level(P, ["addressable"], cid))
+        if cid in LAYERS:
+            items = {"tactics": TID, "techniques": [t["id"] for t in techs],
+                     "stories": [s["id"] for s in stories]}[cid]
+            lab = {"tactics": "Ten tactics", "techniques": "Techniques so far", "stories": "Stories so far"}[cid]
+            return level(P, ["how"], cid) + level(P, LAYERS, cid, "Three layers") + level(P, items, cid, lab)
         if k == "tactic":
             return (level(P, ["how"], cid) + level(P, [cid], cid)
                     + level(P, [t["id"] for t in techs_of(cid)], cid, "Techniques")
@@ -219,6 +229,12 @@ def main():
                  f'<p>Typical techniques: {html.escape(p["examples"])}.</p>' + b
                  + "<h2>Technique cards</h2>"
                  + (f"<ul>{items}</ul>" if te else "<p>None written yet. Do you have one?</p>"))
+        if p["id"] in LAYERS:
+            ids = {"tactics": TID, "techniques": [t["id"] for t in techs],
+                   "stories": [s["id"] for s in stories]}[p["id"]]
+            b += "<h2>All " + p["id"] + "</h2><ul>" + "".join(
+                f"<li>{link(i)}" + (f": {html.escape(P[i]['question'])}" if P[i]["kind"] == "tactic" else "") + "</li>"
+                for i in ids) + "</ul>"
         if k == "technique":
             items = "".join(f"<li>{link(s)}</li>" for s in p["stories"])
             b += "<h2>Stories</h2>" + (f"<ul>{items}</ul>" if items else
@@ -226,7 +242,7 @@ def main():
         return b
 
     def index_panel(cur):
-        groups = [("Concepts", ["home", "situation", "subjects", "purpose", "how", "addressable"]),
+        groups = [("Concepts", ["home", "situation", "subjects", "purpose", "how", "tactics", "techniques", "stories", "addressable"]),
                   ("The What", ["what", "substantive", "procedural", "evidentiary", "foundational"]),
                   ("Tactics", TID), ("Techniques", [t["id"] for t in techs]),
                   ("Stories", [s["id"] for s in stories])]
