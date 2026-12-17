@@ -171,7 +171,8 @@ def main():
         cid, k = p["id"], p["kind"]
         if cid in ("home", "situation", "subjects", "purpose"):
             return (level(P, ["home"], cid) + level(P, ["situation", "subjects", "purpose"], cid)
-                    + level(P, ["what", "how"], cid, "Two kinds of knowledge"))
+                    + level(P, ["what", "how"], cid, "Two kinds of knowledge")
+                    + level(P, LAYERS, cid, "The How in three layers"))
         if k == "law":
             return level(P, ["what"], cid) + level(P, ["substantive", "procedural", "evidentiary", "foundational"], cid)
         if cid in ("how", "addressable"):
@@ -273,6 +274,11 @@ def main():
                 .replace("{{facts}}", facts(p))
                 .replace("{{body}}", body(p) + note)
                 .replace("{{index}}", index_panel(p["id"])))
+        here = {"tactic": "tactics", "technique": "techniques", "story": "stories"}.get(p["kind"], p["id"])
+        ladder = '<nav class="ladder" aria-label="Layers of Policecraft">' + ' <span aria-hidden="true">→</span> '.join(
+            f'<a href="{url(i)}"' + (' class="on" aria-current="true"' if i == here else "") + f">{P[i]['title']}</a>"
+            for i in LAYERS) + "</nav>"
+        page = page.replace("{{ladder}}", ladder)
         (OUT / url(p["id"])).write_text(page, encoding="utf-8")
     print(f"Built {len(P)} cards: {len(tactics)} tactics, {len(techs)} techniques, {len(stories)} stories.")
 
