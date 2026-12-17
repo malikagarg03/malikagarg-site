@@ -163,6 +163,16 @@
     .atlas-hero h2 { font-family: Georgia, serif; font-size: clamp(1.8rem, 4vw, 2.6rem); color: #1d2333; text-align: center; margin-bottom: 8px; }
     .atlas-lead { text-align: center; color: #5a5f6e; max-width: 640px; margin: 0 auto 20px; line-height: 1.6; }
     .atlas-frame { display: block; width: 100%; height: min(80vh, 820px); border: 2px solid #cfc6ad; border-radius: 14px; background: #efe9da; }
+    .atlas-map { display: block; background: #f6f0e1; border: 2px dashed #cfc6ad; border-radius: 14px; padding: 18px 10px; }
+    .atlas-map .lvl { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; position: relative; padding-top: 18px; }
+    .atlas-map .lvl:first-child { padding-top: 0; }
+    .atlas-map .lvl:not(:first-child)::before { content: ""; position: absolute; top: 0; left: 50%; height: 14px; border-left: 2px solid #cfc6ad; }
+    .atlas-map .lab { width: 100%; text-align: center; font-size: 13px; color: #5a5f6e; font-weight: 600; margin-bottom: -2px; }
+    .atlas-map .pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 16px; border-radius: 999px; border: 2px solid; text-decoration: none; color: #1d2333; font-size: 15px; font-weight: 600; text-align: center; line-height: 1.2; max-width: 240px; transition: transform 0.1s; }
+    .atlas-map .pill:hover { transform: translateY(-2px); }
+    .atlas-map .p-concept { background: #e3ebfd; border-color: #1d4fd8; }
+    .atlas-map .p-law { background: #dfe8d9; border-color: #4d7a3a; }
+    .atlas-map .p-ethics { background: #2b2f3a; border-color: #2b2f3a; color: #fffdf7; min-width: min(100%, 420px); }
     .atlas-go { text-align: center; margin-top: 18px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
     .atlas-go a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 10px; font-weight: 700; text-decoration: none; border: 2px solid #1d2333; color: #1d2333; }
     .atlas-go a:first-child { background: #1d2333; color: #fff; }
@@ -179,8 +189,8 @@
     <div class="atlas-inner">
       <h2 id="atlas-title">Things I wish someone had told me as a probationer</h2>
       <p class="atlas-lead">Policing tricks, methods and stories, arranged so you can find them when you need them. Add your own.</p>
-      <iframe class="atlas-frame" src="atlas/index.html" title="Policecraft Atlas"></iframe>
-      <p class="atlas-go"><a href="atlas/index.html">Open the Policecraft Atlas</a></p>
+      <nav class="atlas-map" aria-label="Policing map"><div class="lvl"><a class="pill p-concept" href="atlas/index.html">Policing</a></div><div class="lvl"><a class="pill p-concept" href="atlas/purpose.html">Purpose</a></div><div class="lvl"><a class="pill p-concept" href="atlas/situation.html">Situation</a><a class="pill p-concept" href="atlas/subjects.html">Subjects</a><a class="pill p-concept" href="atlas/tools.html">Tools</a></div><div class="lvl"><div class="lab">Two kinds of knowledge</div><a class="pill p-law" href="atlas/what.html">The What</a><a class="pill p-concept" href="atlas/how.html">The How</a></div><div class="lvl"><div class="lab">The How in three layers</div><a class="pill p-concept" href="atlas/tactics.html">Tactic</a><a class="pill p-concept" href="atlas/techniques.html">Technique</a><a class="pill p-concept" href="atlas/stories.html">Story</a></div><div class="lvl"><div class="lab">Everything rests on</div><a class="pill p-ethics" href="atlas/ethics.html">Ethics</a></div></nav>
+      <p class="atlas-go"><a href="atlas/index.html">Open the Policecraft Atlas</a> <a href="atlas/how.html">The ten tactics</a></p>
     </div>
   </section>
 
