@@ -8,6 +8,6 @@ reviewed: 2026-12-21
 <p class="q">Why we intervene: crime, or law and order.</p>
 
 - **Crime:** prevent it, detect it, take it to its logical conclusion.
-- **Law and order:** keep the peace when it is threatened now or soon, and keep large gatherings of people safe and orderly, such as festivals, processions, melas, rallies and VIP visits.
+- **Law and order:** keep the peace when it is threatened now or soon, and coordinate the activities of many people and groups at once, so that festivals, processions, melas, rallies and VIP visits go off safely and without clashes.
 
 Every tactic serves both. Purpose is tagged on techniques and stories, not used to split the tactics.
