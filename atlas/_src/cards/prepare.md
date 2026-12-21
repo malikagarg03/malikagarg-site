@@ -1,6 +1,7 @@
 ---
 id: prepare
 kind: tactic
+reviewed: 2026-12-21
 order: 3
 title: Prepare
 sub: Planning and Preparation
