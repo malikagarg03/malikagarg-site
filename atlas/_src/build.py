@@ -371,6 +371,23 @@ def main():
             if sim:
                 h += "<h3>Similar techniques</h3><ul>" + "".join(
                     f'<li>{link(i)} <span class=eg>(same {html.escape("; ".join(why))})</span></li>' for _, i, why in sim) + "</ul>"
+        if p["kind"] in ("tool", "sit", "subject"):
+            peers = {"tool": tools, "sit": sits, "subject": subs}[p["kind"]]
+            lab = {"tool": "Similar tools", "sit": "Related situations", "subject": "Related subjects"}[p["kind"]]
+            sim = []
+            for o in peers:
+                if o["id"] == p["id"]:
+                    continue
+                shared = [t for t in p["used_by"] if t in o["used_by"]]
+                if shared:
+                    sim.append((len(shared), o["id"], shared))
+            sim.sort(key=lambda x: (-x[0], x[1]))
+            if sim:
+                h += f"<h3>{lab}</h3><ul>" + "".join(
+                    f'<li>{link(i)} <span class=eg>(also used in {", ".join(html.escape(P[t]["code"]) for t in sh)})</span></li>'
+                    if p["kind"] == "tool" else
+                    f'<li>{link(i)} <span class=eg>(shared techniques: {", ".join(html.escape(P[t]["code"]) for t in sh)})</span></li>'
+                    for _, i, sh in sim[:6]) + "</ul>"
         shown = set(p.get("used_by", [])) | set(p.get("stories", []))
         men = [i for i in mentions.get(p["id"], []) if i not in shown and i != "home"]
         men.sort(key=lambda i: (KIND_ORDER.get(P[i]["kind"], 9), P[i].get("code", ""), i))
