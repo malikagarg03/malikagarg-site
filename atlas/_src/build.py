@@ -22,6 +22,7 @@ SRC = Path(__file__).resolve().parent
 CARDS = SRC / "cards"
 OUT = SRC.parent  # atlas/
 LIST_KEYS = {"up", "also", "techniques", "tools", "on", "in"}
+KIND_ORDER = {"technique": 0, "story": 1, "tool": 2, "sit": 3, "subject": 4, "tactic": 5, "concept": 6}
 KIND_LABEL = {"concept": "Concept", "law": "The What", "tactic": "Tactic",
               "technique": "Technique", "story": "Story", "tool": "Tool", "subject": "Subject", "sit": "Situation", "ethics": "Bedrock"}
 GA = "G-YZEYRQBYKC"
@@ -330,7 +331,52 @@ def main():
             items = "".join(f"<li>{link(s)}</li>" for s in p["stories"])
             b += "<h2>Stories</h2>" + (f"<ul>{items}</ul>" if items else
                                        "<p>No story yet. Have you used this technique? Your story would go here.</p>")
+        b += related(p)
         return b
+
+    # ---------- related cards: similar techniques + cards that mention this one ----------
+    mentions = {}
+    for q in P.values():
+        for m in re.finditer(r"\[\[(.+?)\]\]", q.get("body", "")):
+            tgt = m.group(1).partition("|")[0].strip().lower()
+            if tgt != q["id"]:
+                mentions.setdefault(tgt, [])
+                if q["id"] not in mentions[tgt]:
+                    mentions[tgt].append(q["id"])
+
+    def similar(t):
+        out = []
+        for o in techs:
+            if o["id"] == t["id"]:
+                continue
+            why, score = [], 0
+            for key, lab in (("in", "situation"), ("on", "subject"), ("tools", "tool")):
+                shared = [x for x in t[key] if x in o[key]]
+                if shared:
+                    score += 2 * len(shared)
+                    why.append(lab + ": " + ", ".join(name(P[x]) for x in shared))
+            if set(t["serves"]) & set(o["serves"]):
+                score += 1
+            if score >= 2:
+                out.append((score, o["id"], why))
+        out.sort(key=lambda x: (-x[0], x[1]))
+        return out[:5]
+
+    def related(p):
+        if p["id"] == "home":
+            return ""
+        h = ""
+        if p["kind"] == "technique":
+            sim = similar(p)
+            if sim:
+                h += "<h3>Similar techniques</h3><ul>" + "".join(
+                    f'<li>{link(i)} <span class=eg>(same {html.escape("; ".join(why))})</span></li>' for _, i, why in sim) + "</ul>"
+        shown = set(p.get("used_by", [])) | set(p.get("stories", []))
+        men = [i for i in mentions.get(p["id"], []) if i not in shown and i != "home"]
+        men.sort(key=lambda i: (KIND_ORDER.get(P[i]["kind"], 9), P[i].get("code", ""), i))
+        if men:
+            h += "<h3>Mentioned in</h3><ul>" + "".join(f"<li>{link(i)}</li>" for i in men) + "</ul>"
+        return f'<section class=related><h2>Related cards</h2>{h}</section>' if h else ""
 
     def index_panel(cur):
         groups = [("Concepts", ["home", "purpose", "situation", "subjects", "how", "tactics", "techniques", "tools", "stories", "ethics", "addressable"]),

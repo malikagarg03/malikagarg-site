@@ -78,3 +78,5 @@ table.st th,table.st td{border:1px solid light-dark(#d6d3cc,#3a3a3a);padding:.4r
 table.st th{background:light-dark(#f3f1ec,#222)}
 .k-sit{background:light-dark(#fbeede,#3a2c1c);border-color:light-dark(#b8742a,#e8b57a);color:light-dark(#8a5418,#f0c996)}
 .p-sit{background:light-dark(#fbeede,#3a2c1c);border-color:light-dark(#b8742a,#e8b57a)}
+.related{margin-top:2rem;padding-top:1rem;border-top:1.5px dashed light-dark(#d6d3cc,#3a3a3a)}
+.related h3{font-size:1rem;margin:.8rem 0 .3rem}
