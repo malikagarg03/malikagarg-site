@@ -6,7 +6,7 @@ up: home
 ---
 <p class="q">Knowledge that is written down: the law, and how things, people and society work.</p>
 
-It has an address already. A section, an Act, a judgment or a textbook chapter can be found, cited and argued about. Four kinds:
+It is found in Acts, rules, judgments and textbooks. It falls into four kinds:
 
 - [[substantive|Substantive law]]: what is a crime?
 - [[procedural|Procedural law]]: when and how may police act?
