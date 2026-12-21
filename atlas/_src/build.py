@@ -201,7 +201,9 @@ def main():
         if cid in LAYERS:
             items = {"tactics": TID, "techniques": [t["id"] for t in techs],
                      "stories": [s["id"] for s in stories]}[cid]
-            lab = {"tactics": "Ten tactics", "techniques": "Techniques so far", "stories": "Stories so far"}[cid]
+            if cid == "techniques":
+                items = TID  # pick a tactic first; its card lists its techniques
+            lab = {"tactics": "Ten tactics", "techniques": "Pick a tactic to see its techniques", "stories": "Stories so far"}[cid]
             return level(P, ["how"], cid) + level(P, LAYERS_MAP, cid, "Three layers, and the tools they use") + level(P, items, cid, lab)
         if k == "tactic":
             return (level(P, ["how"], cid) + level(P, [cid], cid)
@@ -256,7 +258,13 @@ def main():
                  + f'<p>Typical techniques: {html.escape(p["examples"])}.</p>' + b
                  + "<h2>Technique cards</h2>"
                  + (f"<ul>{items}</ul>" if te else "<p>None written yet. Do you have one?</p>"))
-        if p["id"] in LAYERS:
+        if p["id"] == "techniques":
+            b += "<h2>Techniques by tactic</h2>"
+            for tac in TID:
+                mine = [t["id"] for t in techs if t["tactic"] == tac]
+                if mine:
+                    b += f"<h3>{link(tac)}</h3><ul>" + "".join(f"<li>{link(i)}</li>" for i in mine) + "</ul>"
+        elif p["id"] in LAYERS:
             ids = {"tactics": TID, "techniques": [t["id"] for t in techs],
                    "stories": [s["id"] for s in stories]}[p["id"]]
             b += "<h2>All " + p["id"] + "</h2><ul>" + "".join(
