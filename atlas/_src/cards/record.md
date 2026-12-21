@@ -1,6 +1,7 @@
 ---
 id: record
 kind: tactic
+reviewed: 2026-12-21
 order: 7
 title: Record
 sub: Creating an Authoritative Record
