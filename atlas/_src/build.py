@@ -223,16 +223,16 @@ def main():
     def facts(p):
         rows = []
         if p["kind"] == "technique":
+            for key, lab in (("situations", "Situations"), ("subjects", "Subjects"),
+                             ("purpose", "Purpose")):
+                if p.get(key):
+                    rows.append((lab, html.escape(p[key])))
             tac = link(p["tactic"])
             if p["also"]:
                 tac += "; also serves " + ", ".join(link(a) for a in p["also"])
             rows.append(("Tactic", tac))
             if p["tools"]:
                 rows.append(("Tools", "<br>".join(link(x) for x in p["tools"])))
-            for key, lab in (("situations", "Situations"), ("subjects", "Subjects"),
-                             ("purpose", "Purpose")):
-                if p.get(key):
-                    rows.append((lab, html.escape(p[key])))
         elif p["kind"] == "tool":
             rows.append(("Form", html.escape(p.get("form", ""))))
             rows.append(("Used in", "<br>".join(link(t) for t in p["used_by"]) or "No technique yet"))
