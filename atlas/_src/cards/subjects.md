@@ -3,6 +3,7 @@ id: subjects
 kind: concept
 title: Subjects
 up: home
+reviewed: 2026-12-21
 ---
 <p class="q">Anything a technique acts on: people, objects or information.</p>
 
