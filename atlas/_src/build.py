@@ -14,6 +14,7 @@ comma-separated), then the body in simple Markdown. Link to another card with
 [[id]] or [[id|text]], as in Obsidian.
 """
 import html
+import os
 import re
 from pathlib import Path
 
@@ -24,6 +25,8 @@ LIST_KEYS = {"up", "also", "techniques", "tools"}
 KIND_LABEL = {"concept": "Concept", "law": "The What", "tactic": "Tactic",
               "technique": "Technique", "story": "Story", "tool": "Tool", "ethics": "Bedrock"}
 GA = "G-YZEYRQBYKC"
+# ATLAS_REVIEW=1 marks cards Malika has reviewed (preview only; the live build leaves it off).
+REVIEW = os.environ.get("ATLAS_REVIEW") == "1"
 
 
 # ---------- reading cards ----------
@@ -272,7 +275,7 @@ def main():
         out = []
         for g, ids in groups:
             lis = "".join(
-                f'<li><a href="{url(i)}"{" class=cur aria-current=page" if i == cur else ""}>{html.escape(label(P[i]))}</a></li>'
+                f'<li><a href="{url(i)}"{" class=cur aria-current=page" if i == cur else ""}>{"✓ " if REVIEW and P[i].get("reviewed") else ""}{html.escape(label(P[i]))}</a></li>'
                 for i in ids)
             out.append(f"<h3>{g}</h3><ul>{lis}</ul>")
         return "".join(out)
@@ -283,6 +286,7 @@ def main():
     for p in P.values():
         crumbs = " › ".join([f'<a href="{url(u)}">{html.escape(name(P[u]))}</a>' for u in p["up"]]
                             + [f"<span>{html.escape(name(p))}</span>"])
+        rev = ' <span class="rev">✓ Reviewed</span>' if REVIEW and p.get("reviewed") else ""
         kind = KIND_LABEL[p["kind"]] + (f" · {p['code']}" if p.get("code") and p["kind"] != "tactic" else "")
         sub = f'<span class="sub">{html.escape(p["sub"])}</span>' if p["kind"] == "tactic" else ""
         # Review marks ("Draft..." / "Arranged...") stay in the source only; the site shows one early-edition line instead.
@@ -293,7 +297,7 @@ def main():
                 .replace("{{crumbs}}", crumbs)
                 .replace("{{map}}", concept_map(p))
                 .replace("{{kindclass}}", p["kind"])
-                .replace("{{kind}}", kind)
+                .replace("{{kind}}", kind + "</span>" + rev + "<span hidden>")
                 .replace("{{h1}}", html.escape(p["title"]) + sub)
                 .replace("{{facts}}", facts(p))
                 .replace("{{body}}", body(p) + note)

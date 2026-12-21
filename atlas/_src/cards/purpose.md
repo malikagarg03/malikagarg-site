@@ -3,6 +3,7 @@ id: purpose
 kind: concept
 title: Purpose
 up: home
+reviewed: 2026-12-21
 ---
 <p class="q">Why we intervene: crime, or law and order.</p>
 
