@@ -384,7 +384,7 @@ def main():
             sim.sort(key=lambda x: (-x[0], x[1]))
             if sim:
                 h += f"<h3>{lab}</h3><ul>" + "".join(
-                    f'<li>{link(i)} <span class=eg>(also used in {", ".join(html.escape(P[t]["code"]) for t in sh)})</span></li>'
+                    f'<li>{link(i)} <span class=eg>(both used in {", ".join(html.escape(P[t]["code"]) for t in sh)})</span></li>'
                     if p["kind"] == "tool" else
                     f'<li>{link(i)} <span class=eg>(shared techniques: {", ".join(html.escape(P[t]["code"]) for t in sh)})</span></li>'
                     for _, i, sh in sim[:6]) + "</ul>"
