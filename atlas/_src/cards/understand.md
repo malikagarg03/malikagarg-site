@@ -1,6 +1,7 @@
 ---
 id: understand
 kind: tactic
+reviewed: 2026-12-21
 order: 2
 title: Understand
 sub: Analysis and Assessment
