@@ -9,7 +9,7 @@ note: Draft. Wording drafted for Malika's check.
 ---
 <p class="q">A specific, learnable method that serves a tactic.</p>
 
-A technique is a way of doing something that has worked for officers in the field and can be taught to another officer. For example, [[t-005|collecting private CCTV footage along the escape routes]] after a chain snatching, or [[t-014|briefing each point on the spot]] during a bandobust.
+A technique is a way of doing something that has worked for officers in the field and can be taught to another officer. For example, [[t-005|collecting all CCTV footage around the scene]] after a chain snatching, or [[t-014|briefing each point on the spot]] during a bandobust.
 
 Every technique serves at least one [[tactics|tactic]], and some serve more than one. Each technique card sets out:
 
