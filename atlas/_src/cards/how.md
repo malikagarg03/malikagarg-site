@@ -25,3 +25,5 @@ An officer posted to a new district needs to know quickly what is happening in i
 ## How to find what you need
 
 Start from what you are trying to achieve, and open the [[tactics|tactic]]; or start from the [[situation|situation]] you are in, or from the [[subjects|people or things]] you are dealing with. Each card links to the techniques that fit.
+
+The article <a href="{{article}}" target="_blank" rel="noopener"><i>Giving the anecdote an address</i></a> explains why policecraft is arranged in this way.

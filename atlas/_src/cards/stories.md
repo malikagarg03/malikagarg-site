@@ -14,3 +14,5 @@ A technique card gives the steps. A story shows the technique in practice: where
 Each story records how a technique was used on one occasion, in one place. Read together, stories show where a technique works well and where it needs adapting.
 
 Have you used a technique, or seen it used? Your story can be added to the Atlas.
+
+The article <a href="{{article}}" target="_blank" rel="noopener"><i>Giving the anecdote an address</i></a> explains why stories are linked to techniques in this way.

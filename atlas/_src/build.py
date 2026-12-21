@@ -29,7 +29,7 @@ GA = "G-YZEYRQBYKC"
 # ATLAS_REVIEW=1 marks cards Malika has reviewed (preview only; the live build leaves it off).
 REVIEW = os.environ.get("ATLAS_REVIEW") == "1"
 # PLACEHOLDER: replace with the Substack article URL once it is live.
-ARTICLE_URL = "https://substack.com/@malikagarg03/posts"
+ARTICLE_URL = "https://malikagarg03.substack.com/p/giving-the-anecdote-an-address"
 
 
 # ---------- reading cards ----------
