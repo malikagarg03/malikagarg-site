@@ -1,6 +1,7 @@
 ---
 id: direct
 kind: tactic
+reviewed: 2026-12-21
 order: 4
 title: Direct
 sub: Commanding and Coordinating
