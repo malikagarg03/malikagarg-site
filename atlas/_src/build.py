@@ -306,17 +306,17 @@ def main():
                 for i in ids) + "</ul>"
         if k == "subject":
             if p["used_by"]:
-                rows_ = sorted(p["used_by"], key=lambda t: (TID.index(P[t]["tactic"]), P[t]["code"]))
+                rows_ = sorted([(a, t) for t in p["used_by"] for a in P[t]["serves"] if a in TID], key=lambda r: (TID.index(r[0]), P[r[1]]["code"]))
                 b += ("<h2>Techniques that act on it</h2><table class=st><thead><tr><th>Tactic</th><th>Situation</th><th>Technique</th></tr></thead><tbody>"
-                      + "".join(f'<tr><td>{link(P[t]["tactic"])}</td><td>{", ".join(link(x) for x in P[t]["in"]) or html.escape(P[t].get("situations", ""))}</td><td>{link(t)}</td></tr>' for t in rows_)
+                      + "".join(f'<tr><td>{link(a)}</td><td>{", ".join(link(x) for x in P[t]["in"]) or html.escape(P[t].get("situations", ""))}</td><td>{link(t)}</td></tr>' for a, t in rows_)
                       + "</tbody></table>")
             else:
                 b += "<p>No technique yet.</p>"
         if k == "sit":
             if p["used_by"]:
-                rows_ = sorted(p["used_by"], key=lambda t: (TID.index(P[t]["tactic"]), P[t]["code"]))
+                rows_ = sorted([(a, t) for t in p["used_by"] for a in P[t]["serves"] if a in TID], key=lambda r: (TID.index(r[0]), P[r[1]]["code"]))
                 b += ("<h2>Techniques for this situation</h2><table class=st><thead><tr><th>Tactic</th><th>Subjects</th><th>Technique</th></tr></thead><tbody>"
-                      + "".join(f'<tr><td>{link(P[t]["tactic"])}</td><td>{", ".join(link(x) for x in P[t]["on"])}</td><td>{link(t)}</td></tr>' for t in rows_)
+                      + "".join(f'<tr><td>{link(a)}</td><td>{", ".join(link(x) for x in P[t]["on"])}</td><td>{link(t)}</td></tr>' for a, t in rows_)
                       + "</tbody></table>")
             else:
                 b += "<p>No technique yet.</p>"
