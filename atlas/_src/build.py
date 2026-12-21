@@ -260,7 +260,7 @@ def main():
             ids = {"tactics": TID, "techniques": [t["id"] for t in techs],
                    "stories": [s["id"] for s in stories]}[p["id"]]
             b += "<h2>All " + p["id"] + "</h2><ul>" + "".join(
-                f"<li>{link(i)}" + (f": {html.escape(P[i]['question'])}<br><span class=eg>e.g. {html.escape(P[i].get('example', ''))}</span>" if P[i]["kind"] == "tactic" else "") + "</li>"
+                f"<li>{link(i)}" + (f": <b>{html.escape(P[i]['question'])}</b><br><span class=eg>e.g. {html.escape(P[i].get('example', ''))}</span>" if P[i]["kind"] == "tactic" else "") + "</li>"
                 for i in ids) + "</ul>"
         if p["id"] == "tools":
             b += "<h2>Tool cards</h2><ul>" + "".join(f"<li>{link(x['id'])}</li>" for x in tools) + "</ul>"
