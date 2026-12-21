@@ -271,7 +271,7 @@ def main():
         return b
 
     def index_panel(cur):
-        groups = [("Concepts", ["home", "purpose", "situation", "subjects", "tools", "ethics", "how", "tactics", "techniques", "stories", "addressable"]),
+        groups = [("Concepts", ["home", "purpose", "situation", "subjects", "how", "tactics", "techniques", "tools", "stories", "ethics", "addressable"]),
                   ("The What", ["what", "substantive", "procedural", "evidentiary", "foundational"]),
                   ("Tactics", TID), ("Techniques", [t["id"] for t in techs]),
                   ("Stories", [s["id"] for s in stories]), ("Tools", [x["id"] for x in tools])]
