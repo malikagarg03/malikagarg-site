@@ -165,6 +165,7 @@ def main():
         s["up"] = ["home", "how", first["tactic"], first["id"]]
 
     LAYERS = ["tactics", "techniques", "stories"]
+    LAYERS_MAP = ["tactics", "techniques", "tools", "stories"]  # Tools sit beside Technique on the maps
     for t in tactics:
         t["up"] = ["home", "how", "tactics"]
 
@@ -177,15 +178,15 @@ def main():
     def concept_map(p):
         cid, k = p["id"], p["kind"]
         if cid == "tools":
-            return (level(P, ["home"], cid) + level(P, ["purpose"], cid) + level(P, ["situation", "subjects", "tools"], cid)
+            return (level(P, ["how"], cid) + level(P, LAYERS_MAP, cid, "Three layers, and the tools they use")
                     + level(P, [x["id"] for x in tools], cid, "Tool cards"))
         if k == "tool":
             return (level(P, ["tools"], cid) + level(P, [cid], cid)
                     + level(P, p["used_by"], cid, "Used in"))
-        if cid in ("home", "situation", "subjects", "tools", "purpose"):
-            return (level(P, ["home"], cid) + level(P, ["purpose"], cid) + level(P, ["situation", "subjects", "tools"], cid)
+        if cid in ("home", "situation", "subjects", "purpose"):
+            return (level(P, ["home"], cid) + level(P, ["purpose"], cid) + level(P, ["situation", "subjects"], cid)
                     + level(P, ["what", "how"], cid, "Two kinds of knowledge")
-                    + level(P, LAYERS, cid, "The How in three layers")
+                    + level(P, LAYERS_MAP, cid, "The How: three layers, and the tools they use")
                     + level(P, ["ethics"], cid, "Everything rests on"))
         if cid == "ethics":
             return (level(P, ["home"], cid) + level(P, ["purpose"], cid) + level(P, ["what", "how"], cid, "Two kinds of knowledge")
@@ -193,13 +194,13 @@ def main():
         if k == "law":
             return level(P, ["what"], cid) + level(P, ["substantive", "procedural", "evidentiary", "foundational"], cid)
         if cid in ("how", "addressable"):
-            return (level(P, ["how"], cid) + level(P, LAYERS, cid, "Three layers")
+            return (level(P, ["how"], cid) + level(P, LAYERS_MAP, cid, "Three layers, and the tools they use")
                     + level(P, TID, cid, "Ten tactics") + level(P, ["addressable"], cid))
         if cid in LAYERS:
             items = {"tactics": TID, "techniques": [t["id"] for t in techs],
                      "stories": [s["id"] for s in stories]}[cid]
             lab = {"tactics": "Ten tactics", "techniques": "Techniques so far", "stories": "Stories so far"}[cid]
-            return level(P, ["how"], cid) + level(P, LAYERS, cid, "Three layers") + level(P, items, cid, lab)
+            return level(P, ["how"], cid) + level(P, LAYERS_MAP, cid, "Three layers, and the tools they use") + level(P, items, cid, lab)
         if k == "tactic":
             return (level(P, ["how"], cid) + level(P, [cid], cid)
                     + level(P, [t["id"] for t in techs_of(cid)], cid, "Techniques")
