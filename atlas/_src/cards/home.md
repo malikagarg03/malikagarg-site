@@ -8,7 +8,6 @@ reviewed: 2026-12-21
 ---
 <p class="q">Policing is intervening in situations that touch crime or law and order.</p>
 
-<p class="eg">New here? <a href="{{article}}" target="_blank" rel="noopener">Read the article on how this Atlas works</a>.</p>
 
 A [[situation]] is [[subjects]] (people, objects, information) acting or in some state, at a place and time. We step in for one of two [[purpose|purposes]], using [[tools]], online and offline.
 
