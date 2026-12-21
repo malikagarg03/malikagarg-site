@@ -230,7 +230,7 @@ def main():
             if p["tools"]:
                 rows.append(("Tools", "<br>".join(link(x) for x in p["tools"])))
             for key, lab in (("situations", "Situations"), ("subjects", "Subjects"),
-                             ("purpose", "Purpose"), ("ict", "ICT form")):
+                             ("purpose", "Purpose")):
                 if p.get(key):
                     rows.append((lab, html.escape(p[key])))
         elif p["kind"] == "tool":
