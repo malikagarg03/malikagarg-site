@@ -4,6 +4,7 @@ kind: concept
 title: Technique
 short: Technique
 up: home, how
+reviewed: 2026-12-21
 note: Draft. Wording drafted for Malika's check.
 ---
 <p class="q">A specific, learnable method that serves a tactic.</p>
