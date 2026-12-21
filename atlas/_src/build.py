@@ -21,9 +21,9 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parent
 CARDS = SRC / "cards"
 OUT = SRC.parent  # atlas/
-LIST_KEYS = {"up", "also", "techniques", "tools"}
+LIST_KEYS = {"up", "also", "techniques", "tools", "on"}
 KIND_LABEL = {"concept": "Concept", "law": "The What", "tactic": "Tactic",
-              "technique": "Technique", "story": "Story", "tool": "Tool", "ethics": "Bedrock"}
+              "technique": "Technique", "story": "Story", "tool": "Tool", "subject": "Subject", "ethics": "Bedrock"}
 GA = "G-YZEYRQBYKC"
 # ATLAS_REVIEW=1 marks cards Malika has reviewed (preview only; the live build leaves it off).
 REVIEW = os.environ.get("ATLAS_REVIEW") == "1"
@@ -150,6 +150,11 @@ def main():
     for x in tools:
         x["used_by"] = [t["id"] for t in techs if x["id"] in t["tools"]]
         x["up"] = ["home", "tools"]
+    subs = sorted([p for p in P.values() if p["kind"] == "subject"], key=lambda p: p["code"])
+    for x in subs:
+        x["used_by"] = [t["id"] for t in techs if x["id"] in t["on"]]
+        x["up"] = ["home", "subjects"]
+    SUB_GROUPS = ["People", "Objects", "Information"]
 
     # derived links
     for t in techs:
@@ -182,10 +187,16 @@ def main():
         if cid == "tools":
             return (level(P, ["how"], cid) + level(P, LAYERS_MAP, cid, "Three layers, and the tools they use")
                     + level(P, [x["id"] for x in tools], cid, "Tool cards"))
+        if cid == "subjects":
+            return (level(P, ["home"], cid) + level(P, ["situation", "subjects"], cid)
+                    + "".join(level(P, [x["id"] for x in subs if x["group"] == g], cid, g) for g in SUB_GROUPS))
+        if k == "subject":
+            return (level(P, ["subjects"], cid) + level(P, [cid], cid)
+                    + level(P, p["used_by"], cid, "Techniques that act on it"))
         if k == "tool":
             return (level(P, ["tools"], cid) + level(P, [cid], cid)
                     + level(P, p["used_by"], cid, "Used in"))
-        if cid in ("home", "situation", "subjects", "purpose"):
+        if cid in ("home", "situation", "purpose"):
             return (level(P, ["home"], cid) + level(P, ["purpose"], cid) + level(P, ["situation", "subjects"], cid)
                     + level(P, ["what", "how"], cid, "Two kinds of knowledge")
                     + level(P, LAYERS_MAP, cid, "The How: three layers, and the tools they use")
@@ -223,16 +234,22 @@ def main():
     def facts(p):
         rows = []
         if p["kind"] == "technique":
-            for key, lab in (("situations", "Situations"), ("subjects", "Subjects"),
-                             ("purpose", "Purpose")):
-                if p.get(key):
-                    rows.append((lab, html.escape(p[key])))
+            if p.get("situations"):
+                rows.append(("Situations", html.escape(p["situations"])))
+            if p["on"] or p.get("subjects"):
+                sl = ", ".join(link(x) for x in p["on"])
+                det = f'<br><span class=eg>{html.escape(p["subjects"])}</span>' if p.get("subjects") else ""
+                rows.append(("Subjects", sl + det))
+            if p.get("purpose"):
+                rows.append(("Purpose", html.escape(p["purpose"])))
             tac = link(p["tactic"])
             if p["also"]:
                 tac += "; also serves " + ", ".join(link(a) for a in p["also"])
             rows.append(("Tactic", tac))
             if p["tools"]:
                 rows.append(("Tools", "<br>".join(link(x) for x in p["tools"])))
+        elif p["kind"] == "subject":
+            rows.append(("Type", html.escape(p.get("group", ""))))
         elif p["kind"] == "tool":
             rows.append(("Form", html.escape(p.get("form", ""))))
             rows.append(("Used in", "<br>".join(link(t) for t in p["used_by"]) or "No technique yet"))
@@ -270,6 +287,17 @@ def main():
             b += "<h2>All " + p["id"] + "</h2><ul>" + "".join(
                 f"<li>{link(i)}" + (f": <b>{html.escape(P[i]['question'])}</b><br><span class=eg>e.g. {html.escape(P[i].get('example', ''))}</span>" if P[i]["kind"] == "tactic" else "") + "</li>"
                 for i in ids) + "</ul>"
+        if k == "subject":
+            if p["used_by"]:
+                b += ("<h2>Techniques that act on it</h2><table class=st><thead><tr><th>Technique</th><th>Tactic</th><th>Situation</th></tr></thead><tbody>"
+                      + "".join(f'<tr><td>{link(t)}</td><td>{link(P[t]["tactic"])}</td><td>{html.escape(P[t].get("situations", ""))}</td></tr>' for t in p["used_by"])
+                      + "</tbody></table>")
+            else:
+                b += "<p>No technique yet.</p>"
+        if p["id"] == "subjects":
+            b += "<h2>Subject cards</h2>"
+            for g in SUB_GROUPS:
+                b += f"<h3>{g}</h3><ul>" + "".join(f"<li>{link(x['id'])}</li>" for x in subs if x["group"] == g) + "</ul>"
         if p["id"] == "tools":
             b += "<h2>Tool cards</h2><ul>" + "".join(f"<li>{link(x['id'])}</li>" for x in tools) + "</ul>"
         if k == "technique":
@@ -282,7 +310,7 @@ def main():
         groups = [("Concepts", ["home", "purpose", "situation", "subjects", "how", "tactics", "techniques", "tools", "stories", "ethics", "addressable"]),
                   ("The What", ["what", "substantive", "procedural", "evidentiary", "foundational"]),
                   ("Tactics", TID), ("Techniques", [t["id"] for t in techs]),
-                  ("Stories", [s["id"] for s in stories]), ("Tools", [x["id"] for x in tools])]
+                  ("Stories", [s["id"] for s in stories]), ("Tools", [x["id"] for x in tools]), ("Subjects", [x["id"] for x in subs])]
         out = []
         for g, ids in groups:
             lis = "".join(
