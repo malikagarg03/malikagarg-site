@@ -8,6 +8,13 @@ note: Draft. Wording drafted for Malika's check.
 ---
 <p class="q">A specific, learnable method that serves a tactic.</p>
 
-Each technique has a stable code (T-001, T-002...) that never changes, even if the technique is later moved to a different tactic. Each card gives the steps, why it works, cautions, the situations and subjects it fits, and its ICT form if any.
+A technique is a way of doing something that has worked for officers in the field and can be taught to another officer. For example, [[t-004|canvassing in the first hour]] after a crime in a public place, or [[t-014|briefing each point on the spot]] during a bandobust.
 
-A technique is classified by its output: if it produces data, it is Know; if it produces a conclusion, it is Understand.
+Every technique serves at least one [[tactics|tactic]], and some serve more than one. Each technique card sets out:
+
+- the steps to follow
+- why it works
+- cautions
+- the situations and subjects it fits
+- the [[tools|tools]] it uses
+- [[stories|stories]] from officers who have used it
