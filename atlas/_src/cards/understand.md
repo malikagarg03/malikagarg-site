@@ -10,7 +10,7 @@ examples: Building a timeline, corroborating accounts, analysing money trails, v
 up: home, how
 ---
 
-## What it covers
+
 
 Information on its own does not tell an officer what to do. Understand covers turning it into a judgement: what happened, who was involved, how reliable each account is, and what is likely to happen next.
 

@@ -10,7 +10,7 @@ examples: Negotiation, persuasion, media communication, community engagement
 up: home, how
 ---
 
-## What it covers
+
 
 Influence covers changing what people outside the police choose to do, without compelling them: persuasion, negotiation, community engagement and public communication.
 

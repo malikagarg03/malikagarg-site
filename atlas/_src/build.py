@@ -286,9 +286,10 @@ def main():
             te = techs_of(p["id"])
             items = "".join(
                 f"<li>{link(t['id'])}{'' if t['tactic'] == p['id'] else ' (also serves this tactic)'}</li>" for t in te)
-            b = (f'<p class="q">{html.escape(p["question"])}</p>'
-                 + (f'<p class="eg"><b>For example:</b> {html.escape(p["example"])}.</p>' if p.get("example") else "")
-                 + f'<p>Typical techniques: {html.escape(p["examples"])}.</p>' + b
+            b = (f'<p class="q">{html.escape(p["question"])}</p>' + b
+                 + "<h2>Examples</h2>"
+                 + (f'<p><b>For example:</b> {html.escape(p["example"])}.</p>' if p.get("example") else "")
+                 + f'<p>Typical techniques: {html.escape(p["examples"])}.</p>'
                  + "<h2>Technique cards</h2>"
                  + (f"<ul>{items}</ul>" if te else "<p>None written yet. Do you have one?</p>"))
         if p["id"] == "techniques":

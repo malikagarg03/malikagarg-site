@@ -10,7 +10,7 @@ examples: Manpower estimation, keeping reserves, contingency plans, logistics, k
 up: home, how
 ---
 
-## What it covers
+
 
 Prepare covers everything done before acting: choosing the course of action, planning it, and arranging the people, equipment and logistics it needs. It also covers standing readiness, such as keeping kits packed and reserves available before anything has happened.
 

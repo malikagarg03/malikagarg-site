@@ -10,7 +10,7 @@ examples: FIR, statements, case diary, chargesheet, seizure memo, decision log
 up: home, how
 ---
 
-## What it covers
+
 
 Record covers creating documents that others will rely on: a court, a supervisor, or the officer who comes next. It includes the FIR, statements, the case diary, the seizure memo and registers such as the Village Crime Note Book.
 

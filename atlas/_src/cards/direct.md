@@ -10,7 +10,7 @@ examples: Briefings, orders, wireless communication, keeping all units informed 
 up: home, how
 ---
 
-## What it covers
+
 
 Direct covers the officer's own personnel during an operation: briefing them, giving orders, keeping every unit informed, and adjusting the plan as events unfold.
 

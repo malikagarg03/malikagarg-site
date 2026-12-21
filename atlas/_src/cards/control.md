@@ -10,7 +10,7 @@ examples: Arrest, search, seizure, cordon, dispersal, evacuation, securing a sce
 up: home, how
 ---
 
-## What it covers
+
 
 Control covers the use of lawful authority to bring people, places and things under control: arrest, search, seizure, cordoning, dispersal and evacuation.
 

@@ -10,7 +10,7 @@ examples: Morale and welfare, discipline, hearing grievances, training and coach
 up: home, how
 ---
 
-## What it covers
+
 
 Lead covers the officer's own personnel over time: their morale and welfare, discipline, grievances, training and the building of teams.
 

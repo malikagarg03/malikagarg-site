@@ -10,8 +10,8 @@ examples: Examining witnesses, local enquiries, collecting CCTV footage, call re
 up: home, how
 ---
 
-## What it covers
 
-Before doing anything, an officer has to get information. Every other tactic rests on this one: a plan, an order or an arrest is only as good as the information behind it.
+
+In any situation, before doing anything, an officer has to get information. Every other tactic rests on this one: a plan, an order or an arrest is only as good as the information behind it.
 
 Know covers finding out what is not yet known: from people, places, records, devices and footage. Making sense of what has been gathered is [[understand|Understand]]; writing it down in a form others can rely on is [[record|Record]].
