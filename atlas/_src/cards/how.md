@@ -13,4 +13,4 @@ Policecraft has three layers, borrowed from MITRE ATT&CK in cybersecurity:
 - **[[techniques|Technique]]:** a specific, learnable method that serves a tactic.
 - **[[stories|Story]]:** a real instance of a technique being used, told by the officer who used it. One story can show several techniques.
 
-This is [[addressable|addressable experience]]: every story gets a place where the next officer can find it.
+Techniques are carried out with [[tools|tools]], online and offline: for example [[tl-01|CCTV footage]], the [[tl-02|Village Crime Note Book]] or a [[tl-04|Faraday bag]]. Each technique card names the tools it uses, and each tool card lists the techniques that use it.
