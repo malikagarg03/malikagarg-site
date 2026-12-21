@@ -1,6 +1,7 @@
 ---
 id: influence
 kind: tactic
+reviewed: 2026-12-21
 order: 5
 title: Influence
 sub: Influencing and Shaping Behaviour
