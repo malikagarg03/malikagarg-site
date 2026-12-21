@@ -10,4 +10,4 @@ up: home
 - **Objects:** weapons, explosives, vehicles, money, documents, and devices.
 - **Information:** call records, bank trails, footage, posts, rumours.
 
-People act. Objects are in states: a phone is locked or unlocked. When the subject is a device or data, the technique is usually an ICT technique.
+People act. Objects are in states: a phone is locked or unlocked.
