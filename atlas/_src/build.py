@@ -27,6 +27,8 @@ KIND_LABEL = {"concept": "Concept", "law": "The What", "tactic": "Tactic",
 GA = "G-YZEYRQBYKC"
 # ATLAS_REVIEW=1 marks cards Malika has reviewed (preview only; the live build leaves it off).
 REVIEW = os.environ.get("ATLAS_REVIEW") == "1"
+# PLACEHOLDER: replace with the Substack article URL once it is live.
+ARTICLE_URL = "https://substack.com/@malikagarg03/posts"
 
 
 # ---------- reading cards ----------
@@ -302,7 +304,7 @@ def main():
                 .replace("{{h1}}", html.escape(p["title"]) + sub)
                 .replace("{{facts}}", facts(p))
                 .replace("{{body}}", body(p) + note)
-                .replace("{{index}}", index_panel(p["id"])))
+                .replace("{{index}}", index_panel(p["id"])).replace("{{article}}", ARTICLE_URL))
         here = {"tactic": "tactics", "technique": "techniques", "story": "stories"}.get(p["kind"], p["id"])
         ladder = '<nav class="ladder" aria-label="Layers of Policecraft">' + ' <span aria-hidden="true">→</span> '.join(
             f'<a href="{url(i)}"' + (' class="on" aria-current="true"' if i == here else "") + f">{P[i]['title']}</a>"
