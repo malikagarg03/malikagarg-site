@@ -9,3 +9,9 @@ example: Using wireless sets effectively
 examples: Briefings, orders, wireless communication, keeping all units informed of the situation, committing reserves
 up: home, how
 ---
+
+## What it covers
+
+Direct covers the officer's own personnel during an operation: briefing them, giving orders, keeping every unit informed, and adjusting the plan as events unfold.
+
+Looking after and building the same people over time, outside a particular operation, is [[lead|Lead]].

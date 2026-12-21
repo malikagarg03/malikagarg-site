@@ -9,3 +9,9 @@ example: Keeping forensic kits ready to go so that no time is wasted in collecti
 examples: Manpower estimation, keeping reserves, contingency plans, logistics, keeping SOC kits and Faraday bags ready, choosing the least intrusive option
 up: home, how
 ---
+
+## What it covers
+
+Prepare covers everything done before acting: choosing the course of action, planning it, and arranging the people, equipment and logistics it needs. It also covers standing readiness, such as keeping kits packed and reserves available before anything has happened.
+
+Once the operation is under way, the work becomes [[direct|Direct]].

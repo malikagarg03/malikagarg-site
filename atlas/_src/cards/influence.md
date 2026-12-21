@@ -9,3 +9,9 @@ example: Holding peace committee meetings before major religious festivals
 examples: Negotiation, persuasion, media communication, community engagement
 up: home, how
 ---
+
+## What it covers
+
+Influence covers changing what people outside the police choose to do, without compelling them: persuasion, negotiation, community engagement and public communication.
+
+When persuasion is not enough and lawful compulsion is used, the work becomes [[control|Control]]. Influence often makes Control unnecessary.

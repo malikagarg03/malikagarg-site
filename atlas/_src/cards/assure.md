@@ -9,3 +9,9 @@ example: Conducting inspections and crime meetings; having checklists for import
 examples: Crime review, inspections, case monitoring, audits, discipline
 up: home, how
 ---
+
+## What it covers
+
+Assure covers checking that the work is actually being done correctly, and catching failures before they happen: supervision, inspections, case reviews, crime meetings and checklists.
+
+It concerns the work. Looking after the people who do it is [[lead|Lead]].
