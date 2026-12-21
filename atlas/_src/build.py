@@ -306,8 +306,9 @@ def main():
                 for i in ids) + "</ul>"
         if k == "subject":
             if p["used_by"]:
-                b += ("<h2>Techniques that act on it</h2><table class=st><thead><tr><th>Technique</th><th>Tactic</th><th>Situation</th></tr></thead><tbody>"
-                      + "".join(f'<tr><td>{link(t)}</td><td>{link(P[t]["tactic"])}</td><td>{html.escape(P[t].get("situations", ""))}</td></tr>' for t in p["used_by"])
+                rows_ = sorted(p["used_by"], key=lambda t: (TID.index(P[t]["tactic"]), P[t]["code"]))
+                b += ("<h2>Techniques that act on it</h2><table class=st><thead><tr><th>Tactic</th><th>Situation</th><th>Technique</th></tr></thead><tbody>"
+                      + "".join(f'<tr><td>{link(P[t]["tactic"])}</td><td>{", ".join(link(x) for x in P[t]["in"]) or html.escape(P[t].get("situations", ""))}</td><td>{link(t)}</td></tr>' for t in rows_)
                       + "</tbody></table>")
             else:
                 b += "<p>No technique yet.</p>"
