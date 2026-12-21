@@ -69,3 +69,4 @@ button{font:inherit;cursor:pointer}
 .k-ethics{background:light-dark(#2b2f3a,#e9e6dc);border-color:light-dark(#2b2f3a,#e9e6dc);color:light-dark(#fffdf7,#1d2333)}
 .p-ethics{background:light-dark(#2b2f3a,#e9e6dc);border-color:light-dark(#2b2f3a,#e9e6dc);color:light-dark(#fffdf7,#1d2333);min-width:min(100%,420px)}
 .p-ethics.on{box-shadow:0 0 0 3px var(--khb)}
+.eg{color:var(--soft)}.card p.eg{font-size:15px;margin-top:-6px}
