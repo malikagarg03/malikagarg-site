@@ -1,6 +1,7 @@
 ---
 id: control
 kind: tactic
+reviewed: 2026-12-21
 order: 6
 title: Control
 sub: Securing and Controlling
