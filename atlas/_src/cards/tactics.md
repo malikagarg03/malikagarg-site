@@ -4,6 +4,7 @@ kind: concept
 title: Tactic
 short: Tactic
 up: home, how
+reviewed: 2026-12-21
 note: Draft. Wording drafted for Malika's check.
 ---
 <p class="q">What am I trying to achieve right now?</p>
