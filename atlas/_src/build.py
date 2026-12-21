@@ -303,6 +303,12 @@ def main():
             for i in LAYERS) + "</nav>"
         page = page.replace("{{ladder}}", ladder)
         (OUT / url(p["id"])).write_text(page, encoding="utf-8")
+    # Old addresses that must keep working after a rename: old id -> new id.
+    for old, new in {"develop": "lead"}.items():
+        (OUT / f"{old}.html").write_text(
+            f'<!DOCTYPE html><meta charset="utf-8"><title>Moved</title>'
+            f'<meta http-equiv="refresh" content="0; url={new}.html"><link rel="canonical" href="{new}.html">'
+            f'<p>This card has moved to <a href="{new}.html">{html.escape(P[new]["title"])}</a>.</p>', encoding="utf-8")
     print(f"Built {len(P)} cards: {len(tactics)} tactics, {len(techs)} techniques, {len(stories)} stories, {len(tools)} tools.")
 
 

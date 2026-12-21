@@ -4,7 +4,7 @@ kind: tactic
 order: 2
 title: Understand
 sub: Analysis and Assessment
-question: Given what I know, what is actually happening, and is it true?
+question: How do I make sense of all the information I have, and how sure can I be?
 examples: Case theory, corroboration, threat assessment, reading crowd mood
 up: home, how
 ---
