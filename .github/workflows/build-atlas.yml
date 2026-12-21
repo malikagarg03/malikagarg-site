@@ -1,0 +1,44 @@
+# Rebuilds the Policecraft Atlas pages whenever a card source changes on main.
+# Edit cards in atlas/_src/cards (e.g. from Obsidian), push, and this regenerates atlas/*.html.
+name: Build Atlas
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "atlas/_src/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: build-atlas
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build Atlas pages
+        run: python3 atlas/_src/build.py
+      - name: Commit generated pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A atlas
+          if git diff --cached --quiet; then
+            echo "Pages already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atlas: rebuild pages from card sources"
+          git push
+          # Pushes made with the workflow token may not start a Pages build on their own, so request one.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "Pages build request skipped."
