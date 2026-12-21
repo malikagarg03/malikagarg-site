@@ -1,6 +1,7 @@
 ---
 id: stories
 kind: concept
+reviewed: 2026-12-21
 title: Story
 short: Story
 up: home, how
