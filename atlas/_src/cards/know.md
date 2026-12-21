@@ -1,6 +1,7 @@
 ---
 id: know
 kind: tactic
+reviewed: 2026-12-21
 order: 1
 title: Know
 sub: Gathering Information
