@@ -1,6 +1,7 @@
 ---
 id: lead
 kind: tactic
+reviewed: 2026-12-21
 order: 9
 title: Lead
 sub: Leading and Managing Personnel

@@ -1,6 +1,7 @@
 ---
 id: learn
 kind: tactic
+reviewed: 2026-12-21
 order: 10
 title: Learn
 sub: Institutional Learning
