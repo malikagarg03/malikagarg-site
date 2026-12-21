@@ -1,6 +1,7 @@
 ---
 id: addressable
 kind: concept
+reviewed: 2026-12-21
 title: Addressable experience
 up: home, how
 ---

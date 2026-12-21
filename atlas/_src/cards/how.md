@@ -1,6 +1,7 @@
 ---
 id: how
 kind: concept
+reviewed: 2026-12-21
 title: The How: Policecraft
 short: The How
 up: home
