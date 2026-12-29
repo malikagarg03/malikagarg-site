@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="claude:search" content="The Policecraft Atlas, a cross-linked library of police craft knowledge in the style of HyperPhysics. Officers move from a concept map of policing to ten tactics, numbered technique cards and real stories, using bubble maps, breadcrumbs and an index.">
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ga}}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ga}}');</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:wght@600&display=swap">
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<header class="top">
+<a class="brand" href="index.html">Policecraft <span>Atlas</span></a>
+<span class="proto">Early edition. Technique cards are first drafts; corrections and your own techniques are welcome.</span>
+<form class="search" role="search" onsubmit="return searchGo()"><label for="q" class="vh">Search the Atlas</label><input id="q" type="search" placeholder="Search the Atlas, e.g. tension in a village" autocomplete="off" aria-controls="sr" aria-expanded="false"><ol id="sr" class="sr" hidden></ol></form>
+<button type="button" class="random" onclick="randomCard()">Random card</button>
+</header>
+<div class="wrap">
+<main>
+<p class="artline">New to the Atlas? <a href="about.html">What is the Atlas?</a> · <a href="{{article}}" target="_blank" rel="noopener">Read the article: <i>Giving the anecdote an address</i></a></p>
+{{ladder}}
+<nav class="crumb" aria-label="Breadcrumb">{{crumbs}}</nav>
+<nav class="map" aria-label="Concept map">{{map}}</nav>
+<article class="card">
+<span class="kind k-{{kindclass}}">{{kind}}</span>
+<h1>{{h1}}</h1>
+{{facts}}
+{{body}}
+<div class="bar"><button type="button" onclick="history.length>1?history.back():location.href='index.html'">Go back</button><a href="index.html">Policing map</a><a href="how.html">Ten tactics</a></div>
+</article>
+</main>
+<aside class="side"><div class="card">{{index}}</div><p class="home"><a href="{{article}}" target="_blank" rel="noopener">How this Atlas works: read the article <i>Giving the anecdote an address</i></a><br><br>Have a technique or a story? <a href="https://substack.com/@malikagarg03" target="_top">Write to me on Substack</a>.<br><a href="https://malikagarg.xyz/" target="_top">malikagarg.xyz</a></p></aside>
+</div>
+<script>
+// Search box: searches the full text of every card (data in search-index.js, built by build.py).
+(function(){
+var q=document.getElementById('q'),sr=document.getElementById('sr'),loaded=false,hits=[],sel=-1;
+var STOP={a:1,an:1,the:1,in:1,of:1,to:1,and:1,or:1,for:1,on:1,at:1,is:1,by:1,with:1,from:1};
+function load(cb){if(window.ATLAS_INDEX)return cb();if(loaded)return;loaded=true;var s=document.createElement('script');s.src='search-index.js';s.onload=cb;document.head.appendChild(s);}
+function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function count(h,n){var c=0,i=h.indexOf(n);while(i>-1&&c<5){c++;i=h.indexOf(n,i+n.length);}return c;}
+var BOOST={Situation:8,Technique:4,Story:3,Tool:3,Subject:2,Tactic:2};
+function run(){
+var raw=q.value.trim().toLowerCase().replace(/\s+/g,' ');sel=-1;
+if(raw.length<2){sr.hidden=true;q.setAttribute('aria-expanded','false');return;}
+var terms=raw.split(/[^a-z0-9\u0900-\u097f-]+/).filter(function(w){return w.length>1&&!STOP[w];});
+if(!terms.length)terms=[raw];
+hits=[];
+window.ATLAS_INDEX.forEach(function(e){
+var T=e.t.toLowerCase(),X=e.x.toLowerCase(),C=e.c.toLowerCase(),s=0;
+if(C&&C===raw)s+=1000;
+for(var i=0;i<terms.length;i++){var w=terms[i],inT=T.indexOf(w)>-1,n=count(X,w);
+if(!inT&&!n&&C.indexOf(w)<0)return;s+=(inT?20:0)+(n?3+n:0);}
+if(T.indexOf(raw)>-1)s+=200+(T.indexOf(raw)===0?100:0);else if(X.indexOf(raw)>-1)s+=30;
+s+=BOOST[e.k]||0;hits.push({e:e,s:s});});
+hits.sort(function(a,b){return b.s-a.s;});hits=hits.slice(0,10);
+if(!hits.length){sr.innerHTML='<li class="none">No card found. Try another word.</li>';}
+else sr.innerHTML=hits.map(function(h,i){var e=h.e,X=e.x,lx=X.toLowerCase(),p=lx.indexOf(terms[0]);
+var snip=p<0?X.slice(0,110)+(X.length>110?'…':''):(p>40?'…':'')+X.slice(Math.max(0,p-40),p+80)+'…';
+return '<li><a id="sr'+i+'" href="'+e.u+'"><span class="sk">'+esc(e.k)+(e.c?' · '+esc(e.c):'')+'</span><b>'+esc(e.t)+'</b><span class="sn">'+esc(snip)+'</span></a></li>';}).join('');
+sr.hidden=false;q.setAttribute('aria-expanded','true');}
+function mark(){[].forEach.call(sr.querySelectorAll('a'),function(a,i){a.classList.toggle('on',i===sel);});}
+q.addEventListener('focus',function(){load(function(){});});
+q.addEventListener('input',function(){load(run);});
+q.addEventListener('keydown',function(ev){var n=sr.querySelectorAll('a').length;
+if(ev.key==='ArrowDown'&&n){sel=(sel+1)%n;mark();ev.preventDefault();}
+else if(ev.key==='ArrowUp'&&n){sel=(sel-1+n)%n;mark();ev.preventDefault();}
+else if(ev.key==='Escape'){sr.hidden=true;q.setAttribute('aria-expanded','false');}});
+document.addEventListener('click',function(ev){if(!ev.target.closest('.search'))sr.hidden=true;});
+window.searchGo=function(){var a=sr.querySelectorAll('a')[sel<0?0:sel];if(a)location.href=a.getAttribute('href');return false;};
+})();
+// Opens a random technique, story, tool or situation from the index on this page.
+function randomCard(){
+var links=[].filter.call(document.querySelectorAll('.side li a:not(.cur)'),function(a){
+return /^(t|s|tl|si)-\d+\.html$/.test(a.getAttribute('href'));});
+if(links.length)links[Math.floor(Math.random()*links.length)].click();
+}
+</script>
+</body>
+</html>

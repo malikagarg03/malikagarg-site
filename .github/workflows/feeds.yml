@@ -1,0 +1,39 @@
+# Refreshes the homepage's Writing (Substack) and Reading (Goodreads) sections once a day.
+name: Update homepage feeds
+
+on:
+  schedule:
+    - cron: "30 0 * * *"   # 06:00 IST daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: feeds
+  cancel-in-progress: false
+
+jobs:
+  feeds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch feeds
+        env:
+          GOODREADS_RSS: ${{ secrets.GOODREADS_RSS }}
+        run: python3 scripts/fetch_feeds.py
+      - name: Commit if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data
+          if git diff --cached --quiet; then echo "No new posts or books."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Homepage: refresh Substack and Goodreads feeds"
+          git push
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "Pages build request skipped."

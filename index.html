@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malika Garg</title>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YZEYRQBYKC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YZEYRQBYKC');
+  </script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+:root{--paper:#f8f2e7;--paper2:#f1e7d6;--ink:#2b211b;--soft:#6e6157;--rule:#d8c9b0;--claret:#7a2e3a;--gold:#a8823a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.7 Lora,Georgia,serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+.label{font:500 .72rem/1 Lora,Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:var(--claret)}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:.005em}
+h2{font-size:clamp(2rem,4vw,2.8rem);line-height:1.1;margin:10px 0 14px}
+h2 em{font-style:italic;font-weight:500;color:var(--claret)}
+.lead{color:var(--soft);max-width:600px}
+section{padding:84px 0}
+.num{font:italic 500 1.1rem 'Cormorant Garamond',Georgia,serif;color:var(--gold);margin-right:10px}
+.head{display:grid;gap:8px;margin-bottom:34px}
+@media(min-width:900px){.head{grid-template-columns:260px 1fr;gap:48px;align-items:end}.head .lead{margin:0}}
+
+/* top */
+.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-bottom:1px solid var(--rule);font-size:.9rem}
+.top nav a{margin-left:22px;color:var(--soft)}.top nav a:hover{color:var(--claret)}
+.top .mark{font:600 1.25rem 'Cormorant Garamond',Georgia,serif}
+@media(max-width:720px){.top nav{display:none}}
+.intro{display:grid;gap:40px;align-items:center;padding:72px 0 64px}
+.intro h1{font-size:clamp(3.2rem,8vw,5.6rem);line-height:.95;font-weight:500;margin:16px 0 22px}
+.intro h1 i{color:var(--claret);font-weight:500}
+.intro p{font-size:1.12rem;color:var(--soft);max-width:500px}
+.now{margin-top:28px;padding-top:16px;border-top:1px solid var(--rule);max-width:500px;font-size:.98rem;font-style:italic}
+.now span{font-style:normal;margin-right:10px}
+@media(min-width:900px){.intro{grid-template-columns:1.05fr 1fr}}
+
+/* map of work */
+.map{position:relative;width:100%;max-width:440px;aspect-ratio:1;margin:0 auto}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.node{position:absolute;transform:translate(-50%,-50%);text-align:center;font:500 1.15rem/1.15 'Cormorant Garamond',Georgia,serif;transition:color .2s}
+.node small{display:block;font:400 .62rem Lora,Georgia,serif;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-top:4px}
+.node:hover{color:var(--claret)}
+.node.me{font-size:1.5rem;font-style:italic;color:var(--paper)}
+.node.big{font-size:1.55rem;color:var(--claret)}
+@media(max-width:520px){.node{font-size:.95rem}.node.big{font-size:1.2rem}.node.me{font-size:1.15rem}.node small{display:none}}
+
+/* policecraft */
+.pc{background:var(--paper2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.pc-grid{display:grid;gap:44px;align-items:center}
+.pc h2{font-size:clamp(2.4rem,5vw,3.4rem)}
+.pc blockquote{font:italic 500 1.35rem/1.45 'Cormorant Garamond',Georgia,serif;color:var(--ink);border-left:2px solid var(--claret);padding-left:18px;margin:22px 0}
+.figs{display:flex;flex-wrap:wrap;gap:16px 26px;margin:26px 0 30px}
+.pc-grid>div{min-width:0}
+.figs div{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.figs b{display:block;font:500 2.4rem/1 'Cormorant Garamond',Georgia,serif;letter-spacing:0;color:var(--claret);margin-bottom:6px}
+.pc iframe{display:block;width:100%;aspect-ratio:390/724;max-width:380px;margin:0 auto;border:1px solid var(--rule);background:var(--paper2);box-shadow:0 18px 40px -24px rgba(60,30,20,.45)}
+.go{display:inline-block;padding:13px 26px;background:var(--claret);color:#fff;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;transition:background .2s}
+.go:hover{background:#5d1f2a}
+.go.ghost{background:none;color:var(--claret);padding-left:4px}
+.go.ghost:hover{text-decoration:underline}
+@media(min-width:900px){.pc-grid{grid-template-columns:1fr 1.45fr}.pc iframe{aspect-ratio:780/504;max-width:none}}
+
+/* lists */
+.list{border-top:1px solid var(--rule)}
+.item{display:grid;gap:4px 28px;padding:22px 4px;border-bottom:1px solid var(--rule);transition:background .2s}
+.item:hover{background:rgba(122,46,58,.04)}
+.item h3{font-size:1.45rem;line-height:1.2}
+.item:hover h3{color:var(--claret)}
+.item p{color:var(--soft);font-size:.96rem}
+.item .meta{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);padding-top:6px}
+.item .arrow{display:none}
+@media(min-width:760px){.item{grid-template-columns:180px 1fr 30px;align-items:baseline}.item .arrow{display:block;color:var(--claret);font-family:'Cormorant Garamond',serif;font-size:1.4rem}}
+.more{display:inline-block;margin-top:20px;font-style:italic;color:var(--claret)}
+.mocknote{margin-top:18px;font-size:.85rem;font-style:italic;color:var(--soft)}
+
+
+/* about */
+.about{display:grid;gap:30px}
+.about p{font-size:1.12rem;max-width:640px}
+.about p:first-of-type::first-letter{float:left;font:500 4.2rem/.8 'Cormorant Garamond',serif;color:var(--claret);margin:6px 10px 0 0}
+@media(min-width:900px){.about{grid-template-columns:260px 1fr;gap:48px}}
+footer{padding:44px 0;border-top:1px solid var(--rule);text-align:center;font:italic 500 1.05rem 'Cormorant Garamond',serif;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="mark" href="#">Malika Garg</a>
+    <nav><a href="#policecraft">Policecraft</a><a href="#tools">Tools</a><a href="#classes">Classes</a><a href="#writing">Writing</a><a href="#about">About</a></nav></div>
+
+  <div class="intro">
+    <div>
+      <div class="label">Policing · Craft · Tools</div>
+      <h1>Malika<br><i>Garg</i></h1>
+      <p>I build tools and frameworks that help police officers think, learn and work better. My main project is the Policecraft Atlas, a shared vocabulary for the craft of policing.</p>
+      <p class="now"><span class="label">Now</span>Growing the Atlas one situation at a time, and preparing the ICT sessions for the Basic Course.</p>
+    </div>
+    <nav class="map" aria-label="Map of my work">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="36" fill="none" stroke="#d8c9b0" stroke-width=".3" stroke-dasharray="1 1.2"/>
+        <g stroke="#c9b48f" stroke-width=".35"><line x1="50" y1="50" x2="50" y2="14"/><line x1="50" y1="50" x2="84" y2="39"/><line x1="50" y1="50" x2="71" y2="80"/><line x1="50" y1="50" x2="29" y2="80"/></g>
+        <circle cx="50" cy="50" r="12" fill="#7a2e3a"/>
+        <circle cx="50" cy="14" r="2.2" fill="#7a2e3a"/><circle cx="84" cy="39" r="1.4" fill="#a8823a"/><circle cx="71" cy="80" r="1.4" fill="#a8823a"/><circle cx="29" cy="80" r="1.4" fill="#a8823a"/>
+      </svg>
+      <a class="node me" href="#about" style="left:50%;top:50%">Malika</a>
+      <a class="node big" id="node-atlas" href="#policecraft" style="left:50%;top:5%">Policecraft Atlas<small>Prime project</small></a>
+      <a class="node" id="node-tools" href="#tools" style="left:86%;top:30%">Tools<small>for officers</small></a>
+      <a class="node" id="node-classes" href="#classes" style="left:76%;top:90%">Class<br>companions</a>
+      <a class="node" id="node-writing" href="#writing" style="left:24%;top:90%">Writing<small>Substack</small></a>
+    </nav>
+  </div>
+</div>
+
+<section class="pc" id="policecraft">
+  <div class="wrap pc-grid">
+    <div>
+      <div class="label"><span class="num">I.</span>Prime project</div>
+      <h2>The Policecraft Atlas</h2>
+      <blockquote>“We are not short of knowledge. We are short of a place to keep it.”</blockquote>
+      <p class="lead">What officers learn on the job is usually passed on by word of mouth and lost on transfer. The Atlas documents it, arranged by tactic, technique and story, so that the next officer can find it.</p>
+      <div class="figs"><div><b data-stat="tactics">10</b>Tactics</div><div><b data-stat="techniques">61</b>Techniques</div><div><b data-stat="situations">13</b>Situations</div><div><b data-stat="stories">5</b>Stories</div></div>
+      <a class="go" href="/atlas/">Explore the Atlas</a> <a class="go ghost" href="/atlas/about.html">What is the Atlas? →</a>
+    </div>
+    <iframe src="/policecraft-in-motion/" title="Policecraft in motion" loading="lazy"></iframe>
+  </div>
+</section>
+
+<section id="tools"><div class="wrap">
+  <div class="head"><div><div class="label"><span class="num">II.</span>Small tools</div><h2>Built for <em>officers</em></h2></div><p class="lead">Each one does a single job, works on a phone, and needs no login.</p></div>
+  <div class="list">
+    <a class="item" href="/prompt-library/incident-response.html"><span class="meta">Live incident</span><div><h3>Incident Response Prompt</h3><p>Slow down, structure your thinking, and generate an AI prompt in 60 seconds.</p></div><span class="arrow">→</span></a>
+    <a class="item" href="/prompt-library/idea-stress-test.html"><span class="meta">An idea</span><div><h3>Idea Stress-Test</h3><p>Pressure-test an idea before spending time, goodwill or budget on it.</p></div><span class="arrow">→</span></a>
+    <a class="item" href="/prompt-library/smallest-first-pilot.html"><span class="meta">An idea</span><div><h3>Smallest First Pilot</h3><p>Design the smallest pilot you can run in one station, with no budget or tech team.</p></div><span class="arrow">→</span></a>
+    <a class="item" href="/prompt-library/read-with-ai.html"><span class="meta">Learning</span><div><h3>Read With AI</h3><p>Learn your posting's language by working through one article at a time.</p></div><span class="arrow">→</span></a>
+    <a class="item" href="/prompt-library/ai-learning-partner.html"><span class="meta">Learning</span><div><h3>Build My AI Learning Partner</h3><p>Turn AI into a personal learning partner for an online course.</p></div><span class="arrow">→</span></a>
+  </div>
+</div></section>
+
+<section id="classes" style="background:var(--paper2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)"><div class="wrap">
+  <div class="head"><div><div class="label"><span class="num">III.</span>Class companions</div><h2>For the <em>sessions</em> I take</h2></div><p class="lead">Worksheets and prompts that participants use during a session and keep afterwards.</p></div>
+  <div class="list">
+    <a class="item" href="/prompt-library/ai-thinking-partner-v2.html"><span class="meta">SVPNPA · 8 Dec 2026</span><div><h3>AI Thinking and Planning Partner</h3><p>Frame a problem, broaden the options and stress-test a proposal with AI.</p></div><span class="arrow">→</span></a>
+    <a class="item" href="/prompt-library/ai-thinking-partner.html"><span class="meta">MCTP-IV · Sept 2026</span><div><h3>AI as Your Thinking Partner</h3><p>For officers with a proposal to develop. Frame the problem, broaden the options, and stress-test it with AI before you commit to it.</p></div><span class="arrow">→</span></a>
+    <a class="item" href="/prompt-library/ai-thinking-partner-mctp3.html"><span class="meta">MCTP-III · Nov 2026</span><div><h3>AI as Your Thinking Partner</h3><p>The same exercise, with polls and reflections after each stage.</p></div><span class="arrow">→</span></a>
+    <a class="item" href="/prompt-library/learn-better-with-ai.html"><span class="meta">NPA session</span><div><h3>Learn Better with AI</h3><p>Five prompts that turn a lecture into a retrieval and simulation exercise.</p></div><span class="arrow">→</span></a>
+  </div>
+</div></section>
+
+<section id="writing"><div class="wrap">
+  <div class="head"><div><div class="label"><span class="num">IV.</span>Writing</div><h2>Latest <em>essays</em></h2></div><p class="lead">On policing, learning and building with AI. Updated from Substack every day.</p></div>
+  <div class="list" id="writing-list"><a class="item" href="https://malikagarg03.substack.com/p/giving-the-anecdote-an-address"><span class="meta">21 Dec 2026</span><div><h3>Giving the anecdote an address</h3><p>A shared vocabulary for storing and finding the tribal knowledge of policing</p></div><span class="arrow">→</span></a><a class="item" href="https://malikagarg03.substack.com/p/taking-charge-of-a-new-posting"><span class="meta">18 Jul 2026</span><div><h3>Taking charge of a New Posting</h3><p>These are my evolving notes on what I have learnt about taking charge of a new police unit.</p></div><span class="arrow">→</span></a><a class="item" href="https://malikagarg03.substack.com/p/before-you-react-a-60-second-tool"><span class="meta">2 May 2026</span><div><h3>Before You React: A 60-Second Tool to Help Police Officers Think Clearly in a Live Incident</h3><p>A free, offline tool that structures thinking during a crisis and generates a ready-to-use AI prompt in under a minute.</p></div><span class="arrow">→</span></a><a class="item" href="https://malikagarg03.substack.com/p/you-dont-need-another-ai-app"><span class="meta">28 Feb 2026</span><div><h3>You Don&#x27;t Need Another AI App</h3><p>The real power of AI isn&#x27;t in buying solutions, but in building your own small, personal tools. Here&#x27;s how to start.</p></div><span class="arrow">→</span></a></div>
+  <a class="more" href="https://malikagarg03.substack.com/archive">All essays on Substack →</a>
+</div></section>
+
+
+<section id="about"><div class="wrap about">
+  <div><div class="label"><span class="num">V.</span>About</div><h2>A little <em>about me</em></h2></div>
+  <div><p>Building small tools and dashboards for real-world use. Focus on simplicity, speed, and usability.</p></div>
+</div></section>
+
+<!-- Projects and Quick Links hidden — not relevant currently. Restore by uncommenting below.
+    <hr class="divider">
+
+    <div class="section">
+      <h2>Projects</h2>
+      <div class="cards">
+
+        <a class="card" href="https://my-digital-garden-taupe-xi.vercel.app" target="_blank" rel="noopener noreferrer">
+          <div class="card-title">Police Wiki</div>
+          <div class="card-desc">A growing knowledge base for policing — notes, frameworks, and resources.</div>
+        </a>
+
+        <a class="card" href="/kids/">
+          <div class="card-title">Kids Resources</div>
+          <div class="card-desc">Resources for parents with young kids — worksheets, activities, and learning materials.</div>
+        </a>
+
+        <a class="card" href="https://rtgs-deisel-dashboard.netlify.app" target="_blank">
+          <div class="card-title">RTGS Diesel Dashboard 1</div>
+          <div class="card-desc">Main petrol pump dry-out tracking dashboard for Andhra Pradesh. District breakdown by OMC.</div>
+        </a>
+
+        <a class="card" href="/rtgs-diesel-dashboard/">
+          <div class="card-title">RTGS Diesel Dashboard 2</div>
+          <div class="card-desc">Petrol pump dry-out tracking across Andhra Pradesh. Snapshot timeline and district breakdown by OMC.</div>
+        </a>
+
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section">
+      <h2>Quick Links</h2>
+      <div class="link-grid" id="link-grid">
+        <p style="color:#94a3b8;font-size:0.875rem;">Loading...</p>
+      </div>
+    </div>
+    -->
+
+<footer>malikagarg.xyz</footer>
+<script>
+// Live counts from the Atlas build, latest Substack posts and Goodreads shelves (refreshed daily by a GitHub Action).
+function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+fetch('/atlas/stats.json').then(function(r){return r.json();}).then(function(s){
+  document.querySelectorAll('[data-stat]').forEach(function(b){if(s[b.dataset.stat])b.textContent=s[b.dataset.stat];});}).catch(function(){});
+fetch('/data/writing.json').then(function(r){return r.json();}).then(function(w){
+  if(!w.length)return;document.getElementById('writing-list').innerHTML=w.slice(0,4).map(function(x){
+  return '<a class="item" href="'+esc(x.url)+'"><span class="meta">'+esc(x.date)+'</span><div><h3>'+esc(x.title)+'</h3><p>'+esc(x.summary)+'</p></div><span class="arrow">→</span></a>';}).join('');}).catch(function(){});
+layout(['node-atlas','node-tools','node-classes','node-writing']);
+// Spread the map's satellites evenly round the circle (used when a section is hidden).
+function layout(ids){var svg=document.querySelector('.map svg'),lines=svg.querySelectorAll('line'),dots=svg.querySelectorAll('circle[r="2.2"],circle[r="1.4"]');
+  ids.forEach(function(id,i){var a=-Math.PI/2+i*2*Math.PI/ids.length,c=Math.cos(a),s=Math.sin(a),n=document.getElementById(id);
+    var dx=50+36*c,dy=50+36*s;lines[i].setAttribute('x2',dx);lines[i].setAttribute('y2',dy);dots[i].setAttribute('cx',dx);dots[i].setAttribute('cy',dy);
+    var r=i===0?45:47;n.style.left=(50+r*c)+'%';n.style.top=(50+r*s+(s>0.5?3:0))+'%';});}
+</script>
+</body>
+</html>
