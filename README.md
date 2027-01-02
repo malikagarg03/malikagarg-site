@@ -37,6 +37,15 @@ Path: /policecraft-in-motion/
 
 ------------------------------------------------------------------------
 
+### Insightful DSR
+
+Path: /insightful-dsr/
+
+-   Demo of a DSR that shows which cases need attention, with the rules behind it
+-   All data is synthetic; linked from the Tools section of the homepage
+
+------------------------------------------------------------------------
+
 ### Digital Garden
 
 URL: https://my-digital-garden-taupe-xi.vercel.app

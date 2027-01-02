@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Insightful DSR</title>
+<meta name="description" content="A district police Daily Situation Report (DSR) showing the FIRs registered on the previous calendar day, with synthetic data for an invented district. The DSR is laid out as districts send it today: a count of cases for each subdivision, then a nine column table of cases for each subdivision, with a crime head wise table as a second view. A second page, Insightful DSR, lists the FIRs that need the SP’s attention with short reasons, a suggestion and how each was calculated. A third page, Insight engine, lists the insights looked for and answers Yes or No for each FIR on seriousness, system response, earlier signals, pattern and ownership rules. Also: crimes of the day, CCTNS daily crime report.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZEYRQBYKC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YZEYRQBYKC');
+  </script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15161a);--ink:light-dark(#182033,#eeeae0);--mut:light-dark(#565d6c,#aaa79d);--khaki:light-dark(#dccfa9,#2d291d);--hline:light-dark(#b9a976,#4f4933);--line:light-dark(#d9d7d0,#383941);--navy:light-dark(#1c2b52,#c9d4f2);--onnavy:light-dark(#fff,#121a30);--zero:light-dark(#786c42,#8d8468)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3vw,40px) max(4vw,16px)}.in{max-width:1180px;margin:auto}
+.hero{background:var(--khaki)}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.06;font-weight:800;margin:0 0 6px}
+.top{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:start}
+.small{font-size:14px;color:var(--mut)}.hero .small{color:var(--ink)}p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;border:2px solid var(--navy)}.seg button{border:0;background:none;padding:0 16px;font-weight:600;flex:1 0 auto}.seg [aria-pressed=true]{background:var(--navy);color:var(--onnavy)}
+.views{margin:22px 0 14px;width:fit-content;max-width:100%}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th,td{padding:5px 12px 5px 0;border-bottom:1px solid var(--hline);text-align:right;font-variant-numeric:tabular-nums}
+th{font-size:14px;font-weight:600;vertical-align:bottom}.name{text-align:left;background:var(--khaki)}
+tbody th{font-size:16px;font-weight:500}td.z{color:var(--zero)}td.tot,tfoot td,tfoot th{font-weight:800;font-size:16px}tfoot td,tfoot th{border-top:2px solid var(--ink);border-bottom:0}
+.lk{all:unset;cursor:pointer;display:inline-block;padding:3px 0;text-decoration:underline;text-decoration-color:var(--hline);text-underline-offset:4px}.lk:focus-visible{outline:3px solid var(--navy)}
+h2{font-size:23px;line-height:1.2;font-weight:800;margin:0;padding:12px 0;border-bottom:3px solid var(--navy);display:flex;gap:16px;justify-content:space-between}
+.g{margin-bottom:36px}.path{font-size:14px;font-weight:500;color:var(--mut);display:block}
+.e{display:grid;grid-template-columns:200px 1fr 290px;gap:6px 28px;padding:16px 0;border-bottom:1px solid var(--line)}
+.e b{display:block}.e h3{font-size:17px;line-height:1.3;margin:0}.sec{margin-bottom:6px}.f{max-width:66ch}
+dl{display:grid;grid-template-columns:104px 1fr;gap:2px 10px;margin:0;font-size:14px;align-content:start}dt{color:var(--mut)}dd{margin:0}
+.l1 th,.l1 td{font-weight:800!important;border-top:2px solid var(--ink)}.l2 th,.l2 td{font-weight:700!important}.l2 .name{padding-left:18px}.l3 .name{padding-left:36px}.l3 td.tot{font-weight:500}.l3 th,.l3 td{padding-block:3px}
+.s1{margin:44px 0 0}.s1:first-child{margin-top:0}.s1 h2{background:var(--navy);color:var(--onnavy);padding:12px 14px}.s2{margin:0}.s2 h2{font-size:19px;border-bottom:2px solid var(--ink);padding-top:22px}.s3{margin:0 0 8px}.s3 h2{font-size:17px;border-bottom:1px solid var(--ink)}
+.sectab{max-width:640px}.hq{border:0;padding:0 0 6px;display:block}.rules td,.rules th{vertical-align:middle}#hood2 .rules td{text-align:left}#hood2 table.rules{min-width:0}.rules b{display:block}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--navy);min-height:44px;padding:0 8px}
+#hood2 .name{background:var(--bg)}#hood2 table{min-width:820px}#hood2 th,#hood2 td{border-color:var(--line);text-align:center;vertical-align:middle;padding:6px 8px}#hood2 .name{text-align:left;padding-left:0}
+.pt{display:inline-grid;place-items:center;padding:3px 12px;background:var(--navy);color:var(--onnavy);font-weight:700}.cut td{text-align:left!important;font-weight:700;background:var(--khaki);padding:10px 12px!important}
+.low{color:var(--mut)}.low .pt{background:none;color:var(--ink);border:1px solid var(--mut)}.ex td{text-align:left!important;padding:4px 0 16px!important}.ex ul{margin:0;padding-left:18px}.op{all:unset;cursor:pointer;display:block;padding:4px 0}.op:focus-visible{outline:3px solid var(--navy)}.op b{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--mut)}
+.eng{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}.eng li{display:grid;grid-template-columns:40px 190px 1fr 150px;gap:4px 20px;padding:12px 0;border-bottom:1px solid var(--hline);align-items:start}.eng .no{font-size:24px;line-height:1.1;font-weight:800}.eng b{font-size:18px;line-height:1.3}.eng em{font-style:normal;font-weight:600;display:block}.eng .stt{font-size:14px;font-weight:600}.ib{border:2px solid var(--navy);background:none;padding:0 14px;justify-self:start}.ib[aria-pressed=true]{background:var(--navy);color:var(--onnavy)}#ih:focus{outline:0}
+@media(max-width:760px){.eng li{grid-template-columns:34px 1fr}.eng li>*{grid-column:2}.eng .no{grid-column:1;grid-row:1}.eng .stt{justify-self:start}}
+.ng{font-weight:700}
+.i{border:2px solid var(--navy);margin-bottom:36px;scroll-margin-top:12px}.i header{background:var(--navy);color:var(--onnavy);display:flex;flex-wrap:wrap;gap:2px 18px;align-items:baseline;padding:12px 22px}.i h2{border:0;padding:0;display:block;font-size:25px}.i header p{font-size:17px}.i .gt{margin-left:auto;font-weight:600;font-size:15px}
+.two{display:grid;grid-template-columns:1.25fr 1fr}.two>div{padding:18px 22px 16px}.i h3{font-size:15px;font-weight:700;margin:0 0 6px}.two ul{margin:0;padding-left:20px;font-size:19px;line-height:1.42;font-weight:500}.two li{margin-bottom:7px}.two li::marker{color:var(--navy)}.sug{background:var(--khaki)}
+.case{padding:18px 22px 6px;border-top:1px solid var(--line)}.case .f{max-width:82ch}.u{font-size:15px;font-weight:600;margin-top:4px}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 32px;margin-top:16px}.who h4,.when dt{font-size:14px;font-weight:500;color:var(--mut);margin:0 0 2px}.who p{margin-bottom:8px;line-height:1.4}.who b{display:block}.who span{font-size:15px}
+.when{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:8px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}.when dd{font-weight:600}
+.doc h2{border:0;display:block;text-align:center;text-transform:uppercase;font-size:20px;text-decoration:underline;text-underline-offset:5px}.doc h3{text-align:center;text-transform:uppercase;font-size:16px;margin:34px 0 8px}.doc table,.doc th,.doc td{border:1px solid var(--ink)}.doc th{background:none;text-align:center;vertical-align:middle;padding:6px}.doc td{text-align:left;vertical-align:top;padding:6px;overflow-wrap:anywhere}.doc .cnt{width:auto;min-width:0;margin:6px auto 0}.doc .cnt td,.doc .cnt th{padding:4px 28px;text-align:center}.doc .big{min-width:1180px;font-size:13px;line-height:1.4;table-layout:fixed}.doc .big th{font-size:13px}.big th:nth-child(1){width:38px}.big th:nth-child(2){width:92px}.big th:nth-child(3){width:98px}.big th:nth-child(4){width:112px}.big th:nth-child(5){width:112px}.big th:nth-child(6){width:112px}.big th:nth-child(8){width:155px}.big th:nth-child(9){width:155px}
+#ins1{margin-top:24px}#ins1 h2{border:0;display:block;padding:0 0 4px;font-size:clamp(24px,3vw,32px)}#ins1 dl{font-size:16px;grid-template-columns:minmax(0,370px) 1fr;gap:0 24px;margin:14px 0 10px;border-top:2px solid var(--ink)}#ins1 dt,#ins1 dd{color:var(--ink);padding:8px 0;border-bottom:1px solid var(--hline)}#ins1 dt{display:grid;grid-template-columns:36px 1fr;font-weight:600}#ins1 dt b{font-size:20px;line-height:1.2;font-weight:800}#ins1 dd{display:flex;flex-wrap:wrap;gap:0 18px}.i:focus{outline:0}
+@media(max-width:760px){#ins1 dl{grid-template-columns:1fr}#ins1 dt{border:0;padding-bottom:0}#ins1 dd{padding:2px 0 8px 36px}}
+.tabs button{text-align:left;padding:9px 18px;font-weight:500;font-size:15px;line-height:1.35}.tabs b{display:block;font-size:18px;font-weight:700}.tabs button+button{border-left:2px solid var(--navy)}#tag{display:block;max-width:80ch}
+@media(max-width:760px){.tabs{width:100%;flex-direction:column}.views.tabs button{width:100%;flex:none}.tabs button+button{border-left:0;border-top:2px solid var(--navy)}}
+.more{padding:0 22px 8px;display:flex;flex-wrap:wrap;gap:0 28px}.more details[open]{flex-basis:100%}
+.how{margin-top:6px}.how p{padding-bottom:8px}.how summary{cursor:pointer;font-weight:600;padding:10px 0;width:fit-content;text-decoration:underline;text-underline-offset:4px}.how table{min-width:620px;font-size:14px}.how th,.how td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-color:var(--line)}.how tbody th{font-size:14px;font-weight:600;width:24%}.how td:nth-child(2){width:36%}.how .lk{font-size:14px;padding:8px 0}
+.rest{padding-top:24px}.rest .lk{font-weight:600}
+@media(max-width:760px){.two{grid-template-columns:1fr}.i header,.two>div,.case{padding-inline:16px}.i .gt{margin-left:0}.i .more{padding-inline:16px}.two ul{font-size:18px}.when{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}}
+.nil{padding:12px 0;color:var(--mut)}
+@media(max-width:900px){.e{grid-template-columns:1fr}}
+@media(max-width:600px){.views,.views button{width:100%}.views button{flex:1 0 50%;width:auto}.scroll .name{position:sticky;left:0;width:42vw}table{min-width:680px}.sectab table{min-width:0}}
+</style></head><body>
+<header class="band hero"><div class="in">
+<p style="margin-bottom:14px"><a href="/" style="color:inherit;font-weight:600;text-underline-offset:4px">malikagarg.xyz</a></p>
+<div class="top"><div><h1 id="ttl">Daily Situation Report</h1><p><strong>Vennelagiri district.</strong> <span id="per"></span></p><p><strong id="tag"></strong></p><p class="small">Synthetic data. The district, police stations, FIRs and all names are invented.</p></div>
+<div class="seg" role="group" aria-label="Date of report"><button id="d0">28 Dec</button><button id="d1">29 Dec</button></div></div>
+<div class="seg views tabs" role="group" aria-label="Choose the page"><button id="p-dsr"><b>DSR</b>How it looks right now</button><button id="p-ins"><b>Insightful DSR</b>Made richer using CCTNS data that already exists</button><button id="p-hood"><b>How it works</b>The insight engine</button></div>
+<div id="dsr1"><div class="seg views" role="group" aria-label="Arrange the report" id="vs" style="margin-top:0"></div>
+<div class="scroll" id="ab"></div></div>
+<div id="ins1" hidden></div>
+<div id="hood1" hidden><ol class="eng" id="en"></ol></div></div></header>
+<main class="band"><div class="in" id="ls" style="max-width:1320px"></div><div class="in" id="ins2" hidden></div><div class="in" id="hood2" hidden><h2 class="hq" id="ih" tabindex="-1"></h2><p style="margin-bottom:10px" id="ii"></p>
+<div class="scroll"><table class="rules"><thead><tr><th class="name">Rule</th><th class="name">What the system reads</th></tr></thead><tbody id="ru"></tbody></table></div>
+<div id="gr" style="margin-top:36px"></div>
+<p class="small" style="margin-top:16px" id="ie"></p></div></main>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Station, circle, subdivision
+const U=[['Vennelagiri Town I','Vennelagiri Town','Vennelagiri'],['Vennelagiri Town II','Vennelagiri Town','Vennelagiri'],['Women PS','Vennelagiri Town','Vennelagiri'],['Vennelagiri Rural','Vennelagiri Rural','Vennelagiri'],
+['Nallarevu','Nallarevu','Nallarevu'],['Rellugadda','Nallarevu','Nallarevu'],['Ippalavanka','Pulivanka','Nallarevu'],['Pulivanka','Pulivanka','Nallarevu'],
+['Tangedumitta','Tangedumitta','Tangedumitta'],['Maredugattu','Tangedumitta','Tangedumitta'],['Mogalirevu','Mogalirevu','Tangedumitta'],['Chintalagattu','Mogalirevu','Tangedumitta']];
+const [T1,T2,WP,VR,NR,RG,IV,PV,TM,MG,MR,CG]=U.map(u=>u[0]),of=p=>U.find(u=>u[0]==p);
+// Usual section, crime head, class. The order is the order of the report.
+const B='Offences against body',P='Property and cheating',W='Women and children',A='Road accidents and driving',X='Missing and unnatural deaths',L='Gaming',CL=[B,P,W,A,X,L];
+const S={mur:['103(1) BNS','Murder',B],att:['109(1) BNS','Attempt to murder',B],kid:['137(2) BNS','Kidnapping',W],poa:['SC/ST (PoA) Act','Offences against SC/ST persons',B],hbn:['331(4) BNS','House-breaking by night',P],the:['303(2) BNS','Theft',P],che:['318(4) BNS','Cheating',P],cru:['85 BNS','Cruelty by husband',W],hur:['115(2) BNS','Hurt, simple',B],fat:['106(1) BNS','Fatal road accident',A],acc:['125(a) BNS','Road accident with injuries',A],drk:['185 MV Act','Drunken driving',A],mis:['Missing person','Missing persons',X],inq:['194 BNSS','Unnatural death',X],gam:['9(I) AP Gaming Act','Gambling in a public place',L]};
+// k, station, FIR no, occurred, reported, sections, place, accused, property, IO, facts
+const R=(k,ps,no,occ,rep,sec,place,acc,prop,io,f)=>({k,ps,no,occ,rep,sec,place,acc,prop,io,f});
+const D=[{per:'Monday, 28 December 2026',f:[
+R('mur',NR,493,'28 Dec, 21:10','28 Dec, 23:20','103(1) BNS','Tank-bund fields, Nallarevu','3','','Inspector','The complainant states that the neighbouring landholder and two relatives attacked the deceased, aged 46, with a sickle and sticks on the way back from the field. The two families have been in dispute over the boundary bund.'),
+R('att',TM,498,'28 Dec, 20:30','28 Dec, 22:35','109(1) BNS','Market road, Tangedumitta','1','','SI','The complainant states that the accused demanded money and, on refusal, stabbed the complainant’s brother, aged 31, in the abdomen with a knife. The injured is under treatment at the district hospital.'),
+R('kid',MR,454,'27 Dec, 17:00','28 Dec, 06:40','137(2) BNS','Bus stop, Mogalirevu','Unknown','','SI','The complainant states that a daughter aged 15 left for tuition at 5 pm and has not returned. The phone is switched off since 5.40 pm. Enquiries with friends and relatives gave no information.'),
+R('poa',CG,441,'28 Dec, 11:00','28 Dec, 18:45','3(1)(r), 3(1)(s), 3(2)(va) SC/ST (PoA) Act; 115(2), 351(2) BNS','Main road, Chintalagattu','1','','SI','The complainant, aged 39, states that when wages were asked for, the accused used abuse by caste name in front of others, slapped the complainant repeatedly and threatened further harm.'),
+R('hbn',VR,624,'28 Dec, between 01:00 and 04:00','28 Dec, 07:10','331(4), 305(a) BNS','Teachers’ Colony, Vennelagiri Rural','Unknown','Gold, 14 tolas, and cash; ₹11.4 lakh','SI','The complainant returned from a wedding and found the rear door forced and the almirah open. About 14 tolas of gold and some cash could not be found.'),
+R('the',T1,712,'27 Dec, 19:30','28 Dec, 15:30','303(2) BNS','Temple street, Vennelagiri Town I','2','Gold chain, 4 tolas; ₹2.4 lakh','SI','The complainant, aged 68, states that two persons on a motorcycle stopped, struck the complainant on the arm with a stick, pulled away a gold chain and sped off. The complainant fell and was treated for injuries.'),
+R('the',T2,629,'28 Dec, 08:00','28 Dec, 11:20','303(2) BNS','Vegetable market, Town II','Unknown','Motorcycle; ₹55,000','HC','The complainant parked a motorcycle outside the market and found it missing half an hour later.'),
+R('the',IV,440,'28 Dec, 03:00','28 Dec, 12:00','303(2) BNS; 136 Electricity Act','Lift irrigation point, Ippalavanka','Unknown','Copper wire, 40 kg; ₹32,000','SI','The line inspector states that a farm transformer was brought down in the night and the copper coil removed.'),
+R('che',T2,630,'24 Dec, 12:00','28 Dec, 15:10','318(4) BNS; 66D IT Act','Online','Unknown','₹86,000','Inspector','The complainant states that a caller posing as a bank official obtained an OTP, after which money was debited in three transactions.'),
+R('cru',WP,427,'26 Dec, 20:00','28 Dec, 12:30','85 BNS; 3, 4 DP Act','Weavers’ Colony, Town II','3','','SI','The complainant states that the husband and in-laws have been demanding additional dowry and turned the complainant out of the house two days ago.'),
+R('hur',NR,492,'28 Dec, 10:40','28 Dec, 12:15','115(2) BNS','Ration shop, Nallarevu','1','','HC','The complainant states that a quarrel in the ration queue led to a scuffle, in which the accused hit the complainant with a fist.'),
+R('hur',MG,377,'28 Dec, 13:20','28 Dec, 15:00','115(2), 351(2) BNS','Maredugattu village','2','','HC','The complainant states that two neighbours came to the house over stray cattle, pushed the complainant and gave threats.'),
+R('fat',PV,488,'28 Dec, 19:50','28 Dec, 21:40','106(1), 281 BNS','Km 14 curve, Pulivanka road','Unknown lorry driver','','SI','The complainant states that a speeding lorry from the opposite side hit an auto-rickshaw at the curve and went away without stopping. Three persons died before the ambulance reached.'),
+R('acc',VR,625,'28 Dec, 11:30','28 Dec, 13:00','125(a), 281 BNS','Bypass junction, Vennelagiri Rural','1','','HC','An auto turning at the junction hit a cyclist. The cyclist has a fracture of the left leg.'),
+R('acc',CG,440,'28 Dec, 08:30','28 Dec, 10:10','125(a), 281 BNS','School road, Chintalagattu','1','','HC','A motorcycle hit a pedestrian crossing the road. The pedestrian has minor injuries.'),
+R('drk',T1,713,'28 Dec, 21:00','28 Dec, 21:50','185 MV Act; 281 BNS','Clock tower, Town I','1','','SI','During vehicle checking, the rider of a motorcycle was found driving after consuming alcohol. The breath analyser slip is enclosed.'),
+R('drk',MR,455,'28 Dec, 19:15','28 Dec, 20:00','185 MV Act; 281 BNS','Check post, Mogalirevu','1','','SI','The driver of a goods auto was found under the influence of alcohol at the check post.'),
+R('mis',TM,496,'16 Dec, 18:00','28 Dec, 09:55','Man missing','Tangedumitta','','','HC','The complainant states that the father, aged 61, left home for the evening walk on 16 December and has not come back. The family enquired with relatives before coming to the PS.'),
+R('inq',RG,433,'28 Dec, 06:00','28 Dec, 10:30','194 BNSS','Rellugadda village','','','SI','The complainant states that a brother, aged 44, consumed pesticide at the field owing to stomach pain and died under treatment.'),
+R('gam',T1,711,'28 Dec, 09:20','28 Dec, 10:05','9(I) AP Gaming Act','Behind the old cinema hall, Town I','5','Cash ₹4,350 seized','SI','On information, the SI with staff found five persons playing cards for stakes in the open and seized cash and cards.'),
+R('gam',T2,631,'28 Dec, 18:30','28 Dec, 19:40','9(I) AP Gaming Act','Canal bund, Town II','4','Cash ₹2,900 seized','SI','Four persons were found playing cards for stakes on the canal bund. Cash and cards were seized.'),
+R('gam',VR,626,'28 Dec, 17:40','28 Dec, 18:30','9(I) AP Gaming Act','Mango garden, Vennelagiri Rural','7','Cash ₹11,200 seized','SI','Seven persons were found gambling in a garden outside the village. Cash, cards and four phones were seized.'),
+R('gam',RG,434,'28 Dec, 19:10','28 Dec, 20:10','9(I) AP Gaming Act','Rellugadda village','4','Cash ₹1,850 seized','SI','Four persons were found playing cards for stakes near the tank. Cash and cards were seized.'),
+R('gam',TM,497,'28 Dec, 16:30','28 Dec, 17:15','9(I) AP Gaming Act','Weekly market yard, Tangedumitta','6','Cash ₹6,700 seized','SI','Six persons were found betting on cards in the market yard. Cash and cards were seized.')]},
+{per:'Tuesday, 29 December 2026',f:[
+R('hbn',RG,435,'29 Dec, between 01:00 and 04:00','29 Dec, 06:45','331(4), 305(a) BNS','Mill road, Rellugadda','Unknown','Gold, silver and cash; ₹6.2 lakh','SI','A neighbour noticed the rear door of the complainant’s locked house open at dawn and informed the police. The almirah was broken open. Silver, gold and cash could not be found.'),
+R('the',T1,715,'29 Dec, 16:00','29 Dec, 18:00','303(2) BNS','Hospital parking, Town I','Unknown','Motorcycle; ₹70,000','HC','The complainant left a motorcycle in the hospital parking and found it missing on return.'),
+R('che',CG,442,'2 Dec','29 Dec, 15:20','318(4) BNS','Chintalagattu','1','₹1.5 lakh','SI','The complainant states that the accused took money promising a job in a private company and has since stopped answering calls.'),
+R('cru',WP,428,'29 Dec, 21:30','29 Dec, 23:30','85, 118(1) BNS','Weavers’ Colony, Town II','1','','SI','The complainant, aged 29, states that the husband used an iron rod on the complainant after a quarrel over money, and that two complaints had been given earlier.'),
+R('hur',T2,632,'29 Dec, 12:10','29 Dec, 13:30','115(2) BNS','Auto stand, Town II','1','','HC','The complainant states that a fellow driver hit the complainant during a quarrel over the queue for passengers.'),
+R('hur',PV,489,'29 Dec, 13:00','29 Dec, 14:30','115(2) BNS','Pulivanka village','2','','HC','The complainant states that two relatives beat the complainant with hands over the sharing of canal water.'),
+R('acc',VR,627,'29 Dec, 15:00','29 Dec, 16:10','125(a), 281 BNS','Flyover approach, Vennelagiri Rural','1','','HC','A car hit a scooter from behind near the flyover. The scooter rider has injuries to the hand.'),
+R('drk',MR,456,'29 Dec, 20:00','29 Dec, 21:00','185 MV Act; 281 BNS','Check post, Mogalirevu','1','','SI','A motorcycle rider was found driving after consuming alcohol during vehicle checking.'),
+R('mis',RG,436,'27 Dec, 16:00','29 Dec, 12:00','Woman missing','Rellugadda','','','HC','The complainant states that a sister, aged 24, left for the tailoring centre and has not returned.'),
+R('inq',MG,378,'29 Dec, 07:00','29 Dec, 10:15','194 BNSS','Village tank, Maredugattu','','','SI','A shepherd found the body of a man aged about 50 in the tank. Relatives state that the deceased had gone to bathe.'),
+R('gam',T1,714,'29 Dec, 10:20','29 Dec, 11:10','9(I) AP Gaming Act','Railway goods yard, Town I','4','Cash ₹3,100 seized','SI','Four persons were found playing cards for stakes near the goods yard. Cash and cards were seized.'),
+R('gam',NR,494,'29 Dec, 18:10','29 Dec, 19:00','9(I) AP Gaming Act','Nallarevu village','5','Cash ₹2,450 seized','SI','Five persons were found gambling behind the rice mill. Cash and cards were seized.'),
+R('gam',IV,441,'29 Dec, 17:10','29 Dec, 18:00','9(I) AP Gaming Act','Ippalavanka village','6','Cash ₹5,600 seized','SI','Six persons were found betting on cards at the edge of the village. Cash and cards were seized.')]}];
+// Persons named in each FIR: complainant, victim, accused, number of accused. All names are invented.
+const NM=Object.fromEntries(`Nallarevu493|Mandapati Sivayya|Mandapati Lingayya|Gorripati Obulesu, Gorripati Narsappa, Gorripati Tirupal|3
+Tangedumitta498|Vempalli Ramudu|Vempalli Kistappa|Dasarolla Yellesh|1
+Mogalirevu454|Pasupula Ankamma|Pasupula Sirivalli|Unknown|
+Chintalagattu441|Nakkala Pullayya|Nakkala Pullayya|Bommareddi Tatayya|1
+Vennelagiri Rural624|Adusumalli Prabhakaram|Adusumalli Prabhakaram|Unknown|
+Vennelagiri Town I712|Kotipalli Varalamma|Kotipalli Varalamma|Unknown|2
+Vennelagiri Town II629|Sunkari Devadas|Sunkari Devadas|Unknown|
+Ippalavanka440|Line inspector, electricity department|Electricity department|Unknown|
+Vennelagiri Town II630|Tummala Haritha|Tummala Haritha|Unknown|
+Women PS427|Rayavaram Sunanda|Rayavaram Sunanda|Rayavaram Giridhar, Rayavaram Kotayya, Rayavaram Bulemma|3
+Nallarevu492|Chekuri Bhimudu|Chekuri Bhimudu|Penumatsa Ganganna|1
+Maredugattu377|Uppara Chennappa|Uppara Chennappa|Madaka Eeranna, Madaka Sudhir|2
+Pulivanka488|Gudise Yakobu|Gudise Daveedu, Gudise Prasanth, Gudise Yesupadam|Unknown lorry driver|1
+Vennelagiri Rural625|Jonnala Subbayya|Jonnala Subbayya|Pitta Nagesh|1
+Chintalagattu440|Kandula Eswaramma|Kandula Eswaramma|Vadde Kiran|1
+Vennelagiri Town I713|SI, Vennelagiri Town I PS||Arika Sudhakaram|1
+Mogalirevu455|SI, Mogalirevu PS||Thota Ramanjulu|1
+Tangedumitta496|Ganta Vinodini|Ganta Sanyasayya||
+Rellugadda433|Boya Mallesh|Boya Hanumappa||
+Vennelagiri Town I711|SI, Vennelagiri Town I PS||Palagani Suri and 4 others|5
+Vennelagiri Town II631|SI, Vennelagiri Town II PS||Gurram Yesudas and 3 others|4
+Vennelagiri Rural626|SI, Vennelagiri Rural PS||Neelam Pothuraju and 6 others|7
+Rellugadda434|SI, Rellugadda PS||Sadhu Veeranna and 3 others|4
+Tangedumitta497|SI, Tangedumitta PS||Mekala Pedanna and 5 others|6
+Rellugadda435|Koppula Janardhanam|Koppula Janardhanam|Unknown|
+Vennelagiri Town I715|Isukapalli Tejaswi|Isukapalli Tejaswi|Unknown|
+Chintalagattu442|Matta Sarayya|Matta Sarayya|Jampana Vasudevam|1
+Women PS428|Dhulipudi Lavanya|Dhulipudi Lavanya|Dhulipudi Maruthi|1
+Vennelagiri Town II632|Golla Bikshapathi|Golla Bikshapathi|Yerra Dasu|1
+Pulivanka489|Kummari Ellappa|Kummari Ellappa|Kummari Sayanna, Kummari Pochayya|2
+Vennelagiri Rural627|Talari Swaroopa|Talari Swaroopa|Bezawada Chaitanyam|1
+Mogalirevu456|SI, Mogalirevu PS||Kasula Nookaraju|1
+Rellugadda436|Bestha Parvathalu|Bestha Kavitha||
+Maredugattu378|Vaddi Chandrayya|Vaddi Savarayya||
+Vennelagiri Town I714|SI, Vennelagiri Town I PS||Kamsali Baburao and 3 others|4
+Nallarevu494|SI, Nallarevu PS||Irla Kondayya and 4 others|5
+Ippalavanka441|SI, Ippalavanka PS||Medara Chittibabu and 5 others|6`.split("\n").map(l=>{const[k,c,v,a,n]=l.split("|");return[k,{c,v,a,n}]}));
+for(const d of D)for(const x of d.f){const n=NM[x.ps+x.no];x.comp=n.c;x.vict=n.v;x.acc=n.a;x.num=n.n}
+const V=[['ps','Subdivision wise'],['head','Head wise']],K=Object.keys(S),SD=[...new Set(U.map(u=>u[2]))];
+// Victim details as entered on the FIR form: age, sex, category
+const VI={'Nallarevu493':[46,'man'],'Tangedumitta498':[31,'man'],'Mogalirevu454':[15,'girl'],'Chintalagattu441':[39,'man','Scheduled Caste'],'Vennelagiri Town I712':[68,'woman'],'Women PS427':[31,'woman'],'Nallarevu492':[34,'man'],'Maredugattu377':[41,'man'],'Tangedumitta496':[61,'man'],'Rellugadda433':[44,'man'],'Women PS428':[29,'woman'],'Rellugadda436':[24,'woman'],'Vennelagiri Town II632':[36,'man'],'Pulivanka489':[38,'man'],'Maredugattu378':[50,'man']};
+const vic=x=>VI[x.ps+x.no]||[],val=x=>{const m=/₹([\d.,]+)( lakh)?/.exec(x.prop);return !m||/seized/.test(x.prop)?0:m[1].replace(/,/g,'')*(m[2]?1e5:1)};
+const q=s=>'“'+s+'”';
+// Insight 1. Each rule returns the reason if it applies, else nothing.
+const mins=s=>{const t=s.match(/\d\d:\d\d/g),[a,b]=(t?t[t.length-1]:'00:00').split(':');return parseInt(s)*1440+a*60+ +b},gap=(a,b)=>mins(b)-mins(a),span=m=>m>=2880?Math.floor(m/1440)+' days':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
+const BODY=['mur','att','kid','poa','cru','hur'];
+const R1=[
+{id:'g',s:'Grave offence',n:'Grave offence by its section and facts',d:'Sections for murder, rape, POCSO, robbery and dacoity; a fatal accident with three or more deaths',f:x=>{const m=/\b(103|64|65|70|309|310)\(\d\)|POCSO/.exec(x.sec);if(m)return'Section '+m[0]+(/POCSO/.test(m[0])?'':' BNS');const k=x.k=='fat'&&/(three|four|five|six) (persons )?(died|were killed)/i.exec(x.f);if(k)return'Three or more deaths. Facts say '+q(k[0])}},
+{id:'w',s:'Brutality',n:'Brutality or use of a dangerous weapon',d:'Words in the brief facts: knife, sickle, axe, sword, iron rod, acid, stabbed',f:x=>{const m=x.f.match(/sickle|knife|axe\b|sword|iron rod|\bacid|stabbed/gi);if(m)return'Facts say '+uniq(m).map(q).join(', ')}},
+{id:'v',s:'Vulnerable victim',n:'Vulnerable victim',d:'Victim’s age below 18 or 60 and above, woman, or SC/ST, from the FIR form',f:x=>{const[a,s,c]=vic(x);if(c||a<18||a>=60||s=='woman')return`Victim is a ${s} of ${a}`+(c?', '+c:'')}},
+{id:'p',s:'Public impact',n:'Likely to cause agitation',d:'SC/ST (PoA) Act sections, or words such as protest, road block, two groups',f:x=>{if(/SC\/ST/.test(x.sec))return'Case under the SC/ST (PoA) Act';const m=/protest|road ?block|two groups|rasta roko/i.exec(x.f);if(m)return'Facts say '+q(m[0])}},
+{id:'h',s:'High value',n:'High value of property',d:'Value of property on the FIR form, at or above',f:x=>val(x)>=st.lim*1e5&&'Property worth ₹'+(val(x)/1e5).toFixed(1)+' lakh'},
+{id:'u',s:'Accused unknown, bodily crime',n:'Accused unknown in a bodily crime',d:'Accused details on the FIR form, in murder, attempt to murder, hurt, kidnapping and other offences against the body. Property and accident cases are left out.',f:x=>BODY.includes(x.k)&&/unknown/i.test(x.acc)&&'Accused entered as '+q(x.acc)}];
+// Insight 2. Checks that the FIR itself can answer.
+const FIT=[[x=>/\b303\(/.test(x.sec)&&!/\b(304|309)\(/.test(x.sec),/struck|injur\w*|beat|stabbed|by force/gi,'theft, while the facts show force or injury'],[x=>/\b115\(/.test(x.sec)&&!/\b(117|118|109)\(/.test(x.sec),/sickle|knife|axe\b|sword|iron rod|stabbed/gi,'simple hurt, while the facts show a dangerous weapon'],[x=>/\b85\b/.test(x.sec)&&!/DP Act/.test(x.sec),/dowry/gi,'cruelty without the DP Act, while the facts show dowry']];
+const late=m=>m>14400?'Seriously late':m>=4320?'Moderately late':m>1440?'Late':'';
+const R2=[
+{id:'dl',s:'Delay in registration',n:'Delay in registration',d:'Gap between occurrence and registration. <strong>Late:</strong> more than 24 hours. <strong>Moderately late:</strong> 3 days or more. <strong>Seriously late:</strong> more than 10 days. Where the occurrence is a range, the end of the range is taken. Each grade counts as a Yes.',l:x=>late(gap(x.occ,x.rep)),f:x=>late(gap(x.occ,x.rep))&&`Occurred ${x.occ}; registered ${x.rep}. Gap: ${span(gap(x.occ,x.rep))}, ${late(gap(x.occ,x.rep)).toLowerCase()}`},
+{id:'sf',s:'Section does not fit facts',n:'Section does not fit the facts',d:'Sections, against the words in the brief facts. Three mismatches are checked: theft with force or injury, simple hurt with a dangerous weapon, cruelty with dowry but no DP Act',f:x=>{for(const[t,w,m]of FIT){const a=t(x)&&x.f.match(w);if(a)return`Section applied is ${m}: `+uniq(a).map(q).join(', ')}}},
+{id:'gm',s:'Grave offence marked Non Grave',n:'Grave offence marked Non Grave',d:'Grave type in CCTNS, against the grave offence rule in Insight 1',f:x=>gr(x)!='Grave'&&R1[0].f(x)}];
+// Insight 3. Persons: name | father's or husband's name | age | village
+const per=s=>{const[n,f,a,v]=s.split('|');return{n,f,a:+a,v}};
+const PD=Object.fromEntries(['Gorripati Obulesu|Venkanna|52|Nallarevu','Gorripati Narsappa|Venkanna|47|Nallarevu','Mandapati Lingayya|Ramayya|46|Nallarevu','Dasarolla Yellesh|Sayilu|34|Maredugattu','Uppara Chennappa|Timmappa|41|Maredugattu','Madaka Eeranna|Basappa|44|Maredugattu','Penumatsa Ganganna|Suryam|38|Nallarevu','Dhulipudi Lavanya|Maruthi|29|Weavers’ Colony','Dhulipudi Maruthi|Kotesu|33|Weavers’ Colony','Kummari Ellappa|Mallappa|38|Pulivanka','Kummari Sayanna|Rajappa|42|Pulivanka','Jampana Vasudevam|Sitaram|45|Vennelagiri Town II'].map(per).map(o=>[o.n,o]));
+// Earlier FIRs of the district: case, date, head, accused, victim or complainant
+const OF=[
+['Nallarevu 118/25','2025-03-12','hurt','Gorripati Obulesh|Venkanna|50|Nallarevu','Mandapati Lingaiah|Ramayya|44|Nallarevu'],
+['Nallarevu 119/25','2025-03-12','hurt, counter case','Mandapati Lingayya|Ramaiah|44|Nallarevu','Gorripati Narsappa|Venkanna|45|Nallarevu'],
+['Nallarevu 421/26','2026-11-08','criminal trespass and intimidation','Goripati Obulesu|Venkanna|52|Nallarevu','Mandapati Lingayya|Ramayya|46|Nallarevu'],
+['Maredugattu 171/26','2026-06-14','hurt','Dasarolla Ellesh|Sailu|34|Maredugattu','Vadla Tirumalesh|Komarayya|29|Maredugattu'],
+['Mogalirevu 305/26','2026-09-02','criminal intimidation','Dasarola Yellesh|Sayilu|33|Maredugattu','Pasula Ramulamma|Balayya|51|Mogalirevu'],
+['Maredugattu 95/26','2026-04-02','hurt','Uppara Chenappa|Timmappa|41|Maredugattu','Madaka Eranna|Basappa|43|Maredugattu'],
+['Tangedumitta 210/26','2026-06-03','cheating','Penumatsa Ganganna|Narsimham|59|Tangedumitta','Oruganti Sesha|Rangayya|40|Tangedumitta'],
+['Women PS 271/26','2026-08-19','cruelty by husband','Dhulipudi Maruti|Kotesu|33|Weavers’ Colony','Dhulipudi Lavanya|Maruti|29|Weavers’ Colony'],
+['Women PS 398/26','2026-12-05','cruelty by husband','Dhulipudi Maruthi|Kotesu|33|Weavers’ Colony','Dulipudi Lavanya|Maruthi|29|Weavers’ Colony'],
+['Pulivanka 77/24','2024-03-10','hurt','Kummari Sayanna|Rajappa|39|Pulivanka','Kummari Yellappa|Mallappa|35|Pulivanka'],
+['Rellugadda 190/26','2026-06-08','cheating','Jampana Vasudevam|Sitaram|44|Vennelagiri Town II','Bestha Somulu|Gangayya|37|Rellugadda'],
+['Vennelagiri Town II 501/26','2026-10-14','cheating','Jampana Vasudevan|Seetaram|45|Vennelagiri Town II','Kancherla Padmaja|Ravi|33|Vennelagiri Town II']
+].map(([c,d,k,a,v])=>({c,d,k,a:per(a),v:per(v)}));
+const HS=[{p:per('Dasarolla Yellesh|Sayilu|31|Maredugattu'),t:'Maredugattu PS, opened in 2023',y:2023}];
+// Spelling is levelled first; one letter may then differ. Father's or husband's name, age and village must support the match in at least two of three.
+const lev=s=>s.toLowerCase().replace(/aiah/g,'ayya').replace(/ee/g,'i').replace(/ayi|ai/g,'ai').replace(/\bye/g,'e').replace(/th/g,'t').replace(/dh/g,'d').replace(/sh/g,'s').replace(/(.)\1/g,'$1');
+const near=(a,b)=>{if(a==b)return true;if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]==b[i])i++;return a.slice(i+1)==b.slice(i+1)||a.slice(i)==b.slice(i+1)||a.slice(i+1)==b.slice(i)};
+const same=(a,b)=>{const x=lev(a).split(' '),y=lev(b).split(' ');return x.length==y.length&&x.every((w,i)=>near(w,y[i]))};
+const match=(t,o,yr)=>{if(!t||!same(t.n,o.n))return;const ag=[];if(same(t.f,o.f))ag.push('father’s or husband’s name');if(Math.abs(t.a-(2026-yr)-o.a)<=2)ag.push('age');if(t.v==o.v)ag.push('village');return{ok:ag.length>1,ag}};
+const yrs=(x,d)=>(new Date(2026,11,parseInt(x.rep))-new Date(d))/31557600000,dmy=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const ppl=x=>({a:x.acc.split(', ').map(n=>PD[n]).filter(Boolean),v:uniq([x.comp,x.vict]).map(n=>PD[n]).filter(Boolean)});
+const SEX=/\b(6[4-9]|7[0-1]|7[4-9])\b(\(\d\))?.*BNS|POCSO/;
+const past=(L,x,y)=>{const o=[];for(const t of L)for(const f of OF){if(yrs(x,f.d)>y)continue;for(const[s,w]of[['a','accused'],['v','victim']]){const m=match(t,f[s],+f.d.slice(0,4));if(m?.ok)o.push(`${t.n}: possible match with ${f[s].n}, ${w} in ${f.c} (${dmy(f.d)}, ${f.k}). Agrees on name, ${m.ag.join(', ')}`)}}return o};
+const YR=[1,3,5],yl=n=>n+(n>1?' years':' year');
+const R3=[
+{id:'ap',s:'Accused has a past',n:'Accused has a past',d:'The accused was an accused or a victim in an earlier FIR, or has a history sheet. Earlier FIRs of the last',f:x=>{const L=ppl(x).a,o=[];for(const t of L)for(const k of HS){const m=match(t,k.p,k.y);if(m?.ok)o.push(`${t.n}: possible match with the history sheet at ${k.t}. Agrees on name, ${m.ag.join(', ')}`)}o.push(...past(L,x,st.ya));return o.length&&o}},
+{id:'ts',s:'Same two sides before',n:'Same two sides have faced each other before',d:'The two sides of this FIR were on opposite sides in an earlier FIR, in either role. Earlier FIRs of the last',f:x=>{const P=ppl(x),o=[];for(const f of OF){if(yrs(x,f.d)>st.yt)continue;const y=+f.d.slice(0,4),hit=(L,q)=>L.some(t=>match(t,q,y)?.ok),s=hit(P.a,f.a)&&hit(P.v,f.v),c=hit(P.a,f.v)&&hit(P.v,f.a);if(s||c)o.push(`${f.c} (${dmy(f.d)}, ${f.k}): the same two sides, ${s?'in the same roles':'with the roles reversed'}`)}return o.length&&o}},
+{id:'vp',s:'Victim has a past',n:'Victim or complainant has a past',d:'The victim or complainant was a victim before, or an accused elsewhere. Earlier FIRs of the last',f:x=>{if(SEX.test(x.sec))return;const o=past(ppl(x).v,x,st.yv);return o.length&&o}}];
+const miss=x=>{const P=ppl(x),o=[];for(const t of[...P.a,...P.v])for(const f of OF)for(const s of['a','v']){const m=match(t,f[s],+f.d.slice(0,4));if(m&&!m.ok)o.push(`${f[s].n} in ${f.c} has the same name as ${t.n}, but the father’s name, age or village differ. Not treated as the same person.`)}return o};
+const txt=e=>[].concat(e).join('. ');
+// Insight 4. Recent FIRs: station, number, crime head key, occurred, registered on, place, facts
+const RF=[
+[T2,604,'hbn','14 Dec, between 01:00 and 04:00','14 Dec, 09:10','Lawyers’ Colony, Town II','The complainant was away at a function. The rear door of the locked house was forced, and silver and cash were taken.'],
+[T2,617,'hbn','21 Dec, between 01:30 and 04:00','21 Dec, 08:40','Railway Colony, Town II','The family was away for the weekend. The rear door of the locked house was broken open and gold was taken.'],
+[IV,435,'hbn','24 Dec, between 01:00 and 03:30','24 Dec, 07:50','Canal road, Ippalavanka','The house was locked as the family was away at a pilgrimage. The rear door was forced and the almirah emptied.'],
+[T1,690,'the','17 Dec, 19:10','17 Dec, 20:30','Temple street, Vennelagiri Town I','Two persons on a motorcycle pulled a gold chain from the neck of a woman walking home and escaped.'],
+[VR,612,'the','21 Dec, 18:50','21 Dec, 20:05','Bypass junction, Vennelagiri Rural','A woman walking from the bus stop lost her gold chain to two persons who came on a motorcycle.'],
+[PV,454,'fat','3 Dec, 19:20','3 Dec, 21:00','Km 14 curve, Pulivanka road','A tractor hit a motorcycle at the curve. The rider died on the way to hospital.'],
+[PV,473,'fat','17 Dec, 20:30','17 Dec, 22:10','Km 14 curve, Pulivanka road','A car went off the road at the curve and overturned. The driver died.'],
+[RG,419,'the','16 Dec, 02:30','16 Dec, 11:00','Rellugadda fields','A farm transformer was brought down in the night and the copper removed.']
+].map(([ps,no,k,occ,rep,place,f])=>({ps,no,k,occ,rep,place,f}));
+// Method is read from the words of the brief facts
+const MT=[['Locked house entered by forcing the rear door',f=>/rear door/i.test(f)&&/locked|away|wedding/i.test(f)],['Gold chain pulled by two persons on a motorcycle',f=>/two persons/i.test(f)&&/motorcycle/i.test(f)&&/gold chain/i.test(f)],['Farm transformer brought down for its copper',f=>/transformer/i.test(f)&&/copper/i.test(f)],['Two-wheeler taken from a parking place',f=>/motorcycle/i.test(f)&&/missing/i.test(f)]];
+const pool=x=>[...RF,...(st.d?D[0].f:[])].filter(o=>{const g=parseInt(x.rep)-parseInt(o.rep);return g>=0&&g<st.pd}),clock=o=>mins(o.occ)%1440,apart=(a,b)=>{const g=Math.abs(clock(a)-clock(b));return Math.min(g,1440-g)};
+const byM=x=>{const m=MT.find(m=>m[1](x.f));return m&&{m:m[0],L:pool(x).filter(o=>m[1](o.f))}},byP=x=>({L:pool(x).filter(o=>o.k==x.k&&o.place==x.place)});
+const series=(x,L)=>{const A=[...L,x],P=uniq(A.map(o=>o.ps)),mx=Math.max(...P.map(p=>A.filter(o=>o.ps==p).length));return[`${A.length} cases in ${parseInt(x.rep)-Math.min(...L.map(o=>parseInt(o.rep)))+1} days, including this one, at ${P.length} station${P.length>1?`s. No station has more than ${mx} of them`:''}`,...L.map(o=>`${cr(o)}: ${o.occ}, ${o.place}`)]};
+const R4=[
+{id:'sm',s:'Same method',n:'Same method',d:'The method is read from the brief facts and compared with recent FIRs of all stations',f:x=>{const b=byM(x);if(b&&b.L.length+1>=st.pn){const s=series(x,b.L);return[b.m+': '+s[0],...s.slice(1)]}}},
+{id:'sp',s:'Same place or stretch',n:'Same place or stretch',d:'Place of occurrence, against recent FIRs of the same crime head',f:x=>{const b=byP(x);return b.L.length+1>=st.pn&&series(x,b.L)}},
+{id:'sh',s:'Same time of day',n:'Same time of day',d:'Occurrences within 3 hours of each other by the clock. Counted only when the method or the place is also the same',f:x=>{const a=byM(x)?.L||[],b=byP(x).L,L=(a.length+1>=st.pn?a:b.length+1>=st.pn?b:[]).filter(o=>apart(o,x)<=180);return L.length&&L.length+1>=st.pn&&`${L.length+1} of these cases, including this one, are within 3 hours of each other by the clock`}}];
+// Insight 5. The IO entered in the FIR
+const RK=['HC','ASI','SI','Inspector','DSP'],LW=[[/SC\/ST/,4,'Rule 7 of the SC/ST (PoA) Rules'],[/UAPA|UA\(P\)/,4,'Section 43 of the UAPA'],[/IT Act/,3,'Section 78 of the IT Act']],rk=x=>RK.indexOf(x.io),i1=x=>R1.some(q=>q.f(x));
+// Cases pending investigation with each IO, this FIR included: station and rank
+const LD={[NR+'Inspector']:9,[NR+'HC']:6,[NR+'SI']:14,[TM+'SI']:17,[TM+'HC']:8,[MG+'SI']:12,[CG+'SI']:21,[CG+'HC']:7,[VR+'SI']:34,[VR+'HC']:11,[T1+'SI']:22,[T1+'HC']:12,[T2+'SI']:19,[T2+'HC']:10,[T2+'Inspector']:15,[IV+'SI']:13,[WP+'SI']:41,[MR+'HC']:5,[MR+'SI']:11,[PV+'SI']:16,[PV+'HC']:9,[RG+'SI']:18,[RG+'HC']:6};
+const RS=(k,l)=>`<select id="${k}" aria-label="${l}">${opt([0,1,2,3,4],st[k],n=>RK[n])}</select>`;
+const R5=[
+{id:'lw',s:'Rank below law',n:'IO’s rank is below what the law requires',d:'Sections, against the rank of the IO. SC/ST (PoA) Act: DSP and above. UAPA: DSP and above. IT Act: Inspector and above. More Acts can be added.',f:x=>{const l=LW.find(l=>l[0].test(x.sec)&&rk(x)<l[1]);return l&&`IO is ${x.io}. ${l[2]} requires ${RK[l[1]]} and above`}},
+{id:'sr',s:'Rank too low for seriousness',n:'IO’s rank is too low for the seriousness',get d(){return`Grave offence: at least ${RS('rg','Lowest rank for a grave offence')} Any other case brought up by Insight 1: at least ${RS('rs','Lowest rank for other serious cases')}`},f:x=>{const g=R1[0].f(x),n=g?st.rg:st.rs;return i1(x)&&rk(x)<n&&`IO is ${x.io}. ${g?'This is a grave offence':'Insight 1 brought up this case'}, so the IO should be at least ${RK[n]}`}},
+{id:'ld',s:'IO overloaded',n:'IO is overloaded',d:'Cases pending investigation with the same IO, this one included. Counted only for cases brought up by Insight 1. At or above',f:x=>i1(x)&&LD[x.ps+x.io]>=st.ld&&`${LD[x.ps+x.io]} cases are pending investigation with this ${x.io}, including this one`}];
+const INS=[{n:'Seriousness',i:'Each rule reads the fields of the FIR and answers Yes or No.',r:R1,o:'Grave offences come first, then the FIRs with more Yes answers.',e:'Repeat offenders are also part of seriousness. That check needs earlier FIRs, so it is in Insight 3, Earlier signals.'},
+{n:'System response',i:'Each check uses only what the FIR itself shows. A Yes is a point to ask about in the teleconference.',r:R2,o:'FIRs with more Yes answers come first.',e:'The gap shows that there was a delay. Whether the complainant came late or the station registered late is a question for the SHO.'},
+{n:'Earlier signals',i:'The persons named in each FIR are looked for in the earlier FIRs of all stations of the district.',r:R3,o:'FIRs with more Yes answers come first.',e:'The challenge here is entity resolution: deciding whether two names in two FIRs are the same person. Spellings differ from FIR to FIR, and two persons can share a name. The page compares the name, the father’s or husband’s name, age and village, and calls the result a possible match. The SHO confirms it.'},
+{n:'Pattern',i:'Each FIR is compared with the recent FIRs of all stations, so that a series spread over several stations is seen as one.',r:R4,o:'FIRs with more Yes answers come first.',e:'The SP can bring the stations together, or place all the cases of a series under one officer.',g:()=>`<tr><th class="name" scope="row"><b>What counts as a pattern</b></th><td>At least <select id="pn" aria-label="Number of cases">${opt([2,3,4,5],st.pn,n=>n+' cases')}</select> in <select id="pd" aria-label="Number of days">${opt([7,15,30,60],st.pd,n=>n+' days')}</select> including this one</td></tr>`},
+{n:'Ownership',i:'The IO entered in each FIR is checked against the law, the seriousness of the case and the cases already pending with that IO.',r:R5,o:'FIRs with more Yes answers come first.',e:'The SP can change the IO on the first day, before the investigation has gone far. The competence and impartiality of the IO remain the SP’s own judgement.'}];
+const SEL={ld:['ld',[15,20,25,30,40],n=>n+' cases','Limit of pending cases'],h:['lim',[1,2,5,10],n=>'₹'+n+' lakh','Value limit'],ap:['ya',YR,yl,'Years to look back for the accused'],ts:['yt',YR,yl,'Years to look back for the two sides'],vp:['yv',YR,yl,'Years to look back for the victim']};
+let st={d:0,v:'ps',pg:'dsr',open:{},ins:0,lim:5,ya:1,yt:3,yv:1,pn:3,pd:30,rg:3,rs:2,ld:30};
+// Grave type as marked in CCTNS at registration
+const gr=x=>x.k=='mur'?'Grave':'Non Grave',ng=r=>r.filter(x=>gr(x)=='Grave').length;
+const psn=p=>/PS$/.test(p)?p:p+' PS',cr=x=>`${x.ps} ${x.no}/26`;
+const uniq=a=>[...new Set(a)],save=()=>{try{localStorage.dsrToday=st.v}catch{}};
+function groups(f){if(st.v=='head')return K.filter(k=>f.some(x=>x.k==k)).map(k=>({n:S[k][1],p:'',r:f.filter(x=>x.k==k)}));
+ const o=[],by=(i,n)=>f.filter(x=>of(x.ps)[i]==n);
+ for(const s of SD){o.push({l:1,n:s+' subdivision',r:by(2,s)});for(const c of uniq(U.filter(u=>u[2]==s).map(u=>u[1]))){o.push({l:2,n:c+' circle',r:by(1,c)});for(const u of U.filter(u=>u[1]==c))o.push({l:3,n:psn(u[0]),r:by(0,u[0])})}}return o}
+const EN=[['Seriousness','Which FIRs matter more than others?','Grave offence, brutality, vulnerable victim, likely agitation, high value of property, accused unknown in a bodily crime',1],
+['System response','Did the system behave as expected?','Gap between occurrence and registration, section that does not fit the facts, grave offence marked Non Grave'],
+['Earlier signals','Should we have seen this coming?','Accused with earlier FIRs or a history sheet, the same two sides before, victim with a past'],
+['Pattern','Is something starting to repeat?','Same method, same place or stretch, same time of day, across station limits'],
+['Ownership','Is the case in the right hands?','IO’s rank below what the law requires, IO’s rank too low for the seriousness, IO overloaded']];
+const opt=(a,v,f)=>a.map(n=>`<option value="${n}"${n==v?' selected':''}>${f(n)}</option>`).join('');
+function rules(){const N=INS[st.ins];$('ih').textContent=`Insight ${st.ins+1}: ${N.n}`;$('ii').textContent=N.i;$('ie').textContent=N.e;$('ru').innerHTML=(N.g?N.g():'')+N.r.map(r=>{const s=SEL[r.id];return`<tr><th class="name" scope="row"><b>${r.n}</b></th><td>${r.d}${s?` <select id="${s[0]}" aria-label="${s[3]}">${opt(s[1],st[s[0]],s[2])}</select>`:''}</td></tr>`}).join('');
+ $('en').innerHTML=EN.map((e,i)=>`<li><span class="no">${i+1}</span><b>${e[0]}</b><span><em>${e[1]}</em>${e[2]}</span>${INS[i]?`<button class="stt ib" data-i="${i}" id="ib${i}" aria-pressed="${st.ins==i}">${st.ins==i?'Shown below':'Open'}</button>`:'<span class="stt">Rules to be made</span>'}</li>`).join('')}
+function grid(){const N=INS[st.ins],RU=N.r,a=D[st.d].f.map(x=>{const h=RU.map(r=>r.f(x)||'');return{x,h,t:h.filter(Boolean).length}}).sort((a,b)=>(st.ins?0:!!b.h[0]-!!a.h[0])||b.t-a.t||K.indexOf(a.x.k)-K.indexOf(b.x.k)),up=a.filter(o=>o.t),lo=a.filter(o=>!o.t),nc=RU.length+2,mk=up.filter(o=>gr(o.x)!='Grave').length;
+ const row=(o,low)=>{const id=o.x.ps+o.x.no,op=st.open[id];return`<tr class="${low?'low':''}"><th class="name" scope="row"><button class="op" data-o="${esc(id)}" aria-expanded="${!!op}"><b>${esc(cr(o.x))}</b></button></th><td class="${low||gr(o.x)=='Grave'?'':'ng'}">${gr(o.x)}</td>${o.h.map((e,i)=>`<td>${e?`<span class="pt" title="${esc(txt(e))}">${RU[i].l?RU[i].l(o.x):'Yes'}</span>`:'<span class="low">No</span>'}</td>`).join('')}</tr>${op?`<tr class="ex"><td colspan="${nc}"><p><strong>${esc(S[o.x.k][1])}.</strong> ${esc(o.x.sec)}</p><p class="small">Occurred ${esc(o.x.occ)}. Registered ${esc(o.x.rep)}.</p><p class="f">${esc(o.x.f)}</p>${!st.ins&&/unknown/i.test(o.x.acc)&&!BODY.includes(o.x.k)?'<p>The accused is unknown, which is usual in a property or accident case, so that rule stays No.</p>':''}${o.t?`<ul>${o.h.map((e,i)=>e?`<li><strong>${RU[i].n}: Yes.</strong> ${Array.isArray(e)?`<ul>${e.map(s=>`<li>${esc(s)}.</li>`).join('')}</ul>`:esc(e)+'.'}</li>`:'').join('')}</ul>`:'<p>The answer is No on every rule.</p>'}${st.ins==2?miss(o.x).map(s=>`<p>${esc(s)}</p>`).join(''):''}</td></tr>`:''}`};
+ $('gr').innerHTML=`<h2 style="border:0;padding-top:0">${up.length} of ${a.length} FIRs have at least one Yes.${st.ins?'':` CCTNS marks ${mk} of them Non Grave.`}</h2><p class="small" style="margin-bottom:12px">Select a case to see its facts and the reason for each Yes. ${N.o}</p><div class="scroll"><table><thead><tr><th class="name">PS and crime number</th><th>Marked in CCTNS</th>${RU.map(r=>`<th>${r.s}</th>`).join('')}</tr></thead><tbody>${up.map(o=>row(o)).join('')}<tr class="cut"><td colspan="${nc}">${lo.length} FIRs with No on every rule</td></tr>${lo.map(o=>row(o,1)).join('')}</tbody></table></div>`}
+// Insightful DSR. The answers of the rules (a, by rule id) become short reasons (WHY) and suggestions (DO)
+const ppls=(t,a)=>a.length?`<div><h4>${t}</h4>${a.map(s=>{const m=/^(?:\d+\) )?(.+?)((?: [swd]\/o .*|, .*)?)$/.exec(s);return`<p><b>${esc(m[1])}</b>${m[2]?`<span>${esc(m[2].replace(/^,? /,''))}</span>`:''}</p>`}).join('')}</div>`:'';
+const flds=x=>`<div class="who">${x.comp==x.vict?ppls('Complainant and victim',who(x.comp)):ppls('Complainant',who(x.comp))+ppls(/missing/i.test(x.sec)?'Missing person':x.k=='inq'?'Deceased':'Victim',x.vict?who(x.vict,1):[])}${x.acc?ppls('Accused'+(x.num?` (${x.num})`:', number not known'),who(x.acc)):''}</div><dl class="when">${[['Occurred',at(x.occ)],['Registered',at(x.rep)],['Place',x.place],['Property',x.prop],['IO',io(x)]].filter(r=>r[1]).map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>`;
+// Particulars of the persons and the IOs. All invented; mobile numbers are masked
+const PP=Object.fromEntries(`Mandapati Sivayya|s/o Ramayya|51|farmer|Nallarevu
+Mandapati Lingayya|s/o Ramayya|46|farmer|Nallarevu
+Gorripati Obulesu|s/o Venkanna|52|farmer|Nallarevu
+Gorripati Narsappa|s/o Venkanna|47|farmer|Nallarevu
+Gorripati Tirupal|s/o Obulesu|24|farmer|Nallarevu
+Vempalli Ramudu|s/o Kondappa|36|tea stall owner|Tangedumitta
+Vempalli Kistappa|s/o Kondappa|31|mason|Tangedumitta
+Dasarolla Yellesh|s/o Sayilu|34|no fixed work|Maredugattu
+Pasupula Ankamma|w/o Yohan|38|tailor|Mogalirevu
+Pasupula Sirivalli|d/o Yohan|15|student, 10th class|Mogalirevu
+Nakkala Pullayya|s/o Mutyalu|39|farm labourer, Scheduled Caste|Chintalagattu
+Bommareddi Tatayya|s/o Sambayya|55|farmer|Chintalagattu
+Adusumalli Prabhakaram|s/o Seshagiri|49|teacher|Teachers’ Colony, Vennelagiri Rural
+Kotipalli Varalamma|w/o Butchayya|68|housewife|Temple street, Town I
+Sunkari Devadas|s/o Mariyadas|33|vegetable vendor|Town II
+Tummala Haritha|d/o Bhanumurthy|27|private employee|Town II
+Rayavaram Sunanda|w/o Giridhar|31|housewife|Weavers’ Colony, Town II
+Rayavaram Giridhar|s/o Kotayya|35|weaver|Weavers’ Colony, Town II
+Rayavaram Kotayya|s/o Pedda Mallayya|62|weaver|Weavers’ Colony, Town II
+Rayavaram Bulemma|w/o Kotayya|57|housewife|Weavers’ Colony, Town II
+Chekuri Bhimudu|s/o Appanna|34|farm labourer|Nallarevu
+Penumatsa Ganganna|s/o Suryam|38|driver|Nallarevu
+Uppara Chennappa|s/o Timmappa|41|mason|Maredugattu
+Madaka Eeranna|s/o Basappa|44|farmer|Maredugattu
+Madaka Sudhir|s/o Eeranna|21|farmer|Maredugattu
+Gudise Yakobu|s/o Daveedu|29|electrician|Pulivanka
+Gudise Daveedu|s/o Isaaku|56|auto driver|Pulivanka
+Gudise Prasanth|s/o Daveedu|22|student|Pulivanka
+Gudise Yesupadam|s/o Isaaku|50|farm labourer|Pulivanka
+Jonnala Subbayya|s/o Pullanna|47|milk vendor|Vennelagiri Rural
+Pitta Nagesh|s/o Bikshayya|26|auto driver|Vennelagiri Rural
+Kandula Eswaramma|w/o Chinnayya|52|farm labourer|Chintalagattu
+Vadde Kiran|s/o Narsimlu|23|mechanic|Chintalagattu
+Arika Sudhakaram|s/o Gangaraju|40|painter|Town I
+Thota Ramanjulu|s/o Hanumayya|32|goods auto driver|Mogalirevu
+Ganta Vinodini|d/o Sanyasayya|28|nurse|Tangedumitta
+Ganta Sanyasayya|s/o Appalaswamy|61|retired mill worker|Tangedumitta
+Boya Mallesh|s/o Ellanna|39|farmer|Rellugadda
+Boya Hanumappa|s/o Ellanna|44|farmer|Rellugadda
+Palagani Suri|s/o Dalayya|37|loading worker|Town I
+Gurram Yesudas|s/o Prakasam|42|carpenter|Town II
+Neelam Pothuraju|s/o Achayya|45|trader|Vennelagiri Rural
+Sadhu Veeranna|s/o Rosanna|50|farmer|Rellugadda
+Mekala Pedanna|s/o Guravanna|41|shepherd|Tangedumitta
+Koppula Janardhanam|s/o Lakshmayya|53|rice mill clerk|Mill road, Rellugadda
+Isukapalli Tejaswi|d/o Mohana Rao|25|lab technician|Town I
+Matta Sarayya|s/o Komarayya|48|farmer|Chintalagattu
+Jampana Vasudevam|s/o Sitaram|45|commission agent|Town II
+Dhulipudi Lavanya|w/o Maruthi|29|housewife|Weavers’ Colony, Town II
+Dhulipudi Maruthi|s/o Kotesu|33|weaver|Weavers’ Colony, Town II
+Golla Bikshapathi|s/o Odelu|36|auto driver|Town II
+Yerra Dasu|s/o Musalayya|34|auto driver|Town II
+Kummari Ellappa|s/o Mallappa|38|farmer|Pulivanka
+Kummari Sayanna|s/o Rajappa|42|farmer|Pulivanka
+Kummari Pochayya|s/o Rajappa|36|farmer|Pulivanka
+Talari Swaroopa|w/o Bhaskar|34|shop assistant|Vennelagiri Rural
+Bezawada Chaitanyam|s/o Anandam|30|private employee|Town I
+Kasula Nookaraju|s/o Simhachalam|28|welder|Mogalirevu
+Bestha Parvathalu|s/o Somanna|31|fisherman|Rellugadda
+Bestha Kavitha|d/o Somanna|24|tailoring trainee|Rellugadda
+Vaddi Chandrayya|s/o Savarayya|26|farmer|Maredugattu
+Vaddi Savarayya|s/o Pentayya|50|farmer|Maredugattu
+Kamsali Baburao|s/o Brahmayya|43|goldsmith|Town I
+Irla Kondayya|s/o Papayya|47|farmer|Nallarevu
+Medara Chittibabu|s/o Ramulayya|39|basket maker|Ippalavanka`.split('\n').map((l,i)=>{const[n,r,a,o,v]=l.split('|');return[n,`${n} ${r}, ${a} yrs, ${o}, R/o ${v}, Cell 9XXXXXXX${String(17+i*7%80).padStart(2,'0')}`]})),IN={[NR+'Inspector']:'P. Umamaheswar',[NR+'HC']:'B. Yadagiri',[NR+'SI']:'D. Chakrapani',[TM+'SI']:'G. Vidyadhar',[TM+'HC']:'M. Potharaju',[MR+'SI']:'T. Srihari',[CG+'SI']:'N. Lokanath',[CG+'HC']:'S. Kotilingam',[VR+'SI']:'A. Dayakar',[VR+'HC']:'J. Mallikharjun',[T1+'SI']:'R. Phanindra',[T1+'HC']:'V. Tirupalu',[T2+'SI']:'K. Somasekhar',[T2+'HC']:'P. Eliya',[T2+'Inspector']:'L. Raghuram',[IV+'SI']:'C. Bhargav',[WP+'SI']:'Y. Manjula',[MG+'HC']:'K. Sattenna',[MG+'SI']:'H. Purushotham',[PV+'SI']:'E. Jagannadham',[PV+'HC']:'U. Gopanna',[RG+'SI']:'M. Trinadh',[RG+'HC']:'I. Sambasivudu'};
+const full=s=>s.replace(/^(.*?)( and \d+ others)$/,(m,n,o)=>(PP[n]||n)+o),who=(s,nc)=>{const L=(s||'').split(', ').every(n=>PP[n])?s.split(', '):[s];return L.map((n,i)=>(L.length>1?i+1+') ':'')+(PP[n]||full(n))).map(t=>nc?t.replace(/, Cell 9X+\d+/,''):t)},io=x=>`${IN[x.ps+x.io]}, ${x.io}`;
+const at=s=>s.replace(/^(\d+) Dec(, )?/,(m,d,c)=>d.padStart(2,'0')+'.12.2026'+(c?' ':'')).replace(/ (between .*|\d\d:\d\d)$/,(m,t)=>/^b/.test(t)?` ${t} hours`:` at ${t} hours`);
+const para=x=>{const so=/^SI,/.test(x.comp),c=PP[x.comp]||x.comp;return(so?`On ${at(x.rep)} the ${x.comp} filed a report. `:`On ${at(x.rep)} the complainant ${c} came to the PS and gave a report. `)+x.f+(x.occ?` Date and time of occurrence: ${at(x.occ)}. Place: ${x.place}.`:'')+(x.acc?` Accused: ${who(x.acc).join('; ')}.`:'')+(x.prop?` Property: ${x.prop}.`:'')+' A case was registered and taken up for investigation.'};
+const nth=n=>['','First','Second','Third','Fourth','Fifth','Sixth','Seventh','Eighth'][n]||n+'th',an=k=>(/^[AEIOHS]/.test(k)&&k!='SDPO'?'an ':'a ')+k,num=s=>+/(\d+) cases/.exec(s)[1],days=s=>/in (\d+) days/.exec(s)[1],stns=s=>+/at (\d+) station/.exec(s)[1],nF=n=>n+(n>1?' earlier FIRs':' earlier FIR'),hs=a=>(a.ap||[]).some(s=>/history sheet/.test(s)),wpn=e=>{const w=[...e.matchAll(/“(.*?)”/g)].map(m=>m[1].toLowerCase());return w.filter(s=>s!='stabbed')[0]||w[0]};
+const WHY=[
+(x,a)=>a.g&&(x.k=='mur'?'Murder'+(a.w?' with a '+wpn(a.w):''):(/deaths/.test(a.g)?(/“(\w+)/.exec(a.g)[1]+' persons died'):'This is a grave offence')+(a.gm?', but CCTNS marks it Non Grave':'')),
+(x,a)=>a.p&&(/SC\/ST/.test(x.sec)?'SC/ST Act case, which can lead to agitation':'Likely to lead to agitation'),
+(x,a)=>a.w&&x.k!='mur'&&'A dangerous weapon was used: '+wpn(a.w),
+(x,a)=>a.v&&!vic(x)[2]&&x.k!='cru'&&a.v.replace('Victim is',x.k=='mis'?'The missing person is':'The victim is'),
+(x,a)=>a.u&&'The accused is unknown',
+(x,a)=>a.h&&a.h.replace(/$/,' was taken'),
+(x,a)=>a.sm&&`${nth(num(a.sm[0]))} case by the same method in ${days(a.sm[0])} days, ${stns(a.sm[0])>1?'across '+stns(a.sm[0])+' stations':'all at this station'}: ${a.sm[0].split(':')[0].toLowerCase()}`,
+(x,a)=>a.sp&&`${nth(num(a.sp[0]))} ${S[x.k][1].toLowerCase().replace('fatal road','fatal')} at ${x.place} in ${days(a.sp[0])} days`,
+(x,a)=>a.ts&&`The same two sides appear in ${nF(a.ts.length)}`,
+(x,a)=>{if(!a.ap||a.ts&&!hs(a))return;const n=a.ap[0].split(':')[0],k=a.ap.filter(s=>!/history sheet/.test(s)).length;return`The accused, ${n}, appears in ${[hs(a)?'a history sheet':'',k?nF(k):''].filter(Boolean).join(' and ')}`},
+(x,a)=>a.vp&&!a.ts&&`The victim, ${a.vp[0].split(':')[0]}, appears in ${nF(a.vp.length)}`,
+(x,a)=>a.sf&&'Registered as '+a.sf.replace(/^Section applied is /,'').replace(/: “.*/,'').replace(', while',', but'),
+(x,a)=>a.dl&&`Registered ${span(gap(x.occ,x.rep))} after the occurrence`,
+(x,a)=>a.lw?`The IO is ${an(x.io)}. The law requires a DSP or above`.replace('a DSP or above',a.lw.includes('DSP')?'DSP and above':'Inspector and above'):a.sr&&`The IO is ${an(x.io)}. ${a.g?'A grave offence':'This case'} needs at least ${an(RK[a.g?st.rg:st.rs])}`,
+(x,a)=>a.ld&&`The IO has ${LD[x.ps+x.io]} cases pending`];
+const DO=[
+(x,a)=>a.gm&&'Mark the case Grave in CCTNS',
+(x,a)=>a.lw?`Change the IO to ${a.lw.includes('DSP')?'a DSP':'an Inspector'}`:a.sr&&`Change the IO to ${an(RK[a.g?st.rg:st.rs])}`,
+(x,a)=>a.g&&!a.gm&&'SDPO to supervise the investigation',
+(x,a)=>a.u&&(x.k=='kid'?'Form a team to trace the victim and identify the accused':'Form a team to identify the accused'),
+(x,a)=>a.sm&&`Place all ${num(a.sm[0])} cases under one officer`,
+(x,a)=>a.sm&&'Alert all stations to this method',
+(x,a)=>a.sp&&(x.k=='fat'?'Inspect the spot jointly with the road authority':'Increase beats at this place'),
+(x,a)=>a.sf&&(/theft/.test(a.sf)?'Ask the SHO to examine the robbery section, 309 BNS':/simple hurt/.test(a.sf)?'Ask the SHO to examine Section 118 BNS':'Ask the SHO to examine the DP Act'),
+(x,a)=>a.p&&'SDPO to visit the village',
+(x,a)=>a.ts&&(x.k=='cru'?`Ask what action was taken in the ${nF(a.ts.length)}`:'Consider binding over both sides under Section 126 BNSS'),
+(x,a)=>hs(a)?'Ask when the history sheeter was last checked':a.ap&&!a.ts&&'Ask for the status of the earlier cases against the accused',
+(x,a)=>a.dl&&'Ask the SHO the reason for the delay',
+(x,a)=>a.ld&&!a.sm&&'Give the case to an IO with fewer pending cases'];
+const plain=s=>{const t=document.createElement('template');t.innerHTML=s;t.content.querySelectorAll('select').forEach(e=>e.replaceWith((e.querySelector('[selected]')||e.options[0]).textContent+'.'));return t.content.textContent.replace(/\s+/g,' ').trim()};
+const ruleTx=(N,q)=>{const s=SEL[q.id];return plain(q.d+(s?' '+s[2](st[s[0]])+'.':''))+(N.g?` A pattern is at least ${st.pn} cases in ${st.pd} days.`:'')};
+function insight(){const f=D[st.d].f,A=f.map(x=>({x,G:INS.map(N=>N.r.map(q=>({q,e:q.f(x)})).filter(o=>o.e))})).map(o=>({...o,t:o.G.filter(g=>g.length).length})),tr=o=>!!R1[0].f(o.x),A1=A.filter(o=>o.t).sort((a,b)=>tr(b)-tr(a)||b.t-a.t||K.indexOf(a.x.k)-K.indexOf(b.x.k)),A0=A.filter(o=>!o.t),nR=INS.reduce((n,N)=>n+N.r.length,0);
+ $('tag').textContent='The same DSR, made richer using CCTNS data that already exists: the FIRs of the day, earlier FIRs, history sheets and the cases pending with each IO.';const ngv=A1.filter(o=>gr(o.x)!='Grave').length;
+ $('ins1').innerHTML=`<h2>${A1.length} of ${f.length} cases require attention</h2><p>${ngv==A1.length?'All':ngv} of these ${ngv==A1.length?'':A1.length+' '}are marked Non Grave in CCTNS.</p><dl>${['Serious cases','Delay, wrong section or wrong grave type','Persons with earlier FIRs or a history sheet','Part of a pattern','IO of low rank or overloaded'].map((t,k)=>{const L=A1.map((o,i)=>[o,i]).filter(([o])=>o.G[k].length);return L.length?`<dt><b>${L.length}</b>${t}</dt><dd>${L.map(([o,i])=>`<button class="lk" data-j="${i}">${esc(cr(o.x))}</button>`).join('')}</dd>`:''}).join('')}</dl><p class="small">A case can come under more than one reason. Select a case to go to it.</p>`;
+ const li=(F,x,a)=>'<ul>'+F.map(w=>w(x,a)).filter(Boolean).map(s=>`<li>${esc(s)}.</li>`).join('')+'</ul>';
+ $('ins2').innerHTML=A1.map((o,i)=>{const x=o.x,n=o.G.flat().length,a=Object.fromEntries(o.G.flat().map(({q,e})=>[q.id,e]));return`<article class="i" id="j${i}" tabindex="-1"><header><h2>${esc(cr(x))}</h2><p>${esc(S[x.k][1])}</p><p class="gt">Marked ${gr(x)}</p></header><div class="two"><div><h3>Why it needs attention</h3>${li(WHY,x,a)}</div><div class="sug"><h3>Suggestion</h3>${li(DO,x,a)}</div></div><div class="case"><h3>Case details</h3><p class="f">${esc(x.f)}</p><p class="u">${/missing/i.test(x.sec)?'':'U/s '}${esc(x.sec)}</p>${flds(x)}</div><div class="more"><details class="how"><summary>How this was calculated</summary><div class="scroll"><table><thead><tr><th>Rule</th><th>What the rule checks</th><th>What it found in this FIR</th></tr></thead><tbody>${o.G.map((g,k)=>g.map(({q,e})=>`<tr><th scope="row">${q.n}<br><button class="lk" data-k="${k}">Open Insight ${k+1}</button></th><td>${esc(ruleTx(INS[k],q))}</td><td>${[].concat(e).map(s=>esc(s)+'.').join('<br>')}</td></tr>`).join('')).join('')}</tbody></table></div><p class="small" style="margin-top:8px">${nR} rules were run on this FIR. ${n} answered Yes and ${nR-n} answered No.</p></details></div></article>`}).join('')+`<p class="rest">The other ${A0.length} FIRs of the day have no point for attention. <button class="lk" id="tod">See them in the DSR</button></p><p class="small">The suggestions come from the rules. The SP decides.</p>`}
+const mv=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+$('ins1').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b){const t=$('j'+b.dataset.j);t.focus({preventScroll:true});t.scrollIntoView({behavior:mv()})}});
+$('ins2').addEventListener('click',e=>{if(e.target.id=='tod'){location.hash='dsr';page();scrollTo(0,0);return}const b=e.target.closest('[data-k]');if(!b)return;st.ins=+b.dataset.k;st.open={};location.hash='insight-engine';page();$('ih').focus({preventScroll:true});$('ih').scrollIntoView()});
+function draw(){const H=st.pg=='hood',J=st.pg=='ins',T=!H&&!J;for(const[i,b]of[['dsr1',T],['ls',T],['ins1',J],['ins2',J],['hood1',H],['hood2',H]])$(i).hidden=!b;$('p-dsr').setAttribute('aria-pressed',T);$('p-ins').setAttribute('aria-pressed',J);$('p-hood').setAttribute('aria-pressed',H);$('ttl').textContent=H?'How it works: the insight engine':J?'Insightful DSR':'Daily Situation Report';$('tag').textContent=H?'Every FIR in the DSR is read for five insights.':'How it looks right now.';if(H){rules();grid()}if(J)insight();const d=D[st.d],f=[...d.f].sort((a,b)=>K.indexOf(a.k)-K.indexOf(b.k)),G=groups(f),sec=st.v=='head',C=sec?[]:CL,cnt=(r,c)=>r.filter(x=>S[x.k][2]==c).length,td=n=>`<td class="${n?'':'z'}">${n}</td>`;
+ $('d0').setAttribute('aria-pressed',st.d==0);$('d1').setAttribute('aria-pressed',st.d==1);$('per').textContent=`${f.length} FIRs (${ng(f)} grave, ${f.length-ng(f)} non grave) registered on ${d.per}.`;
+ $('vs').innerHTML=V.map(([k,n])=>`<button id="v-${k}" data-v="${k}" aria-pressed="${st.v==k}">${n}</button>`).join('');
+ $('ab').className='scroll'+(sec?' sectab':'');
+ $('ab').innerHTML=sec?`<table><thead><tr><th class="name">Crime head</th><th>Grave</th><th>Non grave</th><th>Total</th></tr></thead><tbody>${G.map(g=>`<tr><th class="name" scope="row">${esc(g.n)}</th>${td(ng(g.r))}${td(g.r.length-ng(g.r))}<td class="tot">${g.r.length}</td></tr>`).join('')}</tbody><tfoot><tr><th class="name">District total</th><td>${ng(f)}</td><td>${f.length-ng(f)}</td><td>${f.length}</td></tr></tfoot></table>`:'';
+ const day=+d.per.match(/\d+/)[0],bySD=SD.map(s=>({s,r:U.filter(u=>u[2]==s).flatMap(u=>f.filter(x=>x.ps==u[0]).sort((a,b)=>a.no-b.no))}));
+ $('ls').hidden=sec||!T;$('ls').innerHTML=sec?'':`<div class="doc"><h2>Daily Situation Report of Vennelagiri district on ${day+1}.12.2026</h2><table class="cnt"><thead><tr><th>Name of the Sub Division</th><th>No. of cases registered</th></tr></thead><tbody>${bySD.map(o=>`<tr><td>${o.s}</td><td>${o.r.length}</td></tr>`).join('')}<tr><th>Total</th><th>${f.length}</th></tr></tbody></table>${bySD.map(o=>`<h3>${o.s} Sub Division</h3><div class="scroll" tabindex="0" role="region" aria-label="${o.s} Sub Division"><table class="big"><thead><tr>${['Sl. No.','Head of offence','Name of the PS and circle','Cr. No. and section of law','Date, time and place of occurrence','Date and time of report, IO','Brief facts','Name of the complainant / victim','Name of the accused / suspect'].map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${o.r.map((x,i)=>{const ls=a=>a.map(esc).join('<br>');return`<tr><td>${i+1}</td><td>${esc(S[x.k][1])}<br><b>${gr(x)}</b></td><td>${esc(psn(x.ps))}<br>${esc(of(x.ps)[1])} circle</td><td>Cr. No. ${x.no}/2026<br>${/missing/i.test(x.sec)?'':'U/s '}${esc(x.sec)}</td><td>${esc(at(x.occ))}<br>${esc(x.place)}</td><td>${esc(at(x.rep))}<br><b>IO: ${esc(io(x))}</b></td><td>${esc(para(x))}</td><td>${ls(who(x.comp))}${x.vict&&x.vict!=x.comp?`<br>${/missing/i.test(x.sec)?'Missing person':x.k=='inq'?'Deceased':'Victim'}: ${ls(who(x.vict,1))}`:''}</td><td>${x.acc?ls(who(x.acc)):''}</td></tr>`}).join('')}</tbody></table></div>`).join('')}</div>`}
+$('vs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;st.v=b.dataset.v;save();draw();$('v-'+st.v).focus()});
+for(const i of[0,1])$('d'+i).onclick=()=>{st.d=i;draw()};
+try{const v=localStorage.dsrToday;if(V.some(x=>x[0]==v))st.v=v}catch{}
+const keep=()=>{try{localStorage.dsrLimits2=JSON.stringify({lim:st.lim,ya:st.ya,yt:st.yt,yv:st.yv,pn:st.pn,pd:st.pd,rg:st.rg,rs:st.rs,ld:st.ld})}catch{}};
+$('hood2').addEventListener('change',e=>{if(['lim','ya','yt','yv','pn','pd','rg','rs','ld'].includes(e.target.id)){st[e.target.id]=+e.target.value;keep();grid()}});
+$('gr').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const k=b.dataset.o;st.open[k]=!st.open[k];grid();[...document.querySelectorAll('[data-o]')].find(x=>x.dataset.o==k).focus({preventScroll:true})});
+const page=()=>{st.pg=location.hash=='#insight-engine'?'hood':location.hash=='#insightful-dsr'?'ins':'dsr';draw()};$('p-dsr').onclick=()=>{location.hash='dsr';page()};$('p-ins').onclick=()=>{location.hash='insightful-dsr';page()};$('p-hood').onclick=()=>{location.hash='insight-engine';page()};addEventListener('hashchange',page);
+try{Object.assign(st,JSON.parse(localStorage.dsrLimits2||'{}'))}catch{}
+$('en').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;st.ins=+b.dataset.i;st.open={};rules();grid();$('ih').focus({preventScroll:true});$('ih').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+const start=d=>{if(d?.pg)st={...st,...d};page()};window.claude?.hot?.snapshot?.(()=>st);window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}</script></body></html>
