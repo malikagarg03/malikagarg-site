@@ -1,6 +1,18 @@
 [
  {
   "date": "2027-01-02",
+  "what": "New",
+  "title": "T-067 Review pending cases by the reason they are pending",
+  "url": "/atlas/t-067.html"
+ },
+ {
+  "date": "2027-01-02",
+  "what": "New",
+  "title": "SI-19 Holding a crime review or crime meeting",
+  "url": "/atlas/si-19.html"
+ },
+ {
+  "date": "2027-01-02",
   "what": "Updated",
   "title": "SI-07 Scene of crime",
   "url": "/atlas/si-07.html"
@@ -22,17 +34,5 @@
   "what": "New",
   "title": "T-073 Trace all vehicles of the suspect and associates",
   "url": "/atlas/t-073.html"
- },
- {
-  "date": "2026-12-26",
-  "what": "New",
-  "title": "T-072 Identify the vehicle for every key found in a search",
-  "url": "/atlas/t-072.html"
- },
- {
-  "date": "2026-12-26",
-  "what": "New",
-  "title": "T-071 Trace the vehicles that passed near the scene",
-  "url": "/atlas/t-071.html"
  }
 ]
