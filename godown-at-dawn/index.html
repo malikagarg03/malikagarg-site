@@ -160,7 +160,7 @@ const note=x=>S.log.push([S.t,x]);
 const here=k=>S[k]===true;                       // 'panch' or 'fsl' have arrived
 const mix=(a,id)=>{const r=x=>(S.ord??={})[id(x)]??=Math.random();return a.sort((x,y)=>r(x)-r(y))}; // options in random order, fixed for one play
 const named=()=>{S.named??=S.t};                // first time the player has Suresh's name
-const seize=(k,x)=>{S.sz[k]={v:!!S.video,p:here('panch'),f:here('fsl')};return x+(here('panch')?' The two witnesses sign the list.':' There is no independent witness to sign, so your constable does.')};
+const seize=(k,x)=>{S.sz[k]={v:!!S.video,p:here('panch'),f:here('fsl'),called:!!S.fsl};return x+(here('panch')?' The two witnesses sign the list.':' There is no independent witness to sign, so your constable does.')};
 
 const mark=(k,x)=>{(S.mk??={})[k]=1;return x+` You put marker ${Object.keys(S.mk).length} beside it and photograph it where it lies.`};
 // o: object, id, l: label, m: minutes, c: condition for showing it, f: effect, returns what the player sees
@@ -176,10 +176,10 @@ const A=[
 {o:'watch',id:'accuse',l:'"You opened the gate for him. Who are you protecting?"',m:3,f:()=>'His face closes. "I am a poor man, sir. I know nothing."'},
 {o:'watch',id:'bava',l:'"Whom did he call bava?"',m:3,c:()=>S.more,f:()=>{if(S.done.accuse)return'"I do not know, sir." He knew a while ago.';S.wit=2;named();return'"His wife\'s brother, sir. Suresh. He comes about money." He adds, without being asked, that Suresh wears work boots.'}},
 {o:'print',id:'cover',l:'Put a crate over it',m:2,c:()=>!S.gone,f:()=>{S.cover=true;return'An empty vegetable crate, upside down, with a sheet on top. It looks foolish. The print is under it.'}},
-{o:'print',id:'shoot',l:'Photograph it with a scale beside it',m:4,c:()=>!S.gone,f:()=>{S.shot=true;return'A deep heel and a worn outer edge. It points away from the door.'}},
+{o:'print',id:'shoot',l:'Photograph it with a scale beside it',m:4,c:()=>!S.gone,f:()=>{S.shot=S.cast?'late':true;return S.cast?'A deep heel and a worn outer edge, with plaster in the grooves. The print has already been cast.':'A deep heel and a worn outer edge. It points away from the door.'}},
 {o:'print',id:'shoe',l:'Put your own shoe in it to judge the size',m:1,c:()=>!S.gone&&!S.cast,f:()=>{S.gone='shoe';return'About a nine. It is now also your nine.'}},
 {o:'print',id:'cast',l:'Ask the forensic team to cast it',m:5,c:()=>!S.gone&&here('fsl'),f:()=>{S.cast=true;return'They pour, wait and lift. The worn heel comes out clean.'}},
-{o:'body',id:'look',l:'Look, without touching',m:3,f:()=>'A man of about fifty with an injury to the back of the head. One trouser pocket is pulled out. His right hand is stretched towards an empty patch of floor.'},
+{o:'body',id:'look',l:'Look, without touching',m:3,f:()=>'A man of about fifty with an injury to the back of the head. '+(S.inq?'You have already turned him and emptied his pockets, so he no longer lies as you found him.':(S.pocket?'His pockets are empty now, because you emptied them.':'One trouser pocket is pulled out.')+' His right hand is stretched towards an empty patch of floor.')},
 {o:'body',id:'life',l:'Check for signs of life',m:1,c:()=>!S.released&&!S.inq,f:()=>{S.life=S.t;return'No breathing, no pulse at the neck. The skin is cold and the jaw is stiff. You note the time and exactly where you touched him, and step back.'}},
 {o:'body',id:'pocket',l:'Go through the pockets now, to identify him',m:3,c:()=>!S.released&&!S.inq,f:()=>{S.pocket=true;named();return'A wallet with no cash, and a folded loan note signed "Suresh". You are holding it in your fingers.'}},
 {o:'body',id:'inq',l:'Hold the inquest: injuries, clothing and pockets',m:12,c:()=>!S.released&&here('panch'),f:()=>{S.inq=here('fsl')?2:1;named();const k=S.pocket?' The wallet and the loan note go on the list too, but you had already taken them out.':' With gloves on, you empty the pockets in front of the witnesses: a wallet with no cash, and a folded loan note signed "Suresh". Both are listed and sealed.';return(here('fsl')?'The forensic team has already photographed him and lifted the loose fibres. Now you turn him, and record the injuries and clothing. The witnesses see what you see, and sign.':'You turn him to see the injury. The cloth shifts, and two loose hairs drop from his sleeve onto the floor. You record the injuries and clothing. The witnesses sign.')+k}},
@@ -244,12 +244,13 @@ const open=(o,html)=>{
 };
 const act=a=>{
   S.done[a.id==='bag'||a.id==='peer'?a.o+a.id:a.id]=1;
-  const x=a.f();note(a.l.replace(/^"|"$/g,'')+'. '+x);
+  const x=a.f();const l=a.l.replace(/^"|"$/g,'');note(l+(/[.?!]$/.test(l)?' ':'. ')+x);
   const e=tick(a.m);draw();
   if(S.t>=END)return closing(para(x)+e.map(para).join('')+para('<b>07:40. The SP calls. A passenger bus has overturned on the highway, with many people trapped. You are the nearest senior officer. She wants you there now.</b>')+para('You seal the godown and post a guard. The court will look at what you did in these first ninety minutes.'));
   open(a.o,para(x)+e.map(z=>para('<b>'+z+'</b>')).join(''));
 };
 const closing=(html='')=>{
+  S.closing=true;
   $('dt').textContent='Closing the scene';
   const fin=w=>()=>{S.where=w;if(w)note({mag:'Recording sent to the Magistrate the same day, hash noted.',phone:'Recording kept on your phone.',grp:'Recording shared on the station WhatsApp group.'}[w]);last()};
   const rep=(v,x)=>()=>{S.rep=v;note(x);go('court')};
@@ -276,12 +277,12 @@ const judge=()=>{
   add('Scene control and record',f.length?(f.length>2||!S.cordon&&!S.video?0:1):2,f.length?'Gaps: '+f.join('; ')+'.':'Cordoned early, logged, filmed and forwarded.',
     !S.cordon?'Officer, how many people entered that yard before you closed it?':S.where==='grp'?'How many phones was this video on before it reached the court?':!S.video?'You had a phone in your pocket. Why is there no video?':S.where==='phone'?'This video sat on your personal phone for months. Who else had that phone?':S.inside?'Whose boots made the marks beside the body?':'When exactly did you seal the yard?',
     !S.cordon?'You have no log. You say, "Some people, sir."':S.where==='grp'?'You do not know. Nobody does.':!S.video?'You have a notebook entry, and nothing to show.':S.where==='phone'?'You say nobody. You cannot prove it.':S.inside?'Your own constable\'s, on your own order.':'After the crowd had come in. The log says so.');
-  add('Boot print',S.cast&&S.shot?2:S.cast||S.shot?1:0,S.cast&&S.shot?'Photographed with a scale, then cast.':S.cast?'Cast, but not photographed first.':S.shot?'A photograph with scale, but no cast.':{feet:'Trampled by the crowd.',rain:'Washed away by the rain.',shoe:'You stood in it.'}[S.gone]||'Seen, but never recorded.',
-    S.shot?'You have a photograph. Where is the cast?':S.cast?'Where is the photograph of this print before plaster went into it?':'Your notes mention a boot print. Where is it?',S.shot?'There is none.':S.cast?'There is none.':'It is gone. You remember it well, which is not evidence.');
-  const item=(k,n,own,q0,a0)=>{const z=S.sz[k],g=[...own];if(z){if(!z.v)g.push('seizure not filmed');if(!z.p)g.push('no independent witnesses');if(!z.f)g.push('taken before the forensic team saw it in place');if(!S.mk?.[k])g.push('lifted before it was marked and photographed')}
-    add(n,!z?0:g.length>2?0:g.length?1:2,!z?'Not seized in the first hours. Its condition after that cannot be proved.':g.length?'Problems: '+g.join('; ')+'.':'Marked, photographed, filmed, witnessed, examined in place and sealed.',
-    !z?`We have all heard about ${n.toLowerCase()}. What did you seize?`:own.length?q0:!z.v?`Where is the video of you seizing ${n.toLowerCase()}?`:!z.p?`Who, apart from your own staff, saw you seize ${n.toLowerCase()}?`:!z.f?`Did any expert see ${n.toLowerCase()} before you moved it?`:`Where is the photograph of ${n.toLowerCase()} in place, before you lifted it?`,
-    !z?'Nothing that morning. It was done two days later, and you cannot show that nobody had touched anything.':own.length?a0:!z.v?'There is no video.':!z.p?'Nobody.':!z.f?'No. They were still on the road.':'There is none. You sealed it first.')};
+  add('Boot print',S.cast&&S.shot===true?2:S.cast||S.shot?1:0,S.cast&&S.shot===true?'Photographed with a scale, then cast.':S.cast?(S.shot?'Photographed only after it was cast.':'Cast, but never photographed.'):S.shot?'A photograph with scale, but no cast.':{feet:'Trampled by the crowd.',rain:'Washed away by the rain.',shoe:'You stood in it.'}[S.gone]||'Seen, but never recorded.',
+    S.shot&&!S.cast?'You have a photograph. Where is the cast?':S.cast?'Where is the photograph of this print before plaster went into it?':'Your notes mention a boot print. Where is it?',S.shot?'There is none.':S.cast?'There is none.':'It is gone. You remember it well, which is not evidence.');
+  const item=(k,n,own,q0,a0)=>{const T=k==='tea',it=T?'them':'it',z=S.sz[k],g=[...own];if(z){if(!z.v)g.push('seizure not filmed');if(!z.p)g.push('no independent witnesses');if(!z.f)g.push(`taken before the forensic team saw ${it} in place`);if(!S.mk?.[k])g.push(`lifted before ${T?'they were':'it was'} marked and photographed`)}
+    add(n,!z?0:g.length>2?0:g.length?1:2,!z?`Not seized in the first hours. ${T?'Their':'Its'} condition after that cannot be proved.`:g.length?'Problems: '+g.join('; ')+'.':'Marked, photographed, filmed, witnessed, examined in place and sealed.',
+    !z?`We have all heard about ${n.toLowerCase()}. What did you seize?`:own.length?q0:!z.v?`Where is the video of you seizing ${n.toLowerCase()}?`:!z.p?`Who, apart from your own staff, saw you seize ${n.toLowerCase()}?`:!z.f?`Did any expert see ${n.toLowerCase()} before you moved ${it}?`:`Where is the photograph of ${n.toLowerCase()} in place, before you lifted ${it}?`,
+    !z?'Nothing that morning. It was done two days later, and you cannot show that nobody had touched anything.':own.length?a0:!z.v?'There is no video.':!z.p?'Nobody.':!z.f?(z.called?'No. They were still on the road.':'No. You had not called them by then.'):`There is none. You sealed ${it} first.`)};
   item('rod','The iron rod',S.lifted?['you handled it bare-handed']:[], 'Whose palm print is on the grip of this rod?','Yours.');
   const ph=[];if(S.staged)ph.push('put back to look untouched');if(!S.moved)ph.push('its movement was never recorded');if(S.opened)ph.push('call log opened at the scene');
   item('phone','The phone',ph,S.staged?'You put the phone back on the floor and photographed it as found?':!S.moved?'Your sketch shows the phone on the desk. Is that where the deceased left it?':'Who opened the call log at the scene?',S.staged?'You did. The rest of the sketch is now in doubt too.':!S.moved?(S.knows?'You knew it had been moved. You did not write it down.':'You believe so. The constable, called next, says otherwise.'):'You did, before anyone had preserved it.');
@@ -320,10 +321,11 @@ document.querySelectorAll('[data-o]').forEach(g=>{g.onclick=()=>open(g.dataset.o
 $('call').onclick=()=>open('call');
 $('cam').onclick=()=>{S.video=true;note('Video recording started.');tick(1);draw();if(S.t>=END)closing()};
 $('leave').onclick=()=>{$('dt').textContent='Close the scene?';$('dx').innerHTML=para('You will seal the godown, post a guard and go. The court will look at what you did up to now.');list([['Yes, I am finished here','',()=>closing()],closeB]);$('dlg').showModal()};
-$('dlg').addEventListener('cancel',e=>{if(S.t>=END)e.preventDefault()});
+$('dlg').addEventListener('cancel',e=>{if(S.closing)e.preventDefault()});
+$('dlg').addEventListener('close',()=>{if(S.closing&&S.stage==='play'&&!$('dlg').open)$('dlg').showModal()}); // some browsers let a second Esc through
 $('again').onclick=()=>{S=fresh();note('You arrive. The local constable is already here.');$('rep').hidden=true;$('copy').textContent='Copy play report';go('play')};
 $('copy').onclick=async()=>{const r=report();try{await navigator.clipboard.writeText(r);$('copy').textContent='Copied'}catch{$('rep').value=r;$('rep').hidden=false;$('rep').select();$('copy').textContent='Select and copy below'}};
-const start=d=>{if(d&&d.stage)S=d;else note('You arrive. The local constable is already here.');draw();if(S.stage==='play'&&S.t>=END)closing()};
+const start=d=>{if(d&&d.stage)S=d;else note('You arrive. The local constable is already here.');draw();if(S.stage==='play'&&(S.closing||S.t>=END))closing()};
 const hot=window.claude?.hot;hot?.snapshot(()=>S);
 hot?.ready?hot.ready(start):start(hot?.data);
 }
