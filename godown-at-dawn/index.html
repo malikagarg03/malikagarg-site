@@ -42,8 +42,37 @@ g[role=button]{cursor:pointer}g[role=button]:hover text{fill:var(--tape)}
 .book ol{list-style:none;margin:10px 0 0;padding:0;max-height:300px;overflow:auto}
 .book li{display:grid;grid-template-columns:54px 1fr;gap:8px;padding:8px 0;border-top:1px solid #dcc7a0;font-size:16px;line-height:1.4}
 .book b{font-variant-numeric:tabular-nums}
+#help{position:fixed;top:8px;right:10px;z-index:5;width:46px;min-height:46px;padding:0;text-align:center;border-radius:50%;background:var(--paper);border:3px solid var(--pink);font:800 25px/1 "Baloo 2",sans-serif}
+#brief .lead{font-size:clamp(19px,2.4vw,23px);line-height:1.4;margin:14px 0 22px}
+#how{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-bottom:20px}
+#how section{background:var(--paper);color:var(--pink);border-radius:14px;padding:20px}#how h2{font-size:25px;margin-bottom:10px}
+#how ul,#dx ul{margin:0 0 12px;padding-inline-start:20px}#how li,#dx li{margin-bottom:6px}#how p:last-child,#how ul:last-child{margin-bottom:0}#dx section h2{font-size:21px;margin:16px 0 6px}
+#begin{font-size:20px;padding:14px 26px}
 </style>
-<main class="wrap" id="play">
+<button id="help" aria-label="How to play" title="How to play" hidden>?</button>
+<main class="wrap" id="brief">
+  <h1>The godown at dawn</h1>
+  <p class="lead">It is ten past six in the morning. A rice trader is reported dead in his godown. A constable is already there, and a crowd is gathering. You are the investigating officer.</p>
+  <div id="how">
+    <section><h2>Your objective</h2><p>Protect the scene, find out what happened, and collect the evidence so that it stands in court. Before you leave, decide what your team must do next.</p></section>
+    <section><h2>How it works</h2><ul>
+      <li>The clock runs from 06:10 to 07:40. It moves only when you do something or choose to wait. Each choice shows its minutes.</li>
+      <li>Things change while you work. People you call take time to arrive, the crowd keeps growing, and the weather may turn.</li>
+      <li>What you have said or done cannot be undone.</li>
+      <li>The game ends at 07:40, or earlier if you tap "Close the scene".</li></ul></section>
+    <section><h2>What you can do</h2><ul>
+      <li><b>Tap anything in the scene:</b> the people, the body, the articles, the boot print, the CCTV box. Each one opens a list of choices.</li>
+      <li><b>Start video recording</b> when you want the work filmed.</li>
+      <li><b>Make a call or wait:</b> call people to the scene, inform the SP, or wait five minutes.</li>
+      <li><b>Your notebook</b> keeps every step with its time.</li>
+      <li><b>Close the scene</b> when your work there is finished.</li></ul></section>
+    <section><h2>How you are measured</h2><p>Nine months later, the defence questions you in court about the gaps in your work. Nine items are then marked Holds (2), Weakened (1) or Lost (0), and the total is shown as a score out of 100:</p><ul>
+      <li>control of the scene and its record</li><li>the boot print, the iron rod, the phone, the tea glasses and the CCTV footage</li><li>the watchman's account</li><li>the body and the inquest</li><li>going after the suspect</li></ul></section>
+  </div>
+  <button id="begin" class="main">Start at 06:10</button>
+  <p style="margin-top:12px;font-size:15px;color:var(--dim)">You can read this again at any time by tapping the question mark at the top right. All people and places are fictional.</p>
+</main>
+<main class="wrap" id="play" hidden>
   <div class="top">
     <div><h1>The godown at dawn</h1><p style="margin:6px 0 0">A rice trader is reported dead in his godown. You are the investigating officer.</p></div>
     <div id="clock" aria-live="polite">06:10</div>
@@ -153,7 +182,7 @@ dialog h2{font-size:28px;margin-bottom:10px}
 <script>
 {
 const $=i=>document.getElementById(i), END=460;
-const fresh=()=>({t:370,stage:'play',done:{},sz:{},log:[],qi:0,ord:{}});
+const fresh=()=>({t:370,stage:'brief',done:{},sz:{},log:[],qi:0,ord:{}});
 let S=fresh();
 const hm=t=>String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
 const note=x=>S.log.push([S.t,x]);
@@ -221,7 +250,8 @@ const draw=()=>{
   const off={rod:S.sz.rod,tea:S.sz.tea,phone:S.sz.phone,body:S.released,dvr:S.cctv===1},label={rod:'Iron rod',tea:'Tea glasses',phone:'Phone on the desk',body:'The owner',dvr:'CCTV recorder'};
   for(const k in off){const g=document.querySelector(`[data-o=${k}]`),n=g.querySelector('.no');g.classList.toggle('off',!!off[k]);g.setAttribute('aria-label',label[k]+(off[k]?', removed':''));if(n){const i=Object.keys(S.mk||{}).indexOf(k)+1;n.textContent=i||'';g.classList.toggle('marked',!!i)}}
   $('cam').textContent=S.video?'Recording is on':'Start video recording';$('cam').disabled=!!S.video;
-  for(const p of['play','court','end'])$(p).hidden=S.stage!==p;
+  for(const p of['brief','play','court','end'])$(p).hidden=S.stage!==p;
+  $('help').hidden=S.stage==='brief';
   if(S.stage==='court')court();if(S.stage==='end')finish();
 };
 const para=x=>`<p>${x}</p>`;
@@ -321,8 +351,10 @@ document.querySelectorAll('[data-o]').forEach(g=>{g.onclick=()=>open(g.dataset.o
 $('call').onclick=()=>open('call');
 $('cam').onclick=()=>{S.video=true;note('Video recording started.');tick(1);draw();if(S.t>=END)closing()};
 $('leave').onclick=()=>{$('dt').textContent='Close the scene?';$('dx').innerHTML=para('You will seal the godown, post a guard and go. The court will look at what you did up to now.');list([['Yes, I am finished here','',()=>closing()],closeB]);$('dlg').showModal()};
-$('dlg').addEventListener('cancel',e=>{if(S.closing)e.preventDefault()});
+$('dlg').addEventListener('cancel',e=>{if(S.closing&&S.stage==='play')e.preventDefault()});
 $('dlg').addEventListener('close',()=>{if(S.closing&&S.stage==='play'&&!$('dlg').open)$('dlg').showModal()}); // some browsers let a second Esc through
+$('begin').onclick=()=>go('play');
+$('help').onclick=()=>{$('dt').textContent='How to play';$('dx').innerHTML=para('The clock is stopped while you read.')+$('how').innerHTML;list([['Back','',()=>$('dlg').close(),1]]);$('dlg').showModal();$('dlg').scrollTop=0};
 $('again').onclick=()=>{S=fresh();note('You arrive. The local constable is already here.');$('rep').hidden=true;$('copy').textContent='Copy play report';go('play')};
 $('copy').onclick=async()=>{const r=report();try{await navigator.clipboard.writeText(r);$('copy').textContent='Copied'}catch{$('rep').value=r;$('rep').hidden=false;$('rep').select();$('copy').textContent='Select and copy below'}};
 const start=d=>{if(d&&d.stage)S=d;else note('You arrive. The local constable is already here.');draw();if(S.stage==='play'&&(S.closing||S.t>=END))closing()};
