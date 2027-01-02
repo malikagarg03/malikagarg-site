@@ -5,6 +5,8 @@ reviewed: 2026-12-21
 title: The How: Policecraft
 short: The How
 up: home
+added: 2026-12-17
+updated: 2026-12-21
 ---
 <p class="q">Knowledge of how police work is actually done: the methods officers use to achieve results on the ground.</p>
 

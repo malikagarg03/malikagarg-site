@@ -99,3 +99,9 @@ table.st th{background:light-dark(#f3f1ec,#222)}
 .motion{margin:16px auto;max-width:360px}
 .motion iframe{display:block;width:100%;aspect-ratio:390/724;border:2px solid #cfc6ad;border-radius:14px;background:#efe9da}
 @media(min-width:960px){.motion{max-width:none}.motion iframe{aspect-ratio:780/504}}
+/* What's new on the front page */
+.whatsnew{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 32px}
+.whatsnew h3{margin:.4em 0 .3em;font-size:1rem}
+ul.new{list-style:none;padding:0;margin:0}
+ul.new li{display:grid;grid-template-columns:1fr auto;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 0;border-bottom:1px solid rgba(0,0,0,.08)}
+ul.new .when{font-size:.8rem;opacity:.65;white-space:nowrap}

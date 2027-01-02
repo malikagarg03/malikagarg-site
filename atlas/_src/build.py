@@ -280,6 +280,18 @@ def main():
             return ""
         return '<dl class="facts">' + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows) + "</dl>"
 
+    def whats_new():
+        import datetime
+        entries = [q for q in P.values() if q["kind"] in ("technique", "story", "tool", "sit", "subject") and q.get("added")]
+        def day(x):
+            return datetime.date.fromisoformat(x).strftime("%-d %b %Y")
+        def rows(key):
+            items = sorted([q for q in entries if q.get(key)], key=lambda q: (q[key], q.get("code", "")), reverse=True)[:10]
+            return "<ul class=\"new\">" + "".join(f'<li>{link(q["id"])}<span class="when">{day(q[key])}</span></li>' for q in items) + "</ul>"
+        return ('<h2 id="whats-new">What\u2019s new</h2><div class="whatsnew">'
+                + '<div><h3>Newly added</h3>' + rows("added") + '</div>'
+                + '<div><h3>Recently updated</h3>' + rows("updated") + '</div></div>')
+
     def body(p):
         k = p["kind"]
         b = markdown(p["body"], P) if p["body"] else ""
@@ -293,6 +305,8 @@ def main():
                  + f'<p><b>Common methods:</b> {html.escape(p["examples"])}.</p>'
                  + "<h2>Technique cards</h2>"
                  + (f"<ul>{items}</ul>" if te else "<p>None written yet. Do you have one?</p>"))
+        if p["id"] == "home":
+            b += whats_new()
         if p["id"] == "techniques":
             b += "<h2>Techniques by tactic</h2>"
             for tac in TID:

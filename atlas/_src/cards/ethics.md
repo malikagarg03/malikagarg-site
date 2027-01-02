@@ -5,6 +5,7 @@ title: Ethics: the bedrock
 short: Ethics
 up: home
 note: Draft. Wording drafted for Malika's check.
+added: 2026-12-17
 ---
 <p class="q">Everything in the Atlas stands on this: police power exists to protect people, and it is used only within the law and with respect for their dignity.</p>
 

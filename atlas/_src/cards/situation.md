@@ -4,6 +4,8 @@ kind: concept
 title: Situation
 up: home
 reviewed: 2026-12-21
+added: 2026-12-17
+updated: 2026-12-21
 ---
 <p class="q">[[subjects|Subjects]] acting, or in some state, at a place and a time.</p>
 

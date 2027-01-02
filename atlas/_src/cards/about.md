@@ -5,6 +5,7 @@ title: What is the Policecraft Atlas?
 short: What is the Atlas?
 up: home
 note: Draft. Drawn from the article; for Malika's check.
+added: 2026-12-27
 ---
 <p class="q">A shared vocabulary for the craft of policing, so that what one officer has learnt can be found by the next officer who needs it.</p>
 

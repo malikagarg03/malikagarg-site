@@ -9,6 +9,8 @@ question: How do I make sense of all the information I have, and how sure can I 
 example: Analysing bank statements to trace the money trail
 examples: Building a timeline, corroborating accounts, analysing money trails, verifying viral content, threat assessment, judging the mood of a crowd
 up: home, how
+added: 2026-12-17
+updated: 2026-12-21
 ---
 
 

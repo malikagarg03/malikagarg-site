@@ -4,6 +4,8 @@ kind: concept
 title: Tools
 up: home, how
 note: Draft. Wording drafted for Malika's check.
+added: 2026-12-17
+updated: 2026-12-21
 ---
 <p class="q">What the officer acts with: anything, online or offline, used to carry out a technique.</p>
 

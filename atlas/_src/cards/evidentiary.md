@@ -3,6 +3,7 @@ id: evidentiary
 kind: law
 title: Evidentiary law
 up: home, what
+added: 2026-12-17
 ---
 <p class="q">What will the court believe?</p>
 

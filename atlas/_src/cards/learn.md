@@ -9,6 +9,8 @@ question: How do we become better next time?
 example: A debrief after a bandobust that changes the next plan
 examples: After-action reviews, SOP revision, documenting tacit knowledge
 up: home, how
+added: 2026-12-17
+updated: 2026-12-21
 ---
 
 

@@ -6,6 +6,8 @@ title: Story
 short: Story
 up: home, how
 note: Draft. Wording drafted for Malika's check.
+added: 2026-12-17
+updated: 2026-12-21
 ---
 <p class="q">A real instance of a technique being used, told by an officer who used it or saw it used.</p>
 

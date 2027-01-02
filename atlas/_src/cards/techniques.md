@@ -6,6 +6,8 @@ short: Technique
 up: home, how
 reviewed: 2026-12-21
 note: Draft. Wording drafted for Malika's check.
+added: 2026-12-17
+updated: 2026-12-21
 ---
 <p class="q">A specific, learnable method that serves a tactic.</p>
 

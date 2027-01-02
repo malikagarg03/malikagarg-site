@@ -4,6 +4,7 @@ kind: concept
 title: Subjects
 up: home
 reviewed: 2026-12-21
+added: 2026-12-17
 ---
 <p class="q">Anything a technique acts on: people, objects or information.</p>
 

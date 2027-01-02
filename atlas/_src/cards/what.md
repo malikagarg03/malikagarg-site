@@ -4,6 +4,7 @@ kind: law
 title: The What
 up: home
 reviewed: 2026-12-21
+added: 2026-12-17
 ---
 <p class="q">Knowledge that is written down: the law, and how things, people and society work.</p>
 

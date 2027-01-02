@@ -9,6 +9,8 @@ question: How can I change what people choose to do without compelling them?
 example: Holding peace committee meetings before major religious festivals
 examples: Negotiation, persuasion, media communication, community engagement
 up: home, how
+added: 2026-12-17
+updated: 2026-12-21
 ---
 
 

@@ -3,6 +3,7 @@ id: foundational
 kind: law
 title: Foundational knowledge
 up: home, what
+added: 2026-12-17
 ---
 <p class="q">How do things, people and society actually work?</p>
 

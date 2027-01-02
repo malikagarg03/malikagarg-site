@@ -3,6 +3,7 @@ id: substantive
 kind: law
 title: Substantive law
 up: home, what
+added: 2026-12-17
 ---
 <p class="q">What is a crime?</p>
 

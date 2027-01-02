@@ -5,6 +5,7 @@ title: Policing
 short: Policing
 up:
 reviewed: 2026-12-21
+added: 2026-12-17
 ---
 <p class="q">Policing is intervening in situations that touch crime or law and order.</p>
 
