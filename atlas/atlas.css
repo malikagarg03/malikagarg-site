@@ -105,3 +105,5 @@ table.st th{background:light-dark(#f3f1ec,#222)}
 ul.new{list-style:none;padding:0;margin:0}
 ul.new li{display:grid;grid-template-columns:1fr auto;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 0;border-bottom:1px solid rgba(0,0,0,.08)}
 ul.new .when{font-size:.8rem;opacity:.65;white-space:nowrap}
+.newcard{margin-top:22px}
+.k-new{background:light-dark(#f3e6c8,#3a3220);color:light-dark(#7a5a12,#e8cf8e)}

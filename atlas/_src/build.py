@@ -288,9 +288,9 @@ def main():
         def rows(key):
             items = sorted([q for q in entries if q.get(key)], key=lambda q: (q[key], q.get("code", "")), reverse=True)[:10]
             return "<ul class=\"new\">" + "".join(f'<li>{link(q["id"])}<span class="when">{day(q[key])}</span></li>' for q in items) + "</ul>"
-        return ('<h2 id="whats-new">What\u2019s new</h2><div class="whatsnew">'
+        return ('<section class="card newcard" aria-labelledby="whats-new"><span class="kind k-new">Updates</span><h1 id="whats-new">What\u2019s new</h1><div class="whatsnew">'
                 + '<div><h3>Newly added</h3>' + rows("added") + '</div>'
-                + '<div><h3>Recently updated</h3>' + rows("updated") + '</div></div>')
+                + '<div><h3>Recently updated</h3>' + rows("updated") + '</div></div></section>')
 
     def body(p):
         k = p["kind"]
@@ -305,8 +305,6 @@ def main():
                  + f'<p><b>Common methods:</b> {html.escape(p["examples"])}.</p>'
                  + "<h2>Technique cards</h2>"
                  + (f"<ul>{items}</ul>" if te else "<p>None written yet. Do you have one?</p>"))
-        if p["id"] == "home":
-            b += whats_new()
         if p["id"] == "techniques":
             b += "<h2>Techniques by tactic</h2>"
             for tac in TID:
@@ -447,6 +445,7 @@ def main():
                 .replace("{{h1}}", html.escape(p["title"]) + sub)
                 .replace("{{facts}}", facts(p))
                 .replace("{{body}}", body(p) + note)
+                .replace("{{after}}", whats_new() if p["id"] == "home" else "")
                 .replace("{{index}}", index_panel(p["id"])).replace("{{article}}", ARTICLE_URL))
         here = {"tactic": "tactics", "technique": "techniques", "story": "stories"}.get(p["kind"], p["id"])
         ladder = '<nav class="ladder" aria-label="Layers of Policecraft">' + ' <span aria-hidden="true">→</span> '.join(
