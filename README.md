@@ -129,6 +129,16 @@ Path: /atlas/
 
 ------------------------------------------------------------------------
 
+### The godown at dawn
+
+Path: /godown-at-dawn/
+
+-   Short scene of crime game: limited minutes, then cross-examination in court, a scored evidence sheet and debrief questions
+-   One self-contained HTML file; nothing is stored or sent
+-   Linked from the homepage Tools section, the Atlas front card and the Scene of crime card (SI-07), and links back to Atlas cards at the end
+
+------------------------------------------------------------------------
+
 ### Google Sheet Experiment
 
 Path: /google-sheet-experiment/

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The godown at dawn · Policecraft</title>
+<meta name="description" content="A short game on managing a scene of crime. You are the investigating officer; every choice costs minutes, and the defence questions you on it in court.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZEYRQBYKC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YZEYRQBYKC');</script>
+<meta name="claude:search" content="A short crime scene management game for police training. The player is the investigating officer at a fictional death in a rice godown, taps people and objects in an illustrated scene, spends limited minutes on each choice, and is then cross-examined in court on the gaps. Ends with a scored evidence sheet, debrief questions and a copyable play report. Detective game, scene of crime exercise, serious game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600&display=swap">
+<style>
+/* Fixed night palette: maroon ground, jute paper, police-tape yellow */
+:root{color-scheme:dark;--bg:#35131d;--deep:#260c14;--ink:#f8ead0;--dim:#d9bfa6;--jute:#d8b47c;--tape:#ffd21f;--paper:#fbf1dc;--pink:#2a1118}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Mukta,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:32px}h3{font-size:21px}p{margin:0 0 12px;max-width:66ch}
+button{font:600 17px/1.25 Mukta,sans-serif;min-height:48px;padding:10px 16px;border:0;border-radius:10px;background:var(--jute);color:var(--pink);cursor:pointer;text-align:start}
+button.main{background:var(--tape)}button:focus-visible,g[role=button]:focus-visible{outline:3px solid var(--tape);outline-offset:3px}
+.wrap{max-width:1160px;margin:auto;padding:20px 16px 40px}
+.site{max-width:1160px;margin:auto;padding:14px 16px 0;display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}
+.site a{color:var(--dim);padding:6px 0}a{color:var(--tape)}.site a:hover{color:var(--tape)}a:focus-visible{outline:3px solid var(--tape);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="site" aria-label="Site"><a href="/" target="_blank" rel="noopener">malikagarg.xyz</a><a href="/atlas/" target="_blank" rel="noopener">Policecraft Atlas</a></nav>
+<style>
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between;margin-bottom:14px}
+#clock{font:800 44px/1 "Baloo 2",sans-serif;color:var(--tape);font-variant-numeric:tabular-nums}
+.play{display:grid;gap:18px}
+@media(min-width:860px){.play{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+svg.scene{display:block;width:100%;height:auto;border-radius:14px;background:#55506f}
+svg text{font:600 22px Mukta,sans-serif;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#2a1118;stroke-width:5px;stroke-linejoin:round}
+.mk,.tent,.off>:not(rect):not(.mk):not(.tent),.marked>.nm{display:none}.off>.mk:not(.nm),.off:not(.marked)>.nm,.marked>.tent{display:block}svg text.no{font-size:21px;fill:#2a1118;stroke:none}
+g[role=button]{cursor:pointer}g[role=button]:hover text{fill:var(--tape)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tools .main{grid-column:1/-1}
+.book{background:var(--paper);color:var(--pink);border-radius:12px;padding:16px;margin-top:14px}
+.book ol{list-style:none;margin:10px 0 0;padding:0;max-height:300px;overflow:auto}
+.book li{display:grid;grid-template-columns:54px 1fr;gap:8px;padding:8px 0;border-top:1px solid #dcc7a0;font-size:16px;line-height:1.4}
+.book b{font-variant-numeric:tabular-nums}
+</style>
+<main class="wrap" id="play">
+  <div class="top">
+    <div><h1>The godown at dawn</h1><p style="margin:6px 0 0">A rice trader is reported dead in his godown. You are the investigating officer.</p></div>
+    <div id="clock" aria-live="polite">06:10</div>
+  </div>
+  <div class="play">
+    <svg class="scene" viewBox="0 0 600 660" role="group" aria-label="Godown interior above, muddy yard below">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8683f"/><stop offset="1" stop-color="#c98d55"/></linearGradient>
+        <linearGradient id="mud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6c5a72"/><stop offset="1" stop-color="#46394f"/></linearGradient>
+        <g id="sack"><path d="M4 12Q0 0 14 4Q45-3 76 4Q90 0 86 12Q93 27 86 42Q45 51 4 42Q-3 27 4 12Z" fill="#dcbb85"/><path d="M4 32Q45 42 87 30Q89 38 86 42Q45 51 4 42Q1 38 4 32Z" fill="#b38f58"/><path d="M28 17h34M34 24h22" stroke="#94713f" stroke-width="3"/></g>
+      </defs>
+      <!-- interior -->
+      <rect width="600" height="370" fill="url(#wall)"/>
+      <path d="M0 0H600V34H0Z" fill="#5d3020"/><path d="M90 34V270M300 34V270M510 34V270" stroke="#8d5030" stroke-width="12"/>
+      <rect x="205" y="58" width="150" height="11" rx="5" fill="#fffbe6"/><path d="M205 69L110 270H450L355 69Z" fill="#fff3c4" opacity=".22"/>
+      <path d="M0 262H600V370H0Z" fill="#8a5a3c"/><path d="M0 262H600V274H0Z" fill="#6f452d"/>
+      <g><use href="#sack" x="4" y="214"/><use href="#sack" x="92" y="214"/><use href="#sack" x="4" y="168"/><use href="#sack" x="92" y="168"/><use href="#sack" x="44" y="122"/><use href="#sack" x="8" y="260"/></g>
+      <g role="button" tabindex="0" data-o="rod" aria-label="Iron rod"><rect x="0" y="292" width="185" height="76" fill="transparent"/><path d="M34 318L158 300" stroke="#3a3338" stroke-width="10" stroke-linecap="round"/><path d="M36 315L156 298" stroke="#8b8089" stroke-width="3" stroke-linecap="round"/><text x="92" y="352">Iron rod</text><ellipse class="mk nm" cx="96" cy="309" rx="64" ry="12" fill="none" stroke="#f8ead0" stroke-width="3" stroke-dasharray="7 6"/><g class="tent" transform="translate(172 338)"><path d="M-17 0L-10-32H10L17 0Z" fill="#ffd21f"/><path d="M10-32L17 0H24L15-30Z" fill="#c79a00"/><text class="no" y="-7"></text></g></g>
+      <g role="button" tabindex="0" data-o="body" aria-label="The owner"><rect x="192" y="238" width="180" height="112" fill="transparent"/><ellipse cx="284" cy="312" rx="88" ry="11" fill="#5b3725"/><path d="M204 308Q208 280 236 284Q262 262 300 278L352 290Q366 294 364 308Z" fill="#f2ecdf"/><path d="M204 308Q250 296 364 302V308Z" fill="#c9bfae"/><path d="M352 291l20-6 4 12-12 10z" fill="#8a563a"/><text x="284" y="343">The owner</text><path class="mk" d="M204 308Q208 280 236 284Q262 262 300 278L352 290Q372 296 364 308Q284 322 204 308Z" fill="none" stroke="#f8ead0" stroke-width="4" stroke-dasharray="10 7"/></g>
+      <path d="M402 236H586V250H402Z" fill="#5b2f1d"/><path d="M412 250V330M576 250V330" stroke="#5b2f1d" stroke-width="13"/><path d="M402 250H586V262H402Z" fill="#43200f"/>
+      <g role="button" tabindex="0" data-o="tea" aria-label="Tea glasses"><rect x="400" y="172" width="92" height="76" fill="transparent"/><path d="M424 208h20l-3 28h-14zM454 208h20l-3 28h-14z" fill="#e9f3f2"/><path d="M426 220h16l-2 16h-12zM456 226h16l-1 10h-13z" fill="#a4582a"/><text x="446" y="198">Tea glasses</text><ellipse class="mk nm" cx="449" cy="232" rx="28" ry="8" fill="none" stroke="#f8ead0" stroke-width="3" stroke-dasharray="7 6"/><g class="tent" transform="translate(495 236) scale(.75)"><path d="M-17 0L-10-32H10L17 0Z" fill="#ffd21f"/><path d="M10-32L17 0H24L15-30Z" fill="#c79a00"/><text class="no" y="-7"></text></g></g>
+      <g role="button" tabindex="0" data-o="phone" aria-label="Phone on the desk"><rect x="500" y="190" width="98" height="100" fill="transparent"/><path d="M520 228l44-3 6 10H516z" fill="#17141c"/><path d="M526 229l34-2 3 5h-39z" fill="#6fb3d6"/><text x="545" y="287">Phone</text><ellipse class="mk nm" cx="543" cy="231" rx="26" ry="8" fill="none" stroke="#f8ead0" stroke-width="3" stroke-dasharray="7 6"/><g class="tent" transform="translate(583 236) scale(.75)"><path d="M-17 0L-10-32H10L17 0Z" fill="#ffd21f"/><path d="M10-32L17 0H24L15-30Z" fill="#c79a00"/><text class="no" y="-7"></text></g></g>
+      <g role="button" tabindex="0" data-o="dvr" aria-label="CCTV recorder"><rect x="470" y="66" width="126" height="92" fill="transparent"/><path d="M480 122H590V130H480Z" fill="#43200f"/><rect x="488" y="92" width="94" height="30" rx="4" fill="#2b2733"/><circle cx="502" cy="107" r="4" fill="#ff5340"/><path d="M516 107h54" stroke="#6b6478" stroke-width="4"/><text x="532" y="154">CCTV box</text><path class="mk" d="M560 122q-4-26-22-20t-16 18" fill="none" stroke="#2b2733" stroke-width="5"/></g>
+      <!-- yard -->
+      <path d="M0 370H600V660H0Z" fill="url(#mud)"/><path d="M0 366H215V384H0ZM395 366H600V384H395Z" fill="#5d3020"/><path d="M215 370H395L430 470H180Z" fill="#fff0c0" opacity=".16"/>
+      <path d="M40 640Q170 604 300 636T590 612V660H0Z" fill="#392e42"/><path d="M300 600q60-14 120 0-60 14-120 0z" fill="#8f86a5"/>
+      <g role="button" tabindex="0" data-o="watch" aria-label="Night watchman"><rect x="10" y="396" width="130" height="190" fill="transparent"/><ellipse cx="74" cy="556" rx="42" ry="8" fill="#392e42"/><path d="M42 552Q38 452 74 450Q112 452 106 552Z" fill="#7b8f9f"/><path d="M84 452Q112 460 106 552H88Z" fill="#5b6d7d"/><circle cx="74" cy="430" r="20" fill="#93603f"/><path d="M52 428Q52 404 74 404T96 428Q74 416 52 428Z" fill="#c8452f"/><path d="M116 420V552" stroke="#d8b47c" stroke-width="6"/><text x="74" y="582">Watchman</text></g>
+      <g role="button" tabindex="0" data-o="print" aria-label="Boot print"><rect x="190" y="482" width="130" height="100" fill="transparent"/><g id="gprint" transform="rotate(18 254 520)"><path d="M236 496q18-13 32 0 5 17-3 31h-24q-10-14-5-31zM243 533h20q5 20-10 21t-10-21z" fill="#2c2235"/><path d="M241 503h22M241 512h21M243 520h19M246 541h14" stroke="#75657f" stroke-width="3"/></g><g id="gcover" hidden><path d="M212 500h82v44h-82z" fill="#c98d55"/><path d="M212 516h82M212 530h82" stroke="#7a4a2a" stroke-width="4"/></g><text x="254" y="578">Boot print</text></g>
+      <g role="button" tabindex="0" data-o="cop" aria-label="Constable Naidu"><rect x="330" y="380" width="130" height="180" fill="transparent"/><ellipse cx="394" cy="532" rx="38" ry="8" fill="#392e42"/><path d="M364 530Q360 438 394 436Q428 438 424 530Z" fill="#c9a66b"/><path d="M402 438Q428 444 424 530H406Z" fill="#a08049"/><path d="M364 482h60v9h-60z" fill="#6b2f22"/><circle cx="394" cy="418" r="18" fill="#a06a45"/><path d="M372 414q4-20 26-18 18 2 18 16z" fill="#8c6b35"/><text x="394" y="558">Constable</text></g>
+      <g role="button" tabindex="0" data-o="crowd" aria-label="Crowd at the gate"><rect x="462" y="400" width="138" height="250" fill="transparent"/><g><path d="M470 640q0-92 32-92t32 92z" fill="#a83e52"/><circle cx="502" cy="530" r="17" fill="#7d4d33"/><path d="M516 630q0-112 32-112t32 112z" fill="#3f7f8c"/><circle cx="548" cy="500" r="17" fill="#99694a"/><path d="M552 648q0-88 30-88t26 88z" fill="#dc9a3c"/><circle cx="582" cy="542" r="17" fill="#6b4029"/></g><text x="530" y="470">Crowd</text></g>
+      <g id="gtape" hidden><path d="M446 492L600 462V480L446 510Z" fill="#ffd21f"/><path d="M462 489l12-2-6 18-12 2zM496 482l12-2-6 18-12 2zM530 476l12-3-6 19-12 2zM564 469l12-2-6 18-12 2z" fill="#2a1118"/></g>
+      <g id="grain" hidden stroke="#cfd6ec" stroke-width="3" opacity=".6"><path d="M40 400l-12 40M150 420l-12 40M330 390l-12 40M470 400l-12 40M570 520l-12 40M200 600l-12 40M430 590l-12 40M90 600l-12 40"/></g>
+    </svg>
+    <div>
+      <div class="tools">
+        <button id="cam">Start video recording</button>
+        <button id="call">Make a call or wait</button>
+        <button id="leave" class="main">Close the scene</button>
+      </div>
+      <section class="book"><h3>Your notebook</h3><ol id="log"></ol></section>
+      <p style="margin-top:12px;font-size:15px;color:var(--dim)">Tap anything in the scene. Every choice costs minutes and cannot be undone. All people and places are fictional.</p>
+    </div>
+  </div>
+</main>
+
+<style>
+dialog{width:min(560px,100%);max-width:100%;margin:auto auto 0;border:0;border-radius:18px 18px 0 0;padding:20px 16px 24px;background:var(--paper);color:var(--pink);max-height:88dvh;overflow:auto}
+@media(min-width:700px){dialog{margin:auto;border-radius:18px;padding:26px}}
+dialog::backdrop{background:#1a070dcc}
+dialog h2{font-size:28px;margin-bottom:10px}
+#dt:focus{outline:0}#opts{display:grid;gap:10px}#opts button{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;background:#ecd6ac}
+#opts button.back{background:none;border:2px solid #b38f58}#opts span{flex:none;font-weight:400;font-size:15px}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt" tabindex="-1" autofocus></h2><div id="dx" aria-live="polite"></div><div id="opts"></div></dialog>
+
+<style>
+#court{min-height:100dvh}
+.q{background:var(--deep);padding:clamp(20px,4vw,44px);border-radius:16px;margin:18px 0}
+.q p{font:600 clamp(23px,3.4vw,34px)/1.2 "Baloo 2",sans-serif;max-width:26ch}.q div{color:var(--jute);max-width:60ch}
+</style>
+<main class="wrap" id="court" hidden>
+  <h1>Nine months later, in court</h1><p style="margin-top:8px">The defence has your scene record. You can only answer with what you did.</p>
+  <div class="q" aria-live="polite"><p id="cq"></p><div id="ca"></div></div>
+  <button class="main" id="cn"></button>
+</main>
+
+<style>
+.score{background:var(--tape);color:var(--pink);border-radius:16px;padding:24px;margin-bottom:22px}
+.score h1{font-size:clamp(34px,6vw,52px)}.score p{margin:8px 0 0}
+#ev{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin:16px 0 30px}
+#ev div{background:var(--deep);border-radius:12px;padding:16px}#ev h3{display:flex;justify-content:space-between;gap:10px}
+#ev h3 span{font:600 15px/1.5 Mukta,sans-serif;padding:0 10px;border-radius:6px;background:var(--dim);color:var(--pink);flex:none;align-self:start}
+#ev .s2 span{background:var(--tape)}#ev .s0 span{background:#ff7a62}#ev p{margin:8px 0 0;font-size:16px}
+.two{display:grid;gap:22px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-bottom:26px}
+.two li{margin-bottom:9px}.two ol,.two ul{padding-inline-start:22px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<main class="wrap" id="end" hidden>
+  <div class="score"><h1 id="sc"></h1><p id="sl"></p></div>
+  <h2>What your scene left behind</h2><div id="ev"></div>
+  <div class="two">
+    <section><h2>Debrief</h2><ol>
+      <li>Everyone told you he was dead. Who had checked, and how would you prove it?</li>
+      <li>Which decision did you make too late, and what were you doing instead?</li>
+      <li>The constable meant well when he moved the phone. What did your response do to his willingness to admit it next time?</li>
+      <li>Which question got the most out of the watchman? Why that one?</li>
+      <li>Where did speed and procedure pull apart? What did you trade away?</li>
+      <li>The body lies in the open, it is raining, and the forensic team is three hours away. Do you still hold the inquest until they come? What would you record first?</li>
+      <li>When did you first have a name, and when did a team leave for him? What could you have passed to the control room sooner?</li>
+      <li>If you had one more officer, which single job would you hand over first?</li></ol></section>
+    <section><h2>Law behind the choices</h2><ul>
+      <li>BNSS s.105: audio-video recording of search and seizure, forwarded without delay to the Magistrate.</li>
+      <li>BNSS s.176(3): forensic expert visit and videography for offences punishable with seven years or more, as notified by the State.</li>
+      <li>BNSS s.194: inquest and report in the presence of two or more respectable inhabitants, sent to the DM or SDM within 24 hours. Waiting for the forensic team is scene practice, because an inquest disturbs the body. It is not a condition in this section.</li>
+      <li>BSA s.63: certificate for electronic records, including the hash value.</li></ul>
+      <p style="color:var(--dim)">Teaching prototype. Scores are a design judgement, not a forecast of what a court would hold. Law faculty should vet this before class use.</p></section>
+    <section><h2>In the Policecraft Atlas</h2><ul>
+      <li><a href="/atlas/si-07.html" target="_blank" rel="noopener">Scene of crime</a>: techniques for this situation</li>
+      <li><a href="/atlas/t-017.html" target="_blank" rel="noopener">Seize a phone in the state you find it</a></li>
+      <li><a href="/atlas/t-005.html" target="_blank" rel="noopener">Collect all CCTV footage at and around the scene</a></li>
+      <li><a href="/atlas/t-011.html" target="_blank" rel="noopener">Keep scene of crime (SOC) forensic kits ready</a></li></ul></section>
+  </div>
+  <div class="row"><button class="main" id="copy">Copy play report</button><button id="again">Play again</button></div>
+  <textarea id="rep" readonly hidden aria-label="Play report" style="width:100%;height:220px;margin-top:12px;font:16px Mukta;padding:12px"></textarea>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i), END=460;
+const fresh=()=>({t:370,stage:'play',done:{},sz:{},log:[],qi:0,ord:{}});
+let S=fresh();
+const hm=t=>String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+const note=x=>S.log.push([S.t,x]);
+const here=k=>S[k]===true;                       // 'panch' or 'fsl' have arrived
+const mix=(a,id)=>{const r=x=>(S.ord??={})[id(x)]??=Math.random();return a.sort((x,y)=>r(x)-r(y))}; // options in random order, fixed for one play
+const named=()=>{S.named??=S.t};                // first time the player has Suresh's name
+const seize=(k,x)=>{S.sz[k]={v:!!S.video,p:here('panch'),f:here('fsl')};return x+(here('panch')?' The two witnesses sign the list.':' There is no independent witness to sign, so your constable does.')};
+
+const mark=(k,x)=>{(S.mk??={})[k]=1;return x+` You put marker ${Object.keys(S.mk).length} beside it and photograph it where it lies.`};
+// o: object, id, l: label, m: minutes, c: condition for showing it, f: effect, returns what the player sees
+const A=[
+{o:'crowd',id:'tapeDoor',l:'Tape across the godown door',m:3,c:()=>!S.cordon,f:()=>'Nobody can enter the room now. The crowd simply moves up through the yard for a better view.'},
+{o:'crowd',id:'cordon',l:'Tape at the road gate, one way in, write down every name',m:6,f:()=>{S.cordon=S.t;return'The crowd grumbles and backs out to the road. A home guard starts a list: name, time in, time out.'}},
+{o:'crowd',id:'ask',l:'Ask people what they saw',m:8,f:()=>{S.lead=true;return'Eleven people answer at once. One tea seller heard a motorcycle around two. The others heard it from the tea seller.'}},
+{o:'cop',id:'touched',l:'Ask what he saw and touched before you came',m:3,f:()=>{S.knows=true;return'He looks at his shoes. "Sir, the phone was ringing on the floor near his hand. I picked it up and kept it on the desk. For safety."'}},
+{o:'cop',id:'inside',l:'Post him inside, beside the body',m:1,f:()=>{S.inside=true;return'He walks across the floor and stands by the sacks. You can now see a fresh set of police boot marks in the dust.'}},
+{o:'cop',id:'scold',l:'Tell him off for standing around',m:1,f:()=>'"Yes sir." He stands around more stiffly.'},
+{o:'watch',id:'who',l:'"Did you see who did it?"',m:3,f:()=>'"No sir. I did not see anyone."'},
+{o:'watch',id:'story',l:'"Tell me about your night, from the beginning."',m:8,f:()=>{if(S.done.accuse){S.wit=1;return'He keeps it short. "I made tea for two. Later I slept. I found him at 5.30." He will not look at you.'}S.wit=1;S.more=S.lead=true;return'He takes his time. The owner asked for two teas at one. There was talking, then shouting. The owner kept saying "bava". A motorcycle left. He was afraid to go in until light.'}},
+{o:'watch',id:'accuse',l:'"You opened the gate for him. Who are you protecting?"',m:3,f:()=>'His face closes. "I am a poor man, sir. I know nothing."'},
+{o:'watch',id:'bava',l:'"Whom did he call bava?"',m:3,c:()=>S.more,f:()=>{if(S.done.accuse)return'"I do not know, sir." He knew a while ago.';S.wit=2;named();return'"His wife\'s brother, sir. Suresh. He comes about money." He adds, without being asked, that Suresh wears work boots.'}},
+{o:'print',id:'cover',l:'Put a crate over it',m:2,c:()=>!S.gone,f:()=>{S.cover=true;return'An empty vegetable crate, upside down, with a sheet on top. It looks foolish. The print is under it.'}},
+{o:'print',id:'shoot',l:'Photograph it with a scale beside it',m:4,c:()=>!S.gone,f:()=>{S.shot=true;return'A deep heel and a worn outer edge. It points away from the door.'}},
+{o:'print',id:'shoe',l:'Put your own shoe in it to judge the size',m:1,c:()=>!S.gone&&!S.cast,f:()=>{S.gone='shoe';return'About a nine. It is now also your nine.'}},
+{o:'print',id:'cast',l:'Ask the forensic team to cast it',m:5,c:()=>!S.gone&&here('fsl'),f:()=>{S.cast=true;return'They pour, wait and lift. The worn heel comes out clean.'}},
+{o:'body',id:'look',l:'Look, without touching',m:3,f:()=>'A man of about fifty with an injury to the back of the head. One trouser pocket is pulled out. His right hand is stretched towards an empty patch of floor.'},
+{o:'body',id:'life',l:'Check for signs of life',m:1,c:()=>!S.released&&!S.inq,f:()=>{S.life=S.t;return'No breathing, no pulse at the neck. The skin is cold and the jaw is stiff. You note the time and exactly where you touched him, and step back.'}},
+{o:'body',id:'pocket',l:'Go through the pockets now, to identify him',m:3,c:()=>!S.released&&!S.inq,f:()=>{S.pocket=true;named();return'A wallet with no cash, and a folded loan note signed "Suresh". You are holding it in your fingers.'}},
+{o:'body',id:'inq',l:'Hold the inquest: injuries, clothing and pockets',m:12,c:()=>!S.released&&here('panch'),f:()=>{S.inq=here('fsl')?2:1;named();const k=S.pocket?' The wallet and the loan note go on the list too, but you had already taken them out.':' With gloves on, you empty the pockets in front of the witnesses: a wallet with no cash, and a folded loan note signed "Suresh". Both are listed and sealed.';return(here('fsl')?'The forensic team has already photographed him and lifted the loose fibres. Now you turn him, and record the injuries and clothing. The witnesses see what you see, and sign.':'You turn him to see the injury. The cloth shifts, and two loose hairs drop from his sleeve onto the floor. You record the injuries and clothing. The witnesses sign.')+k}},
+{o:'body',id:'rel',l:'Send the body for post-mortem',m:4,f:()=>{S.released=true;return S.inq?'The van leaves with the body and the inquest papers.':'The van leaves with the body. The driver asks for the papers. You say they will follow.'}},
+{o:'phone',id:'peer',l:'Look closely, without touching',m:2,c:()=>!S.sz.phone&&!S.staged,f:()=>mark('phone','The desk is thick with rice dust, and there is dust under the phone too. It has not been here long.')},
+{o:'phone',id:'unlock',l:'Check the last call',m:2,c:()=>!S.sz.phone,f:()=>{S.opened=true;named();return'It has no lock. The last missed call was at 05:52, from "Suresh". You have now opened the call log yourself.'}},
+{o:'phone',id:'back',l:'Put it back on the floor where it was',m:1,c:()=>S.knows&&!S.sz.phone,f:()=>{S.staged=true;return'It looks right again. That is exactly the problem.'}},
+{o:'phone',id:'rec',l:'Write down who moved it, when and from where',m:3,c:()=>S.knows,f:()=>{S.moved=true;return'The constable marks the spot on your sketch and signs. He looks relieved.'}},
+{o:'phone',id:'bag',l:'Seize it: bag, seal and list',m:5,f:()=>seize('phone','Switched to flight mode, bagged and sealed.')},
+{o:'rod',id:'peer',l:'Crouch and look closely',m:2,c:()=>!S.sz.rod,f:()=>mark('rod','There are dark stains and two hairs at one end. The other end has a clean patch about as wide as a hand.')},
+{o:'rod',id:'lift',l:'Pick it up and feel the weight',m:1,c:()=>!S.sz.rod,f:()=>{S.lifted=true;return'Heavy enough. Your palm is on the clean patch.'}},
+{o:'rod',id:'bag',l:'Seize it: wrap, seal and list',m:6,f:()=>seize('rod','Lifted by the edges, wrapped in paper and sealed.')},
+{o:'tea',id:'sniff',l:'Lift a glass and smell it',m:1,c:()=>!S.sz.tea,f:()=>{S.sniffed=true;return'Tea. Only tea.'}},
+{o:'tea',id:'peer',l:'Look at them where they stand',m:2,c:()=>!S.sz.tea,f:()=>mark('tea','One glass is empty. The other is half full. There are smudges on both rims.').replace('beside it and photograph it where it lies','beside them and photograph them where they stand')},
+{o:'tea',id:'bag',l:'Seize both: pack, seal and list',m:5,f:()=>seize('tea','Each glass goes into its own box, sealed.')},
+{o:'dvr',id:'grab',l:'Pull the plug and take the box',m:3,c:()=>!S.cctv,f:()=>{S.cctv=1;return'The red light dies. You did not see what time it thought it was.'}},
+{o:'dvr',id:'copy',l:'Compare its clock with yours, copy the footage, note the hash',m:8,c:()=>!S.cctv,f:()=>{S.cctv=2;S.lead=true;return'The box runs 25 minutes fast. A man in boots leaves at 02:31 by its clock, so 02:06 by yours.'}},
+{o:'call',id:'fsl',l:'Forensic team',m:2,f:()=>{S.fsl=S.t+37;return'"We are across the river. Thirty-five minutes. Please don\'t let anyone tidy up."'}},
+{o:'call',id:'panch',l:'Two independent local people as witnesses',m:3,f:()=>{S.panch=S.t+11;return'A schoolteacher and a pharmacist agree to come. They need a few minutes.'}},
+{o:'call',id:'sp',l:'The SP',m:3,f:()=>'She listens, then asks one thing. "Who has been inside since five-thirty, and how do you know?"'},
+{o:'call',id:'wait',l:'Wait and watch',m:5,many:1,f:()=>'You stand still for five minutes. It is harder than it sounds.'}
+];
+const N={crowd:'The crowd',cop:'Constable Naidu',watch:'The night watchman',print:'Boot print',body:'The owner',phone:'Phone on the desk',rod:'Iron rod',tea:'Two tea glasses',dvr:'CCTV box',call:'Your phone'};
+const I={crowd:'Thirty people, more coming. The gate is open and they are drifting into the yard.',cop:'First officer here. He arrived at 05:50.',watch:'He found the owner and raised the alarm.',print:'A single clear print in soft mud, under open sky.',body:'He is lying among the sacks, under a sheet. Everyone here says he is dead.',phone:'Face up, near the edge.',rod:'Half under the sacks.',tea:'On the owner\'s desk.',dvr:'One camera, on the yard. The red light is on.',call:'One bar of signal.'};
+
+const tick=m=>{ // moves time on and returns anything that happened meanwhile
+  S.t=Math.min(END,S.t+m);const e=[];
+  if(S.panch>1&&S.t>=S.panch){S.panch=true;e.push('The schoolteacher and the pharmacist arrive.')}
+  if(S.t>=385&&!S.gone&&!S.cover&&!S.cordon){S.gone='feet';e.push('People have crossed the yard to look in. The mud near the door is a mess of footprints.')}
+  if(S.t>=410&&!S.rain){S.rain=true;e.push('It starts to rain, hard.');if(!S.gone&&!S.cover){S.gone='rain';e.push('The yard turns to soup.')}}
+  if(S.fsl>1&&S.t>=S.fsl){S.fsl=true;e.push('The forensic team arrives and begins work.')}
+  e.forEach(note);return e;
+};
+const draw=()=>{
+  $('clock').textContent=hm(S.t);
+  $('log').innerHTML=S.log.slice().reverse().map(([t,x])=>`<li><b>${hm(t)}</b><span>${x}</span></li>`).join('');
+  const show=(i,v)=>v?$(i).removeAttribute('hidden'):$(i).setAttribute('hidden','');
+  show('gtape',S.cordon);show('grain',S.rain);show('gcover',S.cover&&!S.gone);show('gprint',!S.gone&&!S.cover);
+  const off={rod:S.sz.rod,tea:S.sz.tea,phone:S.sz.phone,body:S.released,dvr:S.cctv===1},label={rod:'Iron rod',tea:'Tea glasses',phone:'Phone on the desk',body:'The owner',dvr:'CCTV recorder'};
+  for(const k in off){const g=document.querySelector(`[data-o=${k}]`),n=g.querySelector('.no');g.classList.toggle('off',!!off[k]);g.setAttribute('aria-label',label[k]+(off[k]?', removed':''));if(n){const i=Object.keys(S.mk||{}).indexOf(k)+1;n.textContent=i||'';g.classList.toggle('marked',!!i)}}
+  $('cam').textContent=S.video?'Recording is on':'Start video recording';$('cam').disabled=!!S.video;
+  for(const p of['play','court','end'])$(p).hidden=S.stage!==p;
+  if(S.stage==='court')court();if(S.stage==='end')finish();
+};
+const para=x=>`<p>${x}</p>`;
+const go=(st)=>{S.stage=st;if($('dlg').open)$('dlg').close();draw();scrollTo(0,0)};
+const list=(items)=>{ // items: [label, side text, handler, main?]
+  $('opts').replaceChildren(...items.map(([l,s,h,m])=>{const b=document.createElement('button');b.textContent=l;if(s){const q=document.createElement('span');q.textContent=s;b.append(q)}if(m)b.className='back';b.onclick=h;return b}));$('dt').focus({preventScroll:true});
+};
+const closeB=['Back to the scene','',()=>$('dlg').close(),1];
+const open=(o,html)=>{
+  $('dt').textContent=N[o];
+  let intro=I[o];
+  if(o==='print'&&S.gone)intro={feet:'There were footprints here. Now there are forty.',rain:'A brown puddle.',shoe:'Your own print, very clear.'}[S.gone];
+  if(o==='body'&&S.released)intro='A chalk outline and an empty patch of floor.';
+  if(S.sz[o])intro=(S.mk?.[o]?'A numbered marker shows where it was.':'An empty space. Nothing marks where it was.')+' The exhibit is sealed and listed.';
+  if(o==='dvr'&&S.cctv)intro=S.cctv===2?'Copied, with the clock error noted.':'An empty shelf and a loose cable.';
+  $('dx').innerHTML=html||para(intro);
+  const k=mix(A.filter(a=>a.o===o&&(a.many||!S.done[a.id==='bag'||a.id==='peer'?o+a.id:a.id])&&(!a.c||a.c())&&!(o==='body'&&S.released)),a=>a.o+a.id);
+  list([...k.map(a=>[a.l,a.m+' min',()=>act(a)]),closeB]);
+  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;
+};
+const act=a=>{
+  S.done[a.id==='bag'||a.id==='peer'?a.o+a.id:a.id]=1;
+  const x=a.f();note(a.l.replace(/^"|"$/g,'')+'. '+x);
+  const e=tick(a.m);draw();
+  if(S.t>=END)return closing(para(x)+e.map(para).join('')+para('<b>07:40. The SP calls. A passenger bus has overturned on the highway, with many people trapped. You are the nearest senior officer. She wants you there now.</b>')+para('You seal the godown and post a guard. The court will look at what you did in these first ninety minutes.'));
+  open(a.o,para(x)+e.map(z=>para('<b>'+z+'</b>')).join(''));
+};
+const closing=(html='')=>{
+  $('dt').textContent='Closing the scene';
+  const fin=w=>()=>{S.where=w;if(w)note({mag:'Recording sent to the Magistrate the same day, hash noted.',phone:'Recording kept on your phone.',grp:'Recording shared on the station WhatsApp group.'}[w]);last()};
+  const rep=(v,x)=>()=>{S.rep=v;note(x);go('court')};
+  const last=()=>{if(!S.inq)return go('court');$('dx').innerHTML=para('The signed inquest report is on your desk. What happens to it?');
+    list(mix([['File it, and send it with the charge sheet','',rep(2,'Inquest report kept for the charge sheet.')],['Send it to the DM or SDM within 24 hours','',rep(1,'Inquest report sent to the DM or SDM within 24 hours.')],['Hold it until the post-mortem report arrives','',rep(3,'Inquest report held for the post-mortem report.')]],x=>x[0]))};
+  const video=()=>{
+    if(S.video){$('dx').innerHTML=para('The scene video is on your phone. What happens to it?');
+      list(mix([['Keep it safe on my phone until the charge sheet','',fin('phone')],['Share it on the station WhatsApp group so there is a backup','',fin('grp')],['Send it to the Magistrate today and note the hash','',fin('mag')]],x=>x[0]))}
+    else{$('dx').innerHTML=para('No video was made, so there is nothing to forward.');list([['Carry on','',fin('')]])}};
+  const send=(v,x)=>()=>{S.team=v;note(x);video()};
+  const o=[['Wait for the post-mortem report before going after anyone','',send('wait','Team told to wait for the post-mortem report.')],['Take the watchman in, since he was here all night','',send('watch','Team told to take the watchman to the station.')]];
+  if(S.named)o.push(["Send them to Suresh's house and alert the control room",'',send('go',"Team sent to Suresh's house. Control room told to alert the bus stand, the railway station and the checkposts.")],['Ring Suresh and ask him to come to the station','',send('ring','Suresh asked over the phone to come to the station.')]);
+  else if(S.lead)o.push(['Alert the control room to look for a man who left around two','',send('lead','Control room told to look for a man who left the godown around two. No name.')]);
+  else o.push(['Alert the control room to look for anyone suspicious','',send('any','Control room told to look for anyone suspicious.')]);
+  $('dx').innerHTML=html+para('A sub-inspector and two constables have come from the station with a jeep. They are waiting at the gate for your orders. What do you tell them?');
+  list(mix(o,x=>x[0]));$('dlg').scrollTop=0;
+  if(!$('dlg').open)$('dlg').showModal();
+};
+
+// Fixed rules only. Each item returns [name, status 0-2, reason, [cross-examination question, your answer]]
+const judge=()=>{
+  const out=[],add=(n,s,w,q,a)=>out.push({n,s,w,q,a});
+  const f=[];if(!S.cordon)f.push('no outer cordon or entry log');else if(S.cordon>384)f.push('the cordon went up after the crowd had entered');if(S.inside)f.push('a constable was posted inside');if(!S.video)f.push('no video');else if(S.where!=='mag')f.push('the video was not forwarded to the Magistrate');
+  add('Scene control and record',f.length?(f.length>2||!S.cordon&&!S.video?0:1):2,f.length?'Gaps: '+f.join('; ')+'.':'Cordoned early, logged, filmed and forwarded.',
+    !S.cordon?'Officer, how many people entered that yard before you closed it?':S.where==='grp'?'How many phones was this video on before it reached the court?':!S.video?'You had a phone in your pocket. Why is there no video?':S.where==='phone'?'This video sat on your personal phone for months. Who else had that phone?':S.inside?'Whose boots made the marks beside the body?':'When exactly did you seal the yard?',
+    !S.cordon?'You have no log. You say, "Some people, sir."':S.where==='grp'?'You do not know. Nobody does.':!S.video?'You have a notebook entry, and nothing to show.':S.where==='phone'?'You say nobody. You cannot prove it.':S.inside?'Your own constable\'s, on your own order.':'After the crowd had come in. The log says so.');
+  add('Boot print',S.cast&&S.shot?2:S.cast||S.shot?1:0,S.cast&&S.shot?'Photographed with a scale, then cast.':S.cast?'Cast, but not photographed first.':S.shot?'A photograph with scale, but no cast.':{feet:'Trampled by the crowd.',rain:'Washed away by the rain.',shoe:'You stood in it.'}[S.gone]||'Seen, but never recorded.',
+    S.shot?'You have a photograph. Where is the cast?':S.cast?'Where is the photograph of this print before plaster went into it?':'Your notes mention a boot print. Where is it?',S.shot?'There is none.':S.cast?'There is none.':'It is gone. You remember it well, which is not evidence.');
+  const item=(k,n,own,q0,a0)=>{const z=S.sz[k],g=[...own];if(z){if(!z.v)g.push('seizure not filmed');if(!z.p)g.push('no independent witnesses');if(!z.f)g.push('taken before the forensic team saw it in place');if(!S.mk?.[k])g.push('lifted before it was marked and photographed')}
+    add(n,!z?0:g.length>2?0:g.length?1:2,!z?'Not seized in the first hours. Its condition after that cannot be proved.':g.length?'Problems: '+g.join('; ')+'.':'Marked, photographed, filmed, witnessed, examined in place and sealed.',
+    !z?`We have all heard about ${n.toLowerCase()}. What did you seize?`:own.length?q0:!z.v?`Where is the video of you seizing ${n.toLowerCase()}?`:!z.p?`Who, apart from your own staff, saw you seize ${n.toLowerCase()}?`:!z.f?`Did any expert see ${n.toLowerCase()} before you moved it?`:`Where is the photograph of ${n.toLowerCase()} in place, before you lifted it?`,
+    !z?'Nothing that morning. It was done two days later, and you cannot show that nobody had touched anything.':own.length?a0:!z.v?'There is no video.':!z.p?'Nobody.':!z.f?'No. They were still on the road.':'There is none. You sealed it first.')};
+  item('rod','The iron rod',S.lifted?['you handled it bare-handed']:[], 'Whose palm print is on the grip of this rod?','Yours.');
+  const ph=[];if(S.staged)ph.push('put back to look untouched');if(!S.moved)ph.push('its movement was never recorded');if(S.opened)ph.push('call log opened at the scene');
+  item('phone','The phone',ph,S.staged?'You put the phone back on the floor and photographed it as found?':!S.moved?'Your sketch shows the phone on the desk. Is that where the deceased left it?':'Who opened the call log at the scene?',S.staged?'You did. The rest of the sketch is now in doubt too.':!S.moved?(S.knows?'You knew it had been moved. You did not write it down.':'You believe so. The constable, called next, says otherwise.'):'You did, before anyone had preserved it.');
+  item('tea','The tea glasses',S.sniffed?['you handled one before it was examined']:[], 'Why are your fingerprints on this glass?','You wanted to smell the tea.');
+  add('CCTV footage',S.cctv||0,S.cctv===2?'Copied, hash noted, clock error recorded.':S.cctv?'Box taken, but no hash and no record of the clock error.':'Left running. It will overwrite itself.',S.cctv?'The footage says 02:31. The call record puts my client home by 02:20. Which is right?':'There was a camera on that yard. Where is the footage?',S.cctv?'The clock was wrong. You never noted by how much.':'It was overwritten eleven days later.');
+  add('The watchman\'s account',S.wit||0,S.wit===2?'A free account, followed by one precise question.':S.wit?'A partial account. The visitor was never identified.':'He told you nothing useful.',S.wit?'The watchman mentioned a visitor. Did you ask who it was?':'The one man who was there all night. What did he tell you?',S.wit?(S.done.accuse?'By then he had stopped talking to you.':'You did not follow it up.'):S.done.accuse?'You accused him, and he shut down.':'"That he did not see anyone." You asked nothing further.');
+  const b=[];if(!S.life)b.push('nobody checked for signs of life');else if(S.life>380)b.push('signs of life checked late, at '+hm(S.life));if(!S.inq)b.push('no inquest at the scene');if(S.inq===1)b.push('body turned before the forensic team had recorded it');if(S.pocket)b.push('pockets searched alone, before the inquest');if(S.inq&&S.rep!==1)b.push('inquest report not sent to the DM or SDM within 24 hours');if(!S.released)b.push('body not sent for post-mortem before you left');
+  add('The body and inquest',!S.inq?0:b.length?1:2,b.length?'Gaps: '+b.join('; ')+'.':'Checked for signs of life on arrival, recorded by the forensic team, then a witnessed inquest with the pockets searched and listed, a report within 24 hours and a post-mortem.',!S.life?'When you reached him, how did you know he was dead?':S.life>380?'You arrived at 06:10. When did you first check whether he was alive?':!S.inq?'Who recorded the position of the body before it was moved?':S.pocket?'Who first removed the loan note from the pocket?':S.inq===1?'You turned the body before the forensic team had recorded it. What fell from his clothes?':S.rep!==1?'On what date did the Magistrate receive your inquest report?':'How long did the body lie there after you left?',!S.life?'People said so. You did not check.':S.life>380?'At '+hm(S.life)+'. You had other things to do first.':!S.inq?'Nobody.':S.pocket?'You did, with bare fingers and no witness.':S.inq===1?'Two hairs, you think. You cannot say from where.':S.rep!==1?'Well after the twenty-four hours had passed.':'You are not certain.');
+  const boots=S.cast?'His boots were seized and sent for comparison with the cast.':S.shot?'His boots were seized, but there was only a photograph to compare them with.':'His boots were seized, but there was no print on record to compare them with.';
+  const T={go:[2,`You had his name at ${hm(S.named||0)} and the team left at ${hm(S.t)}. They found Suresh at the bus stand at 09:15. ${boots}`],
+    ring:[0,'The call warned Suresh. By noon his phone was off. He was traced eleven days later, without the clothes and boots he wore that night.','You telephoned my client that morning. Did you send anyone to his house?','Not until the evening. He had left by then.'],
+    wait:[0,'Nobody looked for anyone until the report came four days later. The clothes and boots worn that night were never found.','If you suspected my client, why did nobody look for him for four days?','You were waiting for the post-mortem report.'],
+    watch:[0,'The watchman spent the day at the station. Nobody looked for the man who had left.','The first man you took to the station was the watchman. So he was your suspect?','He had been there all night. You had nothing else against him.'],
+    lead:[1,'An alert went out without a name. The name was there to be found at the scene.','Your alert that morning was for a man who left around two. Did it name my client?','No. You did not have a name yet.'],
+    any:[0,'The alert had no name, no description and no time.','Whom were you looking for that morning?','You could not say.']}[S.team||'wait'];
+  add('Going after the suspect',...T);
+  return out;
+};
+const court=()=>{
+  const bad=judge().filter(x=>x.s<2).sort((a,b)=>{const k=x=>x.n==='The body and inquest'&&!(S.life<=380)?-1:x.n==='Going after the suspect'?x.s-.5:x.s;return k(a)-k(b)}).slice(0,5),n=bad.length,x=bad[S.qi];
+  $('cq').textContent=x?'"'+x.q+'"':'"No further questions."';
+  $('ca').textContent=x?x.a:n?'Counsel sits down.':'Counsel turns a page, then another, and sits down.';
+  $('cn').textContent=S.qi<n?'Next question':'See what held up';
+  $('cn').onclick=()=>{if(S.qi<n){S.qi++;court()}else go('end')};
+};
+const total=j=>Math.round(j.reduce((a,x)=>a+x.s,0)/(j.length*2)*100);
+const finish=()=>{
+  const j=judge(),h=j.filter(x=>x.s===2).length,l=j.filter(x=>!x.s).length;
+  $('sc').textContent=`${h} of ${j.length} held up`;
+  $('sl').textContent=`Score ${total(j)} out of 100. You left at ${hm(S.t)}. ${l?l+(l===1?' line of evidence was':' lines of evidence were')+' lost at the scene.':'Nothing was lost at the scene.'}`;
+  $('ev').innerHTML=j.map(x=>`<div class="s${x.s}"><h3>${x.n}<span>${['Lost','Weakened','Holds'][x.s]}</span></h3><p>${x.w}</p></div>`).join('');
+};
+const report=()=>{const j=judge();return['THE GODOWN AT DAWN: play report',`Score ${total(j)}/100. Left the scene at ${hm(S.t)}.`,'','EVIDENCE',...j.map(x=>`- ${x.n}: ${['Lost','Weakened','Holds'][x.s]}. ${x.w}`),'','DECISIONS IN ORDER',...S.log.map(([t,x])=>`${hm(t)}  ${x}`)].join('\n')};
+
+document.querySelectorAll('[data-o]').forEach(g=>{g.onclick=()=>open(g.dataset.o);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(g.dataset.o)}}});
+$('call').onclick=()=>open('call');
+$('cam').onclick=()=>{S.video=true;note('Video recording started.');tick(1);draw();if(S.t>=END)closing()};
+$('leave').onclick=()=>{$('dt').textContent='Close the scene?';$('dx').innerHTML=para('You will seal the godown, post a guard and go. The court will look at what you did up to now.');list([['Yes, I am finished here','',()=>closing()],closeB]);$('dlg').showModal()};
+$('dlg').addEventListener('cancel',e=>{if(S.t>=END)e.preventDefault()});
+$('again').onclick=()=>{S=fresh();note('You arrive. The local constable is already here.');$('rep').hidden=true;$('copy').textContent='Copy play report';go('play')};
+$('copy').onclick=async()=>{const r=report();try{await navigator.clipboard.writeText(r);$('copy').textContent='Copied'}catch{$('rep').value=r;$('rep').hidden=false;$('rep').select();$('copy').textContent='Select and copy below'}};
+const start=d=>{if(d&&d.stage)S=d;else note('You arrive. The local constable is already here.');draw();if(S.stage==='play'&&S.t>=END)closing()};
+const hot=window.claude?.hot;hot?.snapshot(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
