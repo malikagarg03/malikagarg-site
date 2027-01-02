@@ -1,0 +1,38 @@
+[
+ {
+  "date": "2027-01-02",
+  "what": "Updated",
+  "title": "SI-07 Scene of crime",
+  "url": "/atlas/si-07.html"
+ },
+ {
+  "date": "2026-12-26",
+  "what": "New",
+  "title": "TL-23 VAHAN",
+  "url": "/atlas/tl-23.html"
+ },
+ {
+  "date": "2026-12-26",
+  "what": "Updated",
+  "title": "TL-08 CCTV camera",
+  "url": "/atlas/tl-08.html"
+ },
+ {
+  "date": "2026-12-26",
+  "what": "New",
+  "title": "T-073 Trace all vehicles of the suspect and associates",
+  "url": "/atlas/t-073.html"
+ },
+ {
+  "date": "2026-12-26",
+  "what": "New",
+  "title": "T-072 Identify the vehicle for every key found in a search",
+  "url": "/atlas/t-072.html"
+ },
+ {
+  "date": "2026-12-26",
+  "what": "New",
+  "title": "T-071 Trace the vehicles that passed near the scene",
+  "url": "/atlas/t-071.html"
+ }
+]

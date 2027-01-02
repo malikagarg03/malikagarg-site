@@ -88,6 +88,9 @@ section{padding:84px 0}
 .about p:first-of-type::first-letter{float:left;font:500 4.2rem/.8 'Cormorant Garamond',serif;color:var(--claret);margin:6px 10px 0 0}
 @media(min-width:900px){.about{grid-template-columns:260px 1fr;gap:48px}}
 footer{padding:44px 0;border-top:1px solid var(--rule);text-align:center;font:italic 500 1.05rem 'Cormorant Garamond',serif;color:var(--soft)}
+.news{margin:6px 0 26px}.news ul{list-style:none;padding:0;margin:8px 0 0}
+.news li{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--rule);font-size:.95rem}
+.news li a{color:inherit;text-decoration:none}.news li a:hover{color:var(--claret)}.news li span{font-size:.78rem;color:var(--soft);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -126,6 +129,7 @@ footer{padding:44px 0;border-top:1px solid var(--rule);text-align:center;font:it
       <blockquote>“We are not short of knowledge. We are short of a place to keep it.”</blockquote>
       <p class="lead">What officers learn on the job is usually passed on by word of mouth and lost on transfer. The Atlas documents it, arranged by tactic, technique and story, so that the next officer can find it.</p>
       <div class="figs"><div><b data-stat="tactics">10</b>Tactics</div><div><b data-stat="techniques">61</b>Techniques</div><div><b data-stat="situations">13</b>Situations</div><div><b data-stat="stories">5</b>Stories</div></div>
+      <div class="news" id="atlas-news" hidden><div class="label">What’s new in the Atlas</div><ul id="news-list"></ul></div>
       <a class="go" href="/atlas/">Explore the Atlas</a> <a class="go ghost" href="/atlas/about.html">What is the Atlas? →</a>
     </div>
     <iframe src="/policecraft-in-motion/" title="Policecraft in motion" loading="lazy"></iframe>
@@ -213,6 +217,10 @@ footer{padding:44px 0;border-top:1px solid var(--rule);text-align:center;font:it
 function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 fetch('/atlas/stats.json').then(function(r){return r.json();}).then(function(s){
   document.querySelectorAll('[data-stat]').forEach(function(b){if(s[b.dataset.stat])b.textContent=s[b.dataset.stat];});}).catch(function(){});
+fetch('/atlas/whatsnew.json').then(function(r){return r.json();}).then(function(n){
+  if(!n.length)return;document.getElementById('news-list').innerHTML=n.map(function(x){
+  return '<li><a href="'+esc(x.url)+'">'+esc(x.title)+'</a><span>'+esc(x.what)+' · '+esc(new Date(x.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+'</span></li>';}).join('');
+  document.getElementById('atlas-news').hidden=false;}).catch(function(){});
 fetch('/data/writing.json').then(function(r){return r.json();}).then(function(w){
   if(!w.length)return;document.getElementById('writing-list').innerHTML=w.slice(0,4).map(function(x){
   return '<a class="item" href="'+esc(x.url)+'"><span class="meta">'+esc(x.date)+'</span><div><h3>'+esc(x.title)+'</h3><p>'+esc(x.summary)+'</p></div><span class="arrow">→</span></a>';}).join('');}).catch(function(){});

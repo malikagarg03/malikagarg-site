@@ -477,6 +477,15 @@ def main():
             f'<meta http-equiv="refresh" content="0; url={new}.html"><link rel="canonical" href="{new}.html">'
             f'<p>This card has moved to <a href="{new}.html">{html.escape(P[new]["title"])}</a>.</p>', encoding="utf-8")
     # Counts for the homepage's Policecraft section.
+    # Latest changes for the homepage's What's new list.
+    news = []
+    for q in P.values():
+        if q["kind"] in ("technique", "story", "tool", "sit", "subject") and q.get("added"):
+            last = max(q["added"], q.get("updated") or "")
+            news.append({"date": last, "what": "Updated" if q.get("updated") and q["updated"] > q["added"] else "New",
+                         "title": label(q), "url": "/atlas/" + url(q["id"])})
+    news.sort(key=lambda n: (n["date"], n["title"]), reverse=True)
+    (OUT / "whatsnew.json").write_text(json.dumps(news[:6], ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "stats.json").write_text(json.dumps({"tactics": len(tactics), "techniques": len(techs), "situations": len(sits),
                                                 "stories": len(stories), "tools": len(tools)}) + "\n", encoding="utf-8")
     print(f"Built {len(P)} cards: {len(tactics)} tactics, {len(techs)} techniques, {len(stories)} stories, {len(tools)} tools.")
